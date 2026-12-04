@@ -1,11 +1,40 @@
 {
     "metadata": {
-        "title": "ProjectX",
-        "description": "Built with ProjectX CLI"
+        "title": "DafkeDD Docs",
+        "description": "The documentation of all DafkeDD projects: ProjectX CLI, Pasport and more."
     },
     "home": {
-        "title": "Welcome to ProjectX",
-        "intro": "Your Next.js frontend is ready, in four languages. Edit src/app/[locale]/page.tsx to get started.",
+        "title": "DafkeDD Docs",
+        "intro": "All documentation in one place. Pick a project and follow the steps, with a screenshot for every step.",
+        "projects": "Projects",
+        "soon": "Coming soon",
+        "pages": "{count, plural, =1 {1 page} other {# pages}}"
+    },
+    "nav": {
+        "label": "Documentation",
+        "close": "Close menu",
+        "subtitle": "Documentation",
+        "projects": "Projects"
+    },
+    "search": {
+        "placeholder": "Search…",
+        "title": "Search the documentation",
+        "empty": "Nothing found.",
+        "navigate": "move",
+        "choose": "open",
+        "close": "close"
+    },
+    "shell": {
+        "openNav": "Open menu",
+        "docs": "Documentation",
+        "palette": "Colour",
         "language": "Language"
+    },
+    "page": {
+        "toc": "On this page",
+        "prev": "Previous",
+        "next": "Next",
+        "pager": "Previous and next page",
+        "fallback": "This page is not available in your language yet. You are reading the Dutch version."
     }
 }

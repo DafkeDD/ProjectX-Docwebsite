@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { ThemeProvider, ThemeScript, ToastProvider } from '@/components/ui'
 import { routing } from '@/i18n/routing'
 import '../globals.css'
 
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params
     const t = await getTranslations({ locale, namespace: 'metadata' })
-    return { title: t('title'), description: t('description') }
+    return { title: { default: t('title'), template: `%s · ${t('title')}` }, description: t('description') }
 }
 
 export default async function RootLayout({
@@ -27,9 +28,23 @@ export default async function RootLayout({
     setRequestLocale(locale)
 
     return (
-        <html lang={locale}>
+        <html lang={locale} suppressHydrationWarning>
+            <head>
+                {/* Zet licht/donker en het kleurenpalet vóór de eerste weergave (geen flits). */}
+                <ThemeScript />
+                <link rel='preconnect' href='https://fonts.googleapis.com' />
+                <link rel='preconnect' href='https://fonts.gstatic.com' crossOrigin='anonymous' />
+                <link
+                    href='https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400,500,600,700,800&family=Inter:wght@400,500,600,700&family=Plus+Jakarta+Sans:wght@400,500,600,700,800&family=Nunito:wght@400,500,600,700,800&family=Manrope:wght@400,500,600,700,800&family=JetBrains+Mono:wght@400,600&display=swap'
+                    rel='stylesheet'
+                />
+            </head>
             <body>
-                <NextIntlClientProvider>{children}</NextIntlClientProvider>
+                <NextIntlClientProvider>
+                    <ThemeProvider>
+                        <ToastProvider>{children}</ToastProvider>
+                    </ThemeProvider>
+                </NextIntlClientProvider>
             </body>
         </html>
     )
