@@ -1,42 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with
-[`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# docs.dafkedd.be
 
-## Getting Started
+De documentatie van alle DafkeDD-projecten, op één site. Zelf gebouwd met Next.js, next-intl (NL, FR, EN, DE) en
+ProjectX UI, in dezelfde stijl als de ProjectX UI-site.
 
-First, run the development server:
+## Starten
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Een pagina toevoegen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically
-optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Elk project heeft een map in `content/`, met één map per pagina. Het nummer bepaalt de volgorde in het menu en valt weg
+uit de URL:
 
-## Learn More
+```
+content/
+  projects.ts                 de projecten (naam, icoon, omschrijving) in menuvolgorde
+  projectx-cli/
+    01-installeren/
+      nl.md  en.md  fr.md  de.md
+```
 
-To learn more about Next.js, take a look at the following resources:
+Bovenaan elk bestand staan titel en omschrijving:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```md
+---
+title: Installeren
+description: Start een nieuw project met één commando.
+---
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions
-are welcome!
+Ontbreekt een taal, dan toont de site de Nederlandse versie met een melding. Een nieuw project: voeg het toe in
+`content/projects.ts` en maak de map. Zonder pagina's staat het op de startpagina als "Binnenkort".
 
-## Deploy on Vercel
+Schermafbeeldingen staan in `public/screenshots/<project>/` en gebruik je zo:
 
-The easiest way to deploy your Next.js app is to use the
-[Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
-from the creators of Next.js.
+```md
+![Wat je ziet](/screenshots/projectx-cli/resultaat-desktop.png 'Onderschrift')
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for
-more details.
+Een afbeelding met `-gsm` in de naam wordt smal en gecentreerd getoond.
+
+## Testen
+
+```bash
+npm run test:e2e          # bouwt de site en test elke taal op computer en gsm
+npm run test:e2e:update   # neemt de huidige screenshots als nieuwe referentie
+```
