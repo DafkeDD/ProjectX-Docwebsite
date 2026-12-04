@@ -1,0 +1,11 @@
+{
+    "metadata": {
+        "title": "ProjectX",
+        "description": "Erstellt mit ProjectX CLI"
+    },
+    "home": {
+        "title": "Willkommen bei ProjectX",
+        "intro": "Dein Next.js-Frontend ist bereit, in vier Sprachen. Bearbeite src/app/[locale]/page.tsx, um loszulegen.",
+        "language": "Sprache"
+    }
+}

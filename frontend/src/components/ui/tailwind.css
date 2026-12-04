@@ -1,0 +1,347 @@
+/* ------------------------------------------------------------
+   Optioneel — alleen voor projecten met Tailwind v4.
+   Importeer dit NA @import "tailwindcss" (en na tokens.css/themes.css).
+
+   Maakt alle design tokens beschikbaar als Tailwind-utilities:
+     bg-surface, bg-accent-tint, text-text-2, border-border-strong,
+     rounded-md (= --r-md), shadow-md (= --sh-md), font-sans, text-base …
+   Door @theme inline volgen de utilities het actieve thema
+   (data-palette) én licht/donker, net als de .lui-* klassen.
+
+   De Tailwind-varianten van de componenten gebruiken deze utilities.
+   ------------------------------------------------------------ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Hover/active alleen als het element niet uitgeschakeld is: can-hover:bg-… */
+@custom-variant can-hover {
+  @media (hover: hover) {
+    &:hover:not(:disabled):not([aria-disabled="true"]) { @slot; }
+  }
+}
+@custom-variant can-active (&:active:not(:disabled):not([aria-disabled="true"]));
+/* FxButton: hover óf toetsenbordfocus, op de knop zelf én op alles erin. */
+@custom-variant fx-on (&:is(:hover, :focus-visible, [data-slot="fx-button"]:is(:hover, :focus-visible) *));
+/* LogoutButton: de "zet al een stapje"-stand bij hover of focus, zolang hij niet vertrokken is. */
+@custom-variant logout-ready (&:is([data-slot="logout-button"][data-state="idle"]:is(:hover, :focus-visible) *));
+
+@theme inline {
+  /* Kleuren */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-tint-2: var(--accent-tint-2);
+  --color-accent-border: var(--accent-border);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-text-inv: var(--text-inv);
+  --color-overlay: var(--overlay);
+  --color-green: var(--green);
+  --color-green-tint: var(--green-tint);
+  --color-green-border: var(--green-border);
+  --color-amber: var(--amber);
+  --color-amber-tint: var(--amber-tint);
+  --color-amber-border: var(--amber-border);
+  --color-red: var(--red);
+  --color-red-tint: var(--red-tint);
+  --color-red-border: var(--red-border);
+  --color-blue: var(--blue);
+  --color-blue-tint: var(--blue-tint);
+  --color-blue-border: var(--blue-border);
+  --color-violet: var(--violet);
+  --color-violet-tint: var(--violet-tint);
+  --color-violet-border: var(--violet-border);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  /* Radius */
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+
+  /* Schaduw */
+  --shadow-xs: var(--sh-xs);
+  --shadow-sm: var(--sh-sm);
+  --shadow-md: var(--sh-md);
+  --shadow-lg: var(--sh-lg);
+  --shadow-xl: var(--sh-xl);
+  --shadow-ring: var(--ring);
+  --shadow-ring-red: var(--ring-red);
+
+  /* Typografie */
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+  /* Standaardmaten van Tailwind weg: onze text-* zetten enkel font-size, geen regelhoogte,
+     net als de plain-CSS-versie. */
+  --text-*: initial;
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-base: var(--fs-base);
+  --text-md: var(--fs-md);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+  --text-3xl: var(--fs-3xl);
+
+  /* Motion */
+  --ease-standard: var(--ease);
+  --ease-out: var(--ease-out);
+  --ease-pop: var(--ease-pop);
+}
+
+/* Animaties voor de Tailwind-varianten (animate-shimmer, animate-ping-soft …). */
+@theme {
+  --animate-spin-fast: spin .8s linear infinite;
+  --animate-shimmer: lui-shimmer 1.4s infinite;
+  --animate-ping-soft: lui-ping-soft 1.5s cubic-bezier(.2, .9, .3, 1) infinite;
+  --animate-fade-in: lui-fade-in .28s cubic-bezier(.2, .9, .3, 1) both;
+  --animate-pop-in: lui-pop-in .18s cubic-bezier(.2, .9, .3, 1.2) both;
+  --animate-overlay-in: lui-overlay-in .18s cubic-bezier(.4, 0, .2, 1) both;
+  --animate-logout-swing: lui-logout-swing .5s ease-in-out infinite alternate;
+  --animate-logout-swing-reverse: lui-logout-swing .5s ease-in-out infinite alternate-reverse;
+  --animate-logout-swing-fast: lui-logout-swing .22s ease-in-out infinite alternate;
+  --animate-logout-swing-fast-reverse: lui-logout-swing .22s ease-in-out infinite alternate-reverse;
+  --animate-logout-walk: lui-logout-walk calc(var(--lui-logout-dur, 1100ms) * .75) cubic-bezier(.4, 0, .2, 1) forwards;
+  --animate-fx-caret: lui-fx-caret .8s steps(1) infinite;
+  --animate-fx-launch: lui-fx-launch .9s cubic-bezier(.2, .9, .3, 1) both;
+  --animate-fx-spin: lui-fx-spin 1.6s linear infinite;
+  --animate-fx-sheen: lui-fx-sheen .8s cubic-bezier(.2, .9, .3, 1);
+  --animate-fx-warp: lui-fx-warp .9s cubic-bezier(.2, .9, .3, 1) both;
+
+  @keyframes lui-shimmer { to { background-position: -200% 0; } }
+  @keyframes lui-ping-soft { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }
+  @keyframes lui-fade-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes lui-pop-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes lui-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+}
+
+@keyframes lui-logout-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes lui-logout-walk {
+  0% { transform: translateX(0); opacity: 1; }
+  80% { transform: translateX(18px); opacity: 1; }
+  100% { transform: translateX(20px); opacity: 0; }
+}
+@keyframes lui-fx-caret { 50% { opacity: 0; } }
+@keyframes lui-fx-launch {
+  0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }
+  40% { transform: translate(10px, -30px) rotate(-45deg); opacity: 0; }
+  41% { transform: translate(-8px, 26px) rotate(-45deg); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(-45deg); opacity: 1; }
+}
+@property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes lui-fx-spin { to { --lui-fx-angle: 360deg; } }
+@keyframes lui-fx-sheen { to { transform: translateX(110%); } }
+@keyframes lui-fx-warp {
+  0% { transform: none; filter: none; letter-spacing: normal; }
+  45% { transform: scaleX(1.6) skewX(-14deg); filter: blur(3px); letter-spacing: .3em; opacity: .15; color: var(--lui-fx-a); }
+  55% { transform: scaleX(.4); filter: blur(4px); opacity: 0; }
+  100% { transform: none; filter: none; opacity: 1; color: var(--lui-fx-a); }
+}
+
+/* ==== Gegenereerd door scripts/css-naar-tailwind.mjs: keyframes van de componenten ==== */
+@keyframes lui-alert-icon-in {
+  from { opacity: 0; transform: scale(.4) rotate(-14deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-alert-glyph {
+  0% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 60% { transform: rotate(8deg); } 100% { transform: rotate(0); }
+}
+@keyframes lui-alert-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes lui-alert-icon { from { transform: scale(.3) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-alert-wiggle {
+  0%, 100% { rotate: 0deg; } 20% { rotate: -12deg; } 40% { rotate: 10deg; } 60% { rotate: -6deg; } 80% { rotate: 3deg; }
+}
+@keyframes lui-badge-ping { from { transform: scale(1); opacity: .55; } 75%, to { transform: scale(2.6); opacity: 0; } }
+@property --lui-cc-bend { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --lui-cc-from { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --lui-cc-to { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@keyframes lui-bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes lui-chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+@keyframes lui-chart-draw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes lui-chart-area { from { opacity: 0; transform: scaleY(.4); } to { opacity: .16; transform: none; } }
+@keyframes lui-chart-point { from { transform: scale(0); } to { transform: none; } }
+@keyframes lui-donut-sweep { from { stroke-dashoffset: var(--lui-circ); } to { stroke-dashoffset: 0; } }
+@keyframes lui-chat-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+  30% { transform: translateY(-4px); opacity: .9; }
+}
+@keyframes lui-check-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  to { box-shadow: 0 0 0 7px transparent; }
+}
+@keyframes lui-contrib-in { from { transform: scale(.2); opacity: 0; } }
+@keyframes lui-cookies-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lui-cookies-in-center {
+  from { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  to { opacity: 1; transform: translateY(-50%); }
+}
+@keyframes lui-countdown-roll {
+  from { transform: translateY(-70%); opacity: 0; filter: blur(2px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+@keyframes lui-countdown-blink { 50% { opacity: .35; } }
+@keyframes lui-countdown-flip {
+  from { transform: rotateX(-95deg); opacity: .2; }
+  60% { transform: rotateX(12deg); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes lui-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes lui-dialog-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(6px) scale(.98); }
+}
+@keyframes lui-drawer-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes lui-drawer-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes lui-drawer-top { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes lui-drawer-bottom { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes lui-drawer-right-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes lui-drawer-left-out { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes lui-drawer-top-out { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes lui-drawer-bottom-out { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes lui-eid-card-in { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes lui-eid-pin-key { from { transform: rotate(-40deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-eid-status-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-eid-status-insert {
+  0%, 100% { transform: translateY(0); } 45% { transform: translateY(3px); } 60% { transform: translateY(3px); }
+}
+@keyframes lui-empty-halo { 0% { opacity: .0; transform: scale(1); } 40% { opacity: .7; } 100% { opacity: 0; transform: scale(1.35); } }
+@keyframes lui-speeddial-in {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-filedrop-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@property --lui-fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes lui-hovercard-in {
+  from { opacity: 0; transform: translateY(-4px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-indicator-in { from { scale: 0; } to { scale: 1; } }
+@keyframes lui-indicator-count { from { transform: translateY(-60%) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-indicator-ping { from { transform: scale(1); opacity: .6; } 80%, to { transform: scale(2.1); opacity: 0; } }
+@keyframes lui-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--lui-marquee-gap))); }
+}
+@keyframes lui-marquee-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--lui-marquee-gap))); }
+}
+@keyframes lui-message-in { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes lui-otp-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes lui-pagetr-blur {
+  from { opacity: 0; filter: blur(14px); transform: scale(.985); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes lui-pagetr-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-pagetr-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes lui-progress-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(365%); }
+}
+@keyframes lui-progress-sheen { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
+@keyframes lui-progress-ring { from { stroke-dashoffset: var(--lui-circ); } }
+@keyframes lui-pulse {
+  0% { opacity: .55; transform: scale(1); }
+  70% { opacity: 0; transform: scale(2.4); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+@keyframes lui-radar-grow { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-sf-float {
+  0% { opacity: 0; transform: translateY(6px) scale(.6); }
+  25% { opacity: .55; }
+  70% { opacity: .35; }
+  100% { opacity: 0; transform: translateY(-12px) scale(1); }
+}
+@keyframes lui-sf-panel { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes lui-sf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-selgrid-bar {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-st-check { from { transform: scale(0) rotate(-30deg); } to { transform: none; } }
+@keyframes lui-st-ring {
+  from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--lui-st-accent) 45%, transparent); }
+  to { box-shadow: 0 0 0 9px transparent; }
+}
+@keyframes lui-st-shake {
+  0%, 100% { translate: 0; } 20% { translate: -2px; } 40% { translate: 2px; } 60% { translate: -1.5px; } 80% { translate: 1px; }
+}
+@keyframes lui-st-sub { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@keyframes lui-st-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes lui-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes lui-thinking-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes lui-timeline-line { from { transform: scaleY(0); } }
+@keyframes lui-toast-icon { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lui-toast-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes lui-toast-in {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-toast-fade { to { opacity: 0; } }
+@keyframes lui-toast-out {
+  from { opacity: 1; transform: none; max-height: 200px; }
+  to { opacity: 0; transform: translateX(12px) scale(.97); max-height: 0; }
+}
+@keyframes lui-toolcall-spin { to { transform: rotate(360deg); } }
+@keyframes lui-tooltip-in {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lui-tooltip-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(.96); }
+}
+@keyframes lui-tour-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lui-tracker-in { from { transform: scaleY(.2); opacity: 0; } }
+@keyframes lui-voice-pulse {
+  0% { transform: scale(.95); opacity: .55; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+@keyframes lui-otpv-caret { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes lui-loader-spin { to { transform: rotate(360deg); } }
+@keyframes lui-morphbtn-spin { to { transform: rotate(360deg); } }
+@keyframes lui-publish-sky {
+  0% { transform: translateY(-150%); opacity: 0; }
+  20%, 70% { opacity: .5; }
+  100% { transform: translateY(150%); opacity: 0; }
+}
+@keyframes lui-publish-bob { from { translate: 0 1px; } to { translate: 0 -1.5px; } }
+@keyframes lui-liquid-wave { to { transform: translateX(22px); } }
+@keyframes lui-liquid-drop { from { transform: translateY(-12px); } to { transform: translateY(calc(var(--lui-liquid-h) - 8px)); } }
+@keyframes lui-swipeact-tick { 0% { transform: scale(1); } 50% { transform: scale(1.45); } 100% { transform: scale(1.25); } }
+/* ==== Einde gegenereerd ==== */

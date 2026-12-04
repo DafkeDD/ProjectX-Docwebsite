@@ -1,0 +1,7 @@
+{
+  "componentsDir": "src/components/ui",
+  "cssEntry": "src/components/ui/ui.css",
+  "importAlias": "@/components/ui",
+  "style": "css",
+  "skill": true
+}

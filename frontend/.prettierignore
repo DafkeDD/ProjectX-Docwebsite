@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+build
+package-lock.json
+next-env.d.ts
+test-results
+playwright-report
+blob-report
+src/components/ui
+.claude/skills/projectx-ui
+projectx-ui.json
+projectx-ui.lock.json
