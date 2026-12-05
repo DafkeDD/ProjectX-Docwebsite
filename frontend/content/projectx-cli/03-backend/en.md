@@ -36,7 +36,8 @@ text is in all four languages.
 - **HTML**: call the API with `api()` in `js/main.js`. Open the site with `npm start` (on `http://localhost:3000`), not
   as a file, or the browser can't reach the API.
 
-The Playwright tests start the backend themselves and wait for "Backend connected" before taking screenshots.
+The Playwright tests start the backend themselves, on a port of their own (3300), so they never get in the way of your
+own `npm run dev` on 3001. They wait for "Backend connected" before taking screenshots.
 
 ## NestJS
 

@@ -36,7 +36,8 @@ nicht läuft. Der Text ist in allen vier Sprachen da.
 - **HTML**: Die API rufst du mit `api()` in `js/main.js` auf. Öffne die Seite mit `npm start` (auf
   `http://localhost:3000`), nicht als Datei, sonst erreicht der Browser die API nicht.
 
-Die Playwright-Tests starten das Backend selbst und warten auf „Backend verbunden“, bevor sie Screenshots machen.
+Die Playwright-Tests starten das Backend selbst, auf einem eigenen Port (3300), damit sie nie deinem eigenen
+`npm run dev` auf 3001 in die Quere kommen. Sie warten auf „Backend verbunden“, bevor sie Screenshots machen.
 
 ## NestJS
 
