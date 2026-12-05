@@ -23,8 +23,7 @@ Altijd de nieuwste versie, in TypeScript, met:
 - **`GET /api/health`**, dat `{ "status": "ok" }` antwoordt, met tests
 - **Prettier** met dezelfde instellingen als de frontend
 
-Op het einde controleert de CLI de backend: build, lint, de tests en `npm run dev` met een antwoord op
-`/api/health`.
+Op het einde controleert de CLI de backend: build, lint, de tests en `npm run dev` met een antwoord op `/api/health`.
 
 ## Gekoppeld aan de frontend
 
