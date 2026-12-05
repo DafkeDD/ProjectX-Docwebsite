@@ -35,7 +35,6 @@
         "prev": "Vorige",
         "next": "Volgende",
         "pager": "Vorige en volgende pagina",
-        "fallback": "Deze pagina bestaat nog niet in jouw taal. Je leest de Nederlandse versie.",
-        "copy": "Kopiëren"
+        "fallback": "Deze pagina bestaat nog niet in jouw taal. Je leest de Nederlandse versie."
     }
 }

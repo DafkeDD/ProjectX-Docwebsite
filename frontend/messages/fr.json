@@ -35,7 +35,6 @@
         "prev": "Précédent",
         "next": "Suivant",
         "pager": "Page précédente et suivante",
-        "fallback": "Cette page n’existe pas encore dans votre langue. Vous lisez la version néerlandaise.",
-        "copy": "Copier"
+        "fallback": "Cette page n’existe pas encore dans votre langue. Vous lisez la version néerlandaise."
     }
 }

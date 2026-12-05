@@ -1,44 +1,32 @@
 'use client'
 import * as React from 'react'
 import { createPortal } from 'react-dom'
-import { useTranslations } from 'next-intl'
-import { CopyButton } from '@/components/ui'
+import { CodeBlock } from '@/components/ui'
 
 /**
- * De tekst van een pagina (HTML uit de Markdown). Elk codeblok krijgt rechtsboven een kopieerknop: die kopieert de
- * code en toont kort een vinkje.
+ * De tekst van een pagina (HTML uit de Markdown). Elk codeblok wordt na het laden vervangen door de CodeBlock van
+ * ProjectX UI: syntaxkleuren, taallabel en kopieerknop. Tot dan toont de server dezelfde opmaak zonder kleuren.
  */
 export function DocsProse({ html }: { html: string }) {
     const ref = React.useRef<HTMLElement>(null)
-    const [slots, setSlots] = React.useState<{ slot: Element; code: string }[]>([])
-    const t = useTranslations('page')
+    const [blocks, setBlocks] = React.useState<{ target: Element; code: string; language: string }[]>([])
 
     React.useEffect(() => {
-        const blocks = ref.current?.querySelectorAll('.docs-codeblock') ?? []
-        setSlots(
-            Array.from(blocks).flatMap(block => {
-                const slot = block.querySelector('.docs-copy-slot')
-                const code = block.querySelector('pre')?.textContent ?? ''
-                return slot ? [{ slot, code: code.replace(/\n$/, '') }] : []
-            })
-        )
+        const found = Array.from(ref.current?.querySelectorAll('.docs-codeblock') ?? []).map(block => {
+            const code = (block.querySelector('pre')?.textContent ?? '').replace(/\n$/, '')
+            const language = block.getAttribute('data-lang') ?? ''
+            block.replaceChildren()
+            block.className = 'docs-codeblock'
+            return { target: block, code, language }
+        })
+        setBlocks(found)
     }, [html])
 
     return (
         <>
             <article ref={ref} className='docs-prose' dangerouslySetInnerHTML={{ __html: html }} />
-            {slots.map(({ slot, code }, index) =>
-                createPortal(
-                    <CopyButton
-                        value={code}
-                        size='sm'
-                        aria-label={t('copy')}
-                        title={t('copy')}
-                        className='docs-copy'
-                    />,
-                    slot,
-                    index
-                )
+            {blocks.map(({ target, code, language }, index) =>
+                createPortal(<CodeBlock code={code} language={language || undefined} />, target, index)
             )}
         </>
     )

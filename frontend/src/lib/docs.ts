@@ -108,12 +108,13 @@ export function renderMarkdown(markdown: string) {
                 return title ? `<figure class="docs-figure">${img}<figcaption>${title}</figcaption></figure>` : img
             },
             code({ text, lang }: Tokens.Code) {
-                // Een codeblok met een balk erboven: taal links, plaats voor de kopieerknop rechts (die zet DocsProse erin).
-                const language = (lang ?? '').split(/\s/)[0]
+                // DocsProse vervangt dit in de browser door de CodeBlock van ProjectX UI (kleuren + kopieerknop).
+                // Tot dan dezelfde opmaak, zodat er niets verspringt.
+                const language = escapeHtml((lang ?? '').split(/\s/)[0])
                 return (
-                    `<div class="lui-codeblock docs-codeblock"><div class="lui-codeblock-bar">` +
-                    `<span class="lui-codeblock-lang">${escapeHtml(language)}</span><span class="docs-copy-slot"></span></div>` +
-                    `<pre><code>${escapeHtml(text)}</code></pre></div>\n`
+                    `<div class="lui-codeblock docs-codeblock" data-lang="${language}">` +
+                    `<div class="lui-codeblock-bar"><span class="lui-codeblock-lang">${language}</span></div>` +
+                    `<pre class="lui-codeblock-pre"><code>${escapeHtml(text)}</code></pre></div>\n`
                 )
             },
             link({ href, title, tokens }: Tokens.Link) {
