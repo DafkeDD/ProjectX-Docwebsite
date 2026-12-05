@@ -22,13 +22,28 @@ npx --allow-git=all github:DafkeDD/ProjectX-CLI
 
 ## Les questions
 
-Le CLI vous pose trois questions :
+Le CLI vous pose ces questions :
 
 1. **Frontend** : Next.js ou HTML simple
 2. **Mise en forme** : CSS simple ou Tailwind (dernière version)
-3. **ProjectX UI** : ajouter les composants, oui ou non
+3. **ProjectX UI** : ajouter les composants, oui ou non (Next.js uniquement)
+4. **Style** : un des thèmes de couleurs de ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos ou Terra), chacun avec ses
+   couleurs et sa police
+5. **Backend** : NestJS ou pas de backend (voir [Backend](/projectx-cli/backend))
 
-Vous recevez toujours, sans question : next-intl en quatre langues (NL, FR, EN, DE), Prettier et Playwright.
+Le CLI installe ensuite tout en une fois, avec une seule barre de progression.
+
+## Ce que vous recevez toujours
+
+Sans question :
+
+- **Une page d'accueil** : une carte au centre de l'écran, où vous changez la langue, le style et clair/sombre
+- **Clair et sombre** : suit votre système par défaut, le bouton retient votre choix
+- **Quatre langues** : NL, FR, EN et DE (avec next-intl pour Next.js)
+- **Prettier** avec des réglages fixes, et **Playwright**, qui teste chaque langue sur ordinateur et smartphone
+
+À la fin, le CLI teste lui-même votre nouvelle application : `npm run dev` doit démarrer sans erreurs et le test
+Playwright doit réussir.
 
 ## Démarrer
 
@@ -39,7 +54,8 @@ cd frontend
 npm run dev
 ```
 
-Ouvrez ensuite [http://localhost:3000](http://localhost:3000).
+Ouvrez ensuite [http://localhost:3000](http://localhost:3000). Si vous avez choisi un backend, démarrez-le dans un
+deuxième terminal (voir [Backend](/projectx-cli/backend)).
 
 ![Voici votre nouvelle application sur un ordinateur.](/screenshots/projectx-cli/resultaat-desktop.png 'Votre nouvelle application sur un ordinateur')
 
