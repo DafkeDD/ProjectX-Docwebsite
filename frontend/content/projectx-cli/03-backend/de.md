@@ -23,7 +23,7 @@ Immer die neueste Version, in TypeScript, mit:
 - **`GET /api/health`**, das `{ "status": "ok" }` antwortet, mit Tests
 - **Prettier** mit denselben Einstellungen wie das Frontend
 
-Am Ende prüft die CLI das Backend: Build, Lint, die Tests und `npm run start:dev` mit einer Antwort auf `/api/health`.
+Am Ende prüft die CLI das Backend: Build, Lint, die Tests und `npm run dev` mit einer Antwort auf `/api/health`.
 
 ## Mit dem Frontend verbunden
 
@@ -54,7 +54,7 @@ Starte das Backend in einem zweiten Terminal, neben deinem Frontend:
 
 ```bash
 cd backend
-npm run start:dev
+npm run dev
 ```
 
 Öffne [http://localhost:3001/api/health](http://localhost:3001/api/health), um zu sehen, ob es läuft.
