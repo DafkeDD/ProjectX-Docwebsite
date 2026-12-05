@@ -19,6 +19,12 @@ export function generateStaticParams() {
     ])
 }
 
+/**
+ * Elke bestaande pagina wordt vooraf volledig gebouwd (generateStaticParams). Een onbekende URL heeft dus geen
+ * statische schil nodig: die mag gewoon wachten tot de server antwoordt (meestal een 404).
+ */
+export const instant = false
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
     const { locale, project, slug } = await params
     const page = getPage(project, slug?.[0], locale)

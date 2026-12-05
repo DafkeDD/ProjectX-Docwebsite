@@ -28,7 +28,7 @@ export default async function RootLayout({
     setRequestLocale(locale)
 
     return (
-        <html lang={locale} suppressHydrationWarning>
+        <html lang={locale} suppressHydrationWarning data-scroll-behavior='smooth'>
             <head>
                 {/* Zet licht/donker en het kleurenpalet vóór de eerste weergave (geen flits). */}
                 <ThemeScript />
