@@ -112,7 +112,7 @@ export function renderMarkdown(markdown: string) {
                 // Tot dan dezelfde opmaak, zodat er niets verspringt.
                 const language = escapeHtml((lang ?? '').split(/\s/)[0])
                 return (
-                    `<div class="lui-codeblock docs-codeblock" data-lang="${language}">` +
+                    `<div class="lui-codeblock docs-codeblock" data-lang="${language}" data-code="${escapeHtml(text)}">` +
                     `<div class="lui-codeblock-bar"><span class="lui-codeblock-lang">${language}</span></div>` +
                     `<pre class="lui-codeblock-pre"><code>${escapeHtml(text)}</code></pre></div>\n`
                 )
