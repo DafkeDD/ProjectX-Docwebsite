@@ -659,3 +659,18 @@ a {
         display: none;
     }
 }
+
+/* Codeblok in de tekst: balk met taal en kopieerknop, de code eronder. */
+.docs-prose .docs-codeblock {
+    margin-top: 14px;
+}
+.docs-prose .docs-codeblock pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.docs-copy-slot {
+    margin-inline-start: auto;
+    display: flex;
+}

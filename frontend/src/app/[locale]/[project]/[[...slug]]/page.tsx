@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Alert, Icon } from '@/components/ui'
+import { DocsProse } from '@/components/docs/docs-prose'
 import { DocsShell } from '@/components/docs/docs-shell'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
@@ -53,7 +54,7 @@ export default async function DocPage({ params }: { params: Params }) {
                             {t('fallback')}
                         </Alert>
                     )}
-                    <article className='docs-prose' dangerouslySetInnerHTML={{ __html: page.html }} />
+                    <DocsProse html={page.html} />
                     {(prev || next) && (
                         <nav className='docs-pager' aria-label={t('pager')}>
                             {prev && (

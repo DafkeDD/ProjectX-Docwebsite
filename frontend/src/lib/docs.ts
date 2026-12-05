@@ -84,6 +84,9 @@ export function parseFrontmatter(source: string) {
     return { data, body: match ? source.slice(match[0].length) : source }
 }
 
+const escapeHtml = (value: string) =>
+    value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
 /** Markdown naar HTML: koppen krijgen een id (voor de inhoudstafel), afbeeldingen een onderschrift. */
 export function renderMarkdown(markdown: string) {
     const headings: Heading[] = []
@@ -103,6 +106,15 @@ export function renderMarkdown(markdown: string) {
             image({ href, title, text }: Tokens.Image) {
                 const img = `<img src="${href}" alt="${text}" loading="lazy" />`
                 return title ? `<figure class="docs-figure">${img}<figcaption>${title}</figcaption></figure>` : img
+            },
+            code({ text, lang }: Tokens.Code) {
+                // Een codeblok met een balk erboven: taal links, plaats voor de kopieerknop rechts (die zet DocsProse erin).
+                const language = (lang ?? '').split(/\s/)[0]
+                return (
+                    `<div class="lui-codeblock docs-codeblock"><div class="lui-codeblock-bar">` +
+                    `<span class="lui-codeblock-lang">${escapeHtml(language)}</span><span class="docs-copy-slot"></span></div>` +
+                    `<pre><code>${escapeHtml(text)}</code></pre></div>\n`
+                )
             },
             link({ href, title, tokens }: Tokens.Link) {
                 const text = this.parser.parseInline(tokens)

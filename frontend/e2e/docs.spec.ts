@@ -93,3 +93,14 @@ test('een onbekend project toont de 404-pagina', async ({ page }) => {
     await page.goto('/bestaat-niet')
     await expect(page.getByText('404')).toBeVisible()
 })
+
+test('de kopieerknop kopieert het commando', async ({ page, context, isMobile }) => {
+    test.skip(isMobile, 'klembord enkel getest op computer')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await dutch(page)
+    await page.goto('/projectx-cli')
+    const block = page.locator('.docs-codeblock').first()
+    await block.getByRole('button', { name: nl.page.copy }).click()
+    const copied = await page.evaluate(() => navigator.clipboard.readText())
+    expect(copied).toBe('npx --allow-git=all github:DafkeDD/ProjectX-CLI')
+})
