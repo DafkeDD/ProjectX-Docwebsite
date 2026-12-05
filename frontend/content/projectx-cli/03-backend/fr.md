@@ -18,12 +18,25 @@ Le backend se trouve dans le dossier `backend`, à côté de `frontend`. Un doss
 Toujours la dernière version, en TypeScript, avec :
 
 - **Le port 3001**, car Next.js utilise 3000. Choisissez un autre port avec `PORT`.
-- **CORS** pour votre frontend sur `http://localhost:3000`. Mettez d'autres adresses dans `FRONTEND_URL` (plusieurs,
-  séparées par des virgules).
+- **CORS** pour chaque port sur `localhost`, votre frontend peut donc appeler l'API tout de suite. En ligne, mettez les
+  adresses de votre site dans `FRONTEND_URL` (plusieurs, séparées par des virgules).
 - **`GET /api/health`**, qui répond `{ "status": "ok" }`, avec des tests
 - **Prettier** avec les mêmes réglages que le frontend
 
 À la fin, le CLI vérifie le backend : build, lint, les tests et `npm run start:dev` avec une réponse sur `/api/health`.
+
+## Relié au frontend
+
+Si vous choisissez un backend, la page d'accueil de votre frontend l'appelle tout de suite. Sous les choix, une ligne
+avec un point : vert avec **Backend connecté** quand `/api/health` répond, rouge avec **Backend injoignable** quand il
+ne tourne pas. Le texte existe dans les quatre langues.
+
+- **Next.js** : appelez l'API avec `api()` de `src/lib/api.ts`. L'adresse est dans `NEXT_PUBLIC_API_URL` (par défaut
+  `http://localhost:3001`).
+- **HTML** : appelez l'API avec `api()` dans `js/main.js`. Ouvrez le site avec `npm start` (sur
+  `http://localhost:3000`), pas comme fichier, sinon le navigateur ne peut pas joindre l'API.
+
+Les tests Playwright démarrent le backend eux-mêmes et attendent « Backend connecté » avant les captures d'écran.
 
 ## NestJS
 

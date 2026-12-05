@@ -18,12 +18,26 @@ De backend komt in de map `backend`, naast `frontend`. Een bestaande map `backen
 Altijd de nieuwste versie, in TypeScript, met:
 
 - **Poort 3001**, want Next.js gebruikt 3000. Een andere poort kies je met `PORT`.
-- **CORS** voor je frontend op `http://localhost:3000`. Andere adressen zet je in `FRONTEND_URL` (meerdere met komma's).
+- **CORS** voor elke poort op `localhost`, dus je frontend kan de API meteen aanspreken. Online zet je de adressen van
+  je site in `FRONTEND_URL` (meerdere met komma's).
 - **`GET /api/health`**, dat `{ "status": "ok" }` antwoordt, met tests
 - **Prettier** met dezelfde instellingen als de frontend
 
 Op het einde controleert de CLI de backend: build, lint, de tests en `npm run start:dev` met een antwoord op
 `/api/health`.
+
+## Gekoppeld aan de frontend
+
+Kies je een backend, dan spreekt de startpagina van je frontend hem meteen aan. Onder de keuzes staat een regel met een
+bolletje: groen met **Backend verbonden** als `/api/health` antwoordt, rood met **Backend niet bereikbaar** als hij niet
+draait. De tekst staat in de vier talen.
+
+- **Next.js**: de API roep je aan met `api()` uit `src/lib/api.ts`. Het adres staat in `NEXT_PUBLIC_API_URL` (standaard
+  `http://localhost:3001`).
+- **HTML**: de API roep je aan met `api()` in `js/main.js`. Open de site via `npm start` (op `http://localhost:3000`),
+  niet als bestand, anders kan de browser de API niet bereiken.
+
+De Playwright-tests starten de backend zelf mee en wachten op "Backend verbonden" voor ze screenshots nemen.
 
 ## NestJS
 
