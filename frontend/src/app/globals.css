@@ -677,3 +677,41 @@ a {
 .docs-prose .lui-codeblock-bar {
     min-height: 41px;
 }
+
+/* Zijbalk: één uitklapbaar blok per project. */
+.docs-nav-project + .docs-nav-project {
+    margin-top: 2px;
+}
+.docs-nav-project-trigger {
+    display: flex;
+    width: 100%;
+    gap: 9px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-2);
+}
+.docs-nav-project-trigger:hover:not(:disabled) {
+    background: var(--surface-3);
+    color: var(--text);
+}
+.docs-nav-project-trigger[data-current] {
+    color: var(--text);
+}
+.docs-nav-project-trigger[data-current] svg:first-child {
+    color: var(--accent);
+}
+.docs-nav-project-name {
+    flex: 1;
+    min-width: 0;
+}
+.docs-nav-project-trigger .lui-collapsible-chevron {
+    margin-left: auto;
+}
+.docs-nav-pages {
+    display: grid;
+    gap: 1px;
+    padding: 2px 0 8px 12px;
+    margin-left: 10px;
+    border-left: 1px solid var(--border);
+}

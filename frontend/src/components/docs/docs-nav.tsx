@@ -1,12 +1,33 @@
 'use client'
+import * as React from 'react'
 import { useTranslations } from 'next-intl'
-import { Icon } from '@/components/ui'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger, Icon } from '@/components/ui'
 import { Link, usePathname } from '@/i18n/navigation'
 import type { NavProject } from '@/lib/docs'
 
+const STORAGE_KEY = 'docs-nav-open'
+
+/** Welke projecten de bezoeker open heeft gezet; bewaard in de browser, zodat de keuze blijft na een klik. */
+function readOpen(): string[] {
+    try {
+        const value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+        return Array.isArray(value) ? value.filter(item => typeof item === 'string') : []
+    } catch {
+        return []
+    }
+}
+
+function writeOpen(open: string[]) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(open))
+    } catch {
+        // geen opslag beschikbaar (privévenster): dan onthouden we het gewoon niet
+    }
+}
+
 /**
- * De zijbalk: het project dat je bekijkt met zijn pagina's in volgorde (genummerd, het zijn stappen), daaronder de
- * andere projecten (een klik opent hun eerste pagina).
+ * De zijbalk: elk project is een blok dat je open- en dichtklapt (Collapsible van ProjectX UI), met zijn pagina's
+ * genummerd als stappen. Het project dat je bekijkt staat altijd open; welke andere je openzet, onthoudt de browser.
  */
 export function DocsNav({
     projects,
@@ -21,8 +42,26 @@ export function DocsNav({
 }) {
     const pathname = usePathname()
     const t = useTranslations('nav')
-    const active = projects.find(project => project.slug === current)
-    const others = projects.filter(project => project.slug !== current && project.pages.length > 0)
+    const visible = projects.filter(project => project.pages.length > 0)
+    const [expanded, setExpanded] = React.useState<string[]>(current ? [current] : [])
+
+    // Na het laden: de eerder opengezette projecten erbij (localStorage bestaat pas in de browser).
+    React.useEffect(() => {
+        setExpanded(value => [...new Set([...value, ...readOpen()])])
+    }, [])
+
+    // Naar een ander project genavigeerd: dat project gaat open.
+    const [shownFor, setShownFor] = React.useState(current)
+    if (shownFor !== current) {
+        setShownFor(current)
+        if (current && !expanded.includes(current)) setExpanded([...expanded, current])
+    }
+
+    const toggle = (slug: string, isOpen: boolean) => {
+        const next = isOpen ? [...new Set([...expanded, slug])] : expanded.filter(item => item !== slug)
+        setExpanded(next)
+        writeOpen(next)
+    }
 
     return (
         <nav className='docs-nav' aria-label={t('label')} data-open={open ? '' : undefined}>
@@ -38,38 +77,46 @@ export function DocsNav({
                 </span>
             </Link>
 
-            {active && (
-                <div className='docs-nav-group'>
-                    <div className='docs-nav-group-title'>{active.name}</div>
-                    {active.pages.map((page, index) => {
-                        const isActive = pathname === page.href || (index === 0 && pathname === `/${active.slug}`)
-                        return (
-                            <Link
-                                key={page.href}
-                                href={page.href}
-                                className='docs-nav-link'
-                                data-active={isActive ? '' : undefined}
-                                aria-current={isActive ? 'page' : undefined}
-                            >
-                                <span className='docs-nav-step'>{index + 1}</span>
-                                {page.title}
-                            </Link>
-                        )
-                    })}
-                </div>
-            )}
-
-            {others.length > 0 && (
-                <div className='docs-nav-group'>
-                    <div className='docs-nav-group-title'>{t('projects')}</div>
-                    {others.map(project => (
-                        <Link key={project.slug} href={`/${project.slug}`} className='docs-nav-link'>
+            <div className='docs-nav-group'>
+                <div className='docs-nav-group-title'>{t('projects')}</div>
+                {visible.map(project => (
+                    <Collapsible
+                        key={project.slug}
+                        className='docs-nav-project'
+                        open={expanded.includes(project.slug)}
+                        onOpenChange={isOpen => toggle(project.slug, isOpen)}
+                    >
+                        <CollapsibleTrigger
+                            chevron
+                            className='docs-nav-project-trigger'
+                            data-current={project.slug === current ? '' : undefined}
+                        >
                             <Icon name={project.icon} size={15} />
-                            {project.name}
-                        </Link>
-                    ))}
-                </div>
-            )}
+                            <span className='docs-nav-project-name'>{project.name}</span>
+                        </CollapsibleTrigger>
+                        <CollapsibleContent>
+                            <div className='docs-nav-pages'>
+                                {project.pages.map((page, index) => {
+                                    const isActive =
+                                        pathname === page.href || (index === 0 && pathname === `/${project.slug}`)
+                                    return (
+                                        <Link
+                                            key={page.href}
+                                            href={page.href}
+                                            className='docs-nav-link'
+                                            data-active={isActive ? '' : undefined}
+                                            aria-current={isActive ? 'page' : undefined}
+                                        >
+                                            <span className='docs-nav-step'>{index + 1}</span>
+                                            {page.title}
+                                        </Link>
+                                    )
+                                })}
+                            </div>
+                        </CollapsibleContent>
+                    </Collapsible>
+                ))}
+            </div>
         </nav>
     )
 }
