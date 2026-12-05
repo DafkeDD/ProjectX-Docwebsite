@@ -1,24 +1,40 @@
 ---
 title: Backend
-description: Un backend NestJS à côté de votre frontend, prêt à démarrer.
+description: Un backend à côté de votre frontend, avec NestJS ou Node.js avec Express, prêt à démarrer.
 ---
 
 ## La question
 
-Après les questions sur le frontend, le CLI demande quel backend vous voulez : **NestJS** ou **pas de backend**. Le
-backend se trouve dans le dossier `backend`, à côté de `frontend`. Un dossier `backend` existant n'est jamais écrasé.
+Après les questions sur le frontend, le CLI demande quel backend vous voulez :
 
-## NestJS
+- **NestJS** : un framework complet avec modules, contrôleurs et tests
+- **Node.js avec Express** : léger et sans structure imposée
+- **Pas de backend**
 
-Le CLI installe toujours la dernière version de NestJS, en TypeScript, et ajoute :
+Le backend se trouve dans le dossier `backend`, à côté de `frontend`. Un dossier `backend` existant n'est jamais écrasé.
+
+## Ce que chaque backend reçoit
+
+Toujours la dernière version, en TypeScript, avec :
 
 - **Le port 3001**, car Next.js utilise 3000. Choisissez un autre port avec `PORT`.
 - **CORS** pour votre frontend sur `http://localhost:3000`. Mettez d'autres adresses dans `FRONTEND_URL` (plusieurs,
   séparées par des virgules).
-- **`GET /api/health`**, qui répond `{ "status": "ok" }`, avec un test unitaire et un test e2e
+- **`GET /api/health`**, qui répond `{ "status": "ok" }`, avec des tests
 - **Prettier** avec les mêmes réglages que le frontend
 
 À la fin, le CLI vérifie le backend : build, lint, les tests et `npm run start:dev` avec une réponse sur `/api/health`.
+
+## NestJS
+
+Créé avec le `@nestjs/cli` officiel : ESM, Vitest pour les tests et oxlint. Le contrôle de santé se trouve dans
+`src/health/health.controller.ts`.
+
+## Node.js avec Express
+
+Express avec `cors`, en TypeScript. Pendant le développement, `tsx watch` exécute votre code directement ;
+`npm run build` le transforme en JavaScript dans `dist`. L'application est dans `src/app.ts`, les routes dans
+`src/routes/`. Tests avec Vitest et supertest.
 
 ## Démarrer
 
@@ -34,6 +50,6 @@ Ouvrez [http://localhost:3001/api/health](http://localhost:3001/api/health) pour
 ## Tester
 
 ```bash
-npm test             # tests unitaires
-npm run test:e2e     # tests e2e
+npm test             # les tests
+npm run test:e2e     # NestJS uniquement : les tests e2e
 ```

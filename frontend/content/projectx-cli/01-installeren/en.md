@@ -29,7 +29,7 @@ The CLI asks you these questions:
 3. **ProjectX UI**: add the components, yes or no (Next.js only)
 4. **Style**: one of the ProjectX UI colour themes (DafkeDD, Neutraal, Oceaan, Roos, Bos or Terra), each with its own
    colours and font
-5. **Backend**: NestJS or no backend (see [Backend](/projectx-cli/backend))
+5. **Backend**: NestJS, Node.js with Express or no backend (see [Backend](/projectx-cli/backend))
 
 Then the CLI installs everything in one go, with a single progress bar.
 
