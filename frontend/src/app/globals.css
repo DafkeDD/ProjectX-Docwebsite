@@ -449,122 +449,12 @@ a {
     margin-top: 18px;
 }
 
-/* Markdown-inhoud */
+/* Markdown-inhoud: de opmaak komt van de Markdown-component van ProjectX UI (lui-markdown-*). */
 .docs-prose {
     margin-top: 8px;
 }
-.docs-prose h2 {
-    font-size: 21px;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-top: 44px;
+.docs-prose .lui-markdown-h {
     scroll-margin-top: 80px;
-}
-.docs-prose h3 {
-    font-size: 16px;
-    font-weight: 650;
-    color: var(--text);
-    margin-top: 28px;
-    scroll-margin-top: 80px;
-}
-.docs-prose .docs-anchor {
-    text-decoration: none;
-}
-.docs-prose .docs-anchor:hover::after {
-    content: ' #';
-    color: var(--text-3);
-}
-.docs-prose p,
-.docs-prose li {
-    font-size: 15px;
-    color: var(--text-2);
-    line-height: 1.7;
-}
-.docs-prose p {
-    margin-top: 12px;
-}
-.docs-prose ul,
-.docs-prose ol {
-    margin-top: 12px;
-    padding-left: 22px;
-    display: grid;
-    gap: 6px;
-}
-.docs-prose a:not(.docs-anchor) {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-.docs-prose strong {
-    color: var(--text);
-    font-weight: 650;
-}
-.docs-prose :not(pre) > code {
-    overflow-wrap: anywhere;
-    font-family: var(--mono);
-    font-size: 0.88em;
-    padding: 2px 5px;
-    background: var(--surface-3);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    color: var(--text);
-}
-.docs-prose pre {
-    margin-top: 14px;
-    padding: 16px 18px;
-    overflow-x: auto;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    font-family: var(--mono);
-    font-size: 13px;
-    line-height: 1.65;
-    color: var(--text);
-}
-.docs-prose blockquote {
-    margin-top: 16px;
-    padding: 12px 16px;
-    border-left: 3px solid var(--accent);
-    background: var(--accent-tint);
-    border-radius: var(--r-sm);
-}
-.docs-prose blockquote p {
-    margin-top: 0;
-}
-.docs-prose table {
-    margin-top: 16px;
-    border-collapse: collapse;
-    width: 100%;
-    font-size: 14px;
-}
-.docs-prose th,
-.docs-prose td {
-    border: 1px solid var(--border);
-    padding: 8px 10px;
-    text-align: left;
-}
-.docs-prose th {
-    background: var(--surface-2);
-    color: var(--text);
-}
-.docs-prose img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    margin-top: 16px;
-    box-shadow: var(--sh-sm);
-}
-.docs-figure {
-    margin: 18px 0 0;
-}
-.docs-figure figcaption {
-    font-size: 13px;
-    color: var(--text-3);
-    margin-top: 8px;
-    text-align: center;
 }
 
 .docs-pager {
@@ -648,7 +538,7 @@ a {
 }
 
 /* Schermafbeelding van een gsm: smal en gecentreerd, niet over de hele breedte. */
-.docs-prose img[src*='-gsm'] {
+.docs-prose .lui-markdown-img[src*='-gsm'] {
     max-width: 320px;
     margin-inline: auto;
 }
@@ -658,24 +548,6 @@ a {
     .docs-palette {
         display: none;
     }
-}
-
-/* Codeblok in de tekst: de CodeBlock van ProjectX UI (de server toont dezelfde opmaak tot die geladen is). */
-.docs-prose .docs-codeblock {
-    margin-top: 14px;
-}
-.docs-prose .docs-codeblock pre {
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    padding: 14px 16px;
-}
-.docs-prose .docs-codeblock .lui-codeblock-pre {
-    padding: 14px 0;
-}
-.docs-prose .lui-codeblock-bar {
-    min-height: 41px;
 }
 
 /* Zijbalk: één uitklapbaar blok per project. */

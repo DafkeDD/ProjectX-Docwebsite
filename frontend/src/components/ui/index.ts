@@ -150,3 +150,4 @@ export * from "./eid-status";
 export * from "./eid-card";
 export * from "./eid-pin-dialog";
 export * from "./eid-reader-picker";
+export * from "./markdown";

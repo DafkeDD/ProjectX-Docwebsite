@@ -1,7 +1,7 @@
 {
   "name": "projectx-ui",
-  "version": "0.2.1",
-  "bijgewerkt": "2026-12-04T13:06:13.802Z",
+  "version": "0.3.0",
+  "bijgewerkt": "2026-12-05T09:24:40.650Z",
   "shared": {
     "cn.ts": "b84f15f031e6d252",
     "variants.ts": "65f6cd4338bfcb0f",
@@ -125,7 +125,7 @@
       "citations.css": "bae0bd6540079a0d"
     },
     "code-block": {
-      "code-block.tsx": "deb9179ce9993321",
+      "code-block.tsx": "b9577d2f5e190a94",
       "code-block.css": "017e907740f52910"
     },
     "collapsible": {
@@ -346,6 +346,11 @@
     "logout-button": {
       "logout-button.tsx": "6a308f7dcefbb34d",
       "logout-button.css": "f06d8afadccd5058"
+    },
+    "markdown": {
+      "markdown.tsx": "4958d470c0e233c0",
+      "markdown.css": "e7bb4b180064bb42",
+      "markdown-parser.ts": "2e9c2cdf7e88e540"
     },
     "marquee": {
       "marquee.tsx": "f3508eec9de91f9f",

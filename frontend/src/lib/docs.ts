@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { Marked, type Tokens } from 'marked'
+import { getHeadings, markdownToText, parseFrontmatter } from '@/components/ui/markdown-parser'
 import { PROJECTS, type Locale, type Project } from '../../content/projects'
 
 /**
@@ -29,7 +29,8 @@ export interface Page {
     href: string
     title: string
     description: string
-    html: string
+    /** De Markdown zonder frontmatter; de pagina toont die met <Markdown> van ProjectX UI. */
+    body: string
     headings: Heading[]
     /** true als de pagina (nog) niet in de gevraagde taal bestaat en we de Nederlandse tonen */
     fallback: boolean
@@ -49,16 +50,6 @@ export interface SearchEntry {
     text: string
 }
 
-/** Een slug uit een kop: "Wat je krijgt" → "wat-je-krijgt". */
-export const slugify = (text: string) =>
-    text
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .replace(/<[^>]+>/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
-
 /** De paginamappen van een project, in volgorde: [{ dir: '01-overzicht', slug: 'overzicht' }]. */
 export function pageDirs(project: string) {
     const root = path.join(CONTENT, project)
@@ -71,62 +62,6 @@ export function pageDirs(project: string) {
 }
 
 export const findProject = (slug: string) => PROJECTS.find(project => project.slug === slug)
-
-/** Titel en omschrijving uit de kop van het bestand, en de rest (de Markdown). */
-export function parseFrontmatter(source: string) {
-    const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source)
-    const data: Record<string, string> = {}
-    if (match)
-        for (const line of match[1].split(/\r?\n/)) {
-            const [, key, value] = /^(\w+):\s*(.*)$/.exec(line) ?? []
-            if (key) data[key] = value.replace(/^["']|["']$/g, '')
-        }
-    return { data, body: match ? source.slice(match[0].length) : source }
-}
-
-const escapeHtml = (value: string) =>
-    value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-
-/** Markdown naar HTML: koppen krijgen een id (voor de inhoudstafel), afbeeldingen een onderschrift. */
-export function renderMarkdown(markdown: string) {
-    const headings: Heading[] = []
-    const used = new Map<string, number>()
-    const marked = new Marked({
-        gfm: true,
-        renderer: {
-            heading({ tokens, depth }: Tokens.Heading) {
-                const html = this.parser.parseInline(tokens)
-                const base = slugify(html) || 'sectie'
-                const count = used.get(base) ?? 0
-                used.set(base, count + 1)
-                const id = count ? `${base}-${count}` : base
-                if (depth === 2 || depth === 3) headings.push({ id, text: html.replace(/<[^>]+>/g, ''), depth })
-                return `<h${depth} id="${id}"><a href="#${id}" class="docs-anchor">${html}</a></h${depth}>\n`
-            },
-            image({ href, title, text }: Tokens.Image) {
-                const img = `<img src="${href}" alt="${text}" loading="lazy" />`
-                return title ? `<figure class="docs-figure">${img}<figcaption>${title}</figcaption></figure>` : img
-            },
-            code({ text, lang }: Tokens.Code) {
-                // DocsProse vervangt dit in de browser door de CodeBlock van ProjectX UI (kleuren + kopieerknop).
-                // Tot dan dezelfde opmaak, zodat er niets verspringt.
-                const language = escapeHtml((lang ?? '').split(/\s/)[0])
-                return (
-                    `<div class="lui-codeblock docs-codeblock" data-lang="${language}" data-code="${escapeHtml(text)}">` +
-                    `<div class="lui-codeblock-bar"><span class="lui-codeblock-lang">${language}</span></div>` +
-                    `<pre class="lui-codeblock-pre"><code>${escapeHtml(text)}</code></pre></div>\n`
-                )
-            },
-            link({ href, title, tokens }: Tokens.Link) {
-                const text = this.parser.parseInline(tokens)
-                const external = /^https?:\/\//.test(href)
-                return `<a href="${href}"${title ? ` title="${title}"` : ''}${external ? ' target="_blank" rel="noreferrer"' : ''}>${text}</a>`
-            }
-        }
-    })
-    const html = marked.parse(markdown, { async: false })
-    return { html, headings }
-}
 
 function readPage(project: string, dir: string, locale: Locale) {
     for (const [candidate, fallback] of [
@@ -148,15 +83,15 @@ export function getPage(projectSlug: string, slug: string | undefined, locale: L
     if (!entry) return null
     const read = readPage(projectSlug, entry.dir, locale)
     if (!read) return null
-    const { data, body } = parseFrontmatter(read.source)
-    const { html, headings } = renderMarkdown(body)
+    const { data, content } = parseFrontmatter(read.source)
+    const headings = getHeadings(content).map(heading => ({ id: heading.id, text: heading.text, depth: heading.level }))
     return {
         project,
         slug: entry.slug,
         href: `/${projectSlug}/${entry.slug}`,
         title: data.title ?? entry.slug,
         description: data.description ?? '',
-        html,
+        body: content,
         headings,
         fallback: read.fallback
     }
@@ -199,7 +134,7 @@ export function searchIndex(locale: Locale): SearchEntry[] {
                     href: page.href,
                     title: page.title,
                     project: project.name,
-                    text: [page.description, page.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')].join(' ')
+                    text: [page.description, markdownToText(page.body)].join(' ')
                 }
             ]
         })

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { Alert, Icon } from '@/components/ui'
-import { DocsProse } from '@/components/docs/docs-prose'
+import { Alert, Icon, Markdown } from '@/components/ui'
 import { DocsShell } from '@/components/docs/docs-shell'
 import { Link } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
@@ -54,7 +53,12 @@ export default async function DocPage({ params }: { params: Params }) {
                             {t('fallback')}
                         </Alert>
                     )}
-                    <DocsProse html={page.html} />
+                    <Markdown
+                        source={page.body}
+                        className='docs-prose'
+                        copyLabel={t('copy')}
+                        copiedLabel={t('copied')}
+                    />
                     {(prev || next) && (
                         <nav className='docs-pager' aria-label={t('pager')}>
                             {prev && (

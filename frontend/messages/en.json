@@ -35,6 +35,8 @@
         "prev": "Previous",
         "next": "Next",
         "pager": "Previous and next page",
-        "fallback": "This page is not available in your language yet. You are reading the Dutch version."
+        "fallback": "This page is not available in your language yet. You are reading the Dutch version.",
+        "copy": "Copy code",
+        "copied": "Copied"
     }
 }
