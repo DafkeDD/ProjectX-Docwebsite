@@ -40,4 +40,17 @@ Vor den Tests entfernt Playwright alle Testkonten (E-Mail-Adressen auf `.test`),
 ist. Nach den Tests stellt `npm run db:seed:test` den Testbenutzer aus `backend/.env` wieder her: E-Mail bestätigt, mit
 der virtuellen Karte verknüpft, mit 2FA. Dieses Skript läuft nicht in Produktion.
 
+## Die Backend-Tests
+
+```bash
+cd backend
+npm test             # Unit: TOTP, Wiederherstellungscodes, Passwörter
+npm run test:e2e     # jede Route der API, mit der virtuellen eID
+```
+
+Die E2E-Tests sprechen direkt mit der API (Vitest und supertest) und testen auch die Sicherheit: Ein 6-stelliger Code
+funktioniert nur einmal, ein POST von einer anderen Website wird abgelehnt (`origin-not-allowed`) und keine Antwort der
+API wird zwischengespeichert. Die Testrouten (`/api/dev/...`) gibt es nur mit `PASPORT_DEV_ROUTES=true`, nie in
+Produktion.
+
 Die Regel: Jeder neue Knopf und jede neue Funktion, in jeder App, bekommt einen Playwright-Test.
