@@ -48,6 +48,8 @@ Sans question :
 
 À la fin, le CLI teste lui-même votre nouvelle application : `npm run dev` doit démarrer sans erreurs et le test
 Playwright doit réussir.
+Ensuite il fait le ménage : Next.js laisse un dossier `cache` vide pendant ce test, qui est supprimé (un dossier qui
+contient quelque chose reste toujours).
 
 ## Démarrer
 

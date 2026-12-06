@@ -47,6 +47,8 @@ Zonder dat je erom vraagt:
 - **Prettier** met vaste instellingen, en **Playwright** dat elke taal test op computer en gsm
 
 Op het einde test de CLI je nieuwe app zelf: `npm run dev` moet zonder fouten starten en de Playwright-test moet slagen.
+Daarna ruimt hij op: Next.js laat bij die test een lege map `cache` achter, die verdwijnt weer (een map met
+inhoud blijft altijd staan).
 
 ## Starten
 

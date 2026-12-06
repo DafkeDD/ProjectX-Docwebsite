@@ -22,7 +22,7 @@ Nothing happens on GitHub during the installation. At the end the CLI asks:
 If you say **yes**, the CLI:
 
 1. sets up git in your project folder (branch `main`)
-2. creates a `.gitignore`, so `node_modules`, builds and test reports stay out
+2. creates a `.gitignore`, so `node_modules`, builds, test reports and the TypeScript build files (`*.tsbuildinfo`) stay out
 3. makes the first commit, with frontend and backend together
 4. creates the repo on GitHub and pushes everything
 

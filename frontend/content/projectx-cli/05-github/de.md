@@ -23,7 +23,7 @@ Während der Installation passiert auf GitHub noch nichts. Am Ende fragt die CLI
 Sagst du **ja**, dann:
 
 1. richtet die CLI git in deinem Projektordner ein (Branch `main`)
-2. legt sie eine `.gitignore` an, damit `node_modules`, Builds und Testberichte draußen bleiben
+2. legt sie eine `.gitignore` an, damit `node_modules`, Builds, Testberichte und die Build-Dateien von TypeScript (`*.tsbuildinfo`) draußen bleiben
 3. macht sie den ersten Commit, mit Frontend und Backend zusammen
 4. legt sie das Repo auf GitHub an und pusht alles
 

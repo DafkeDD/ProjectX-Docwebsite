@@ -22,7 +22,7 @@ Tijdens de installatie gebeurt er nog niets op GitHub. Op het einde vraagt de CL
 Zeg je **ja**, dan:
 
 1. zet de CLI git klaar in je projectmap (branch `main`)
-2. maakt hij een `.gitignore`, zodat `node_modules`, builds en testrapporten er niet in komen
+2. maakt hij een `.gitignore`, zodat `node_modules`, builds, testrapporten en de bouwbestanden van TypeScript (`*.tsbuildinfo`) er niet in komen
 3. maakt hij de eerste commit, met frontend en backend samen
 4. maakt hij de repo aan op GitHub en pusht hij alles
 

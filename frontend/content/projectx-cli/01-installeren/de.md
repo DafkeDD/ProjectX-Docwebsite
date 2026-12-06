@@ -48,6 +48,8 @@ Ohne Frage:
 
 Am Ende testet die CLI deine neue App selbst: `npm run dev` muss ohne Fehler starten und der Playwright-Test muss
 bestehen.
+Danach räumt sie auf: Next.js lässt bei diesem Test einen leeren Ordner `cache` zurück, der wieder verschwindet (ein
+Ordner mit Inhalt bleibt immer).
 
 ## Starten
 

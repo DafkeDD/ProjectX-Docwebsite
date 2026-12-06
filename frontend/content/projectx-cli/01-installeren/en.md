@@ -47,6 +47,8 @@ Without asking:
 - **Prettier** with fixed settings, and **Playwright**, which tests every language on computer and phone
 
 At the end the CLI tests your new app itself: `npm run dev` must start without errors and the Playwright test must pass.
+Afterwards it cleans up: Next.js leaves an empty `cache` folder behind during that test, which is removed again (a folder
+with contents always stays).
 
 ## Run it
 

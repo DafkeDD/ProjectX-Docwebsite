@@ -24,7 +24,7 @@ Rien ne se passe sur GitHub pendant l'installation. À la fin, le CLI demande :
 Si vous répondez **oui**, le CLI :
 
 1. prépare git dans votre dossier de projet (branche `main`)
-2. crée un `.gitignore`, pour que `node_modules`, les builds et les rapports de test n'y entrent pas
+2. crée un `.gitignore`, pour que `node_modules`, les builds, les rapports de test et les fichiers de build de TypeScript (`*.tsbuildinfo`) n'y entrent pas
 3. fait le premier commit, avec le frontend et le backend ensemble
 4. crée le dépôt sur GitHub et y pousse tout
 
