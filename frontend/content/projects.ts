@@ -33,10 +33,10 @@ export const PROJECTS: Project[] = [
         name: 'Pasport',
         icon: 'idcard',
         description: {
-            nl: 'De documentatie van Pasport.',
-            en: 'The documentation of Pasport.',
-            fr: 'La documentation de Pasport.',
-            de: 'Die Dokumentation von Pasport.'
+            nl: 'Eén veilige aanmelding voor alle ProjectX-apps: registreren met je eID, aanmelden met 2FA of eID + PIN.',
+            en: 'One secure sign-in for every ProjectX app: register with your eID, sign in with 2FA or eID + PIN.',
+            fr: 'Une connexion sécurisée pour toutes les apps ProjectX : inscription avec votre eID, connexion avec 2FA ou eID + PIN.',
+            de: 'Eine sichere Anmeldung für alle ProjectX-Apps: Registrierung mit der eID, Anmeldung mit 2FA oder eID + PIN.'
         }
     }
 ]

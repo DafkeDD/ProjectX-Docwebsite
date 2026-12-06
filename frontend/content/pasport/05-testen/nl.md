@@ -1,0 +1,43 @@
+---
+title: Testen met Playwright
+description: Playwright test elke knop en elke functie van Pasport, ook zichtbaar op je scherm.
+---
+
+## Starten
+
+```bash
+cd frontend
+npm run test:e2e        # onzichtbaar
+npm run test:e2e:show   # in een zichtbare browser, traag genoeg om mee te kijken
+```
+
+Playwright start alles zelf op eigen poorten, los van `npm run dev`:
+
+| Wat                             | Poort |
+| ------------------------------- | ----- |
+| Frontend                        | 4100  |
+| Backend                         | 4101  |
+| Virtuele eID (dafke-eid --mock) | 47821 |
+
+## Wat getest wordt
+
+1. De startpagina: de knoppen, de taal en licht/donker.
+2. Registreren met de virtuele eID en PIN 1234, met de foutgevallen (wachtwoorden verschillen, te kort).
+3. Dezelfde eID een tweede keer registreren: geweigerd.
+4. Aanmelden vóór de bevestiging (wachtwoord en eID): geweigerd, en de mail opnieuw sturen.
+5. De bevestigingslink uit de testmailbox, en een ongeldige link.
+6. Een verkeerd wachtwoord.
+7. 2FA instellen: de QR-code, eerst een verkeerde code, dan de juiste, en de 10 herstelcodes.
+8. Aanmelden met wachtwoord en code, met wachtwoord en herstelcode (die maar één keer werkt), en met eID + PIN (eerst
+   een verkeerde PIN).
+9. Afmelden, en de links tussen de schermen.
+
+Playwright berekent de code van 6 cijfers zelf uit de sleutel op het scherm, net zoals een authenticator-app.
+
+## De testgebruiker
+
+Voor de tests ruimt Playwright alle testaccounts op (e-mailadressen op `.test`), zodat de virtuele eID weer vrij is. Na
+de tests zet `npm run db:seed:test` de testgebruiker van `backend/.env` terug: e-mail bevestigd, gekoppeld aan de
+virtuele kaart, met 2FA. Dat script weigert in productie.
+
+De afspraak: elke nieuwe knop of functie, in elke app, krijgt een Playwright-test.

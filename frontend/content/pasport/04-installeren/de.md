@@ -1,0 +1,57 @@
+---
+title: Installieren und starten
+description:
+    Pasport auf deinem eigenen PC laufen lassen. Datenbank, Geheimnisse, Backend, Frontend und eine virtuelle eID-Karte.
+---
+
+## Was du brauchst
+
+- Node.js 24.7 oder neuer (für argon2 in `node:crypto`)
+- Docker Desktop (für PostgreSQL)
+- Für eine echte eID: einen Kartenleser und das Programm **dafke-eid** (siehe ProjectX-eID). Ohne Kartenleser kannst du
+  eine virtuelle Karte verwenden.
+
+## Beim ersten Mal
+
+```bash
+cd backend
+npm install
+npm run setup          # erstellt die Geheimnisse in backend/.env
+npm run db:seed:test   # der Testbenutzer für Playwright
+cd ../frontend
+npm install
+```
+
+`npm run setup` ergänzt in `backend/.env`, was noch fehlt, und überschreibt nichts:
+
+| Schlüssel                                                   | Was                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------- |
+| `TOTP_KEY`                                                  | verschlüsselt die 2FA-Schlüssel (32 Bytes)            |
+| `EID_HMAC_KEY`                                              | für den HMAC der Nationalregisternummer (32 Bytes)    |
+| `E2E_USER_EMAIL`, `E2E_USER_PASSWORD`, `E2E_TOTP_SECRET`    | der Testbenutzer (Passwort mit 32 Zeichen)            |
+| `EID_TEST_ROOTS=true`                                       | vertraut der virtuellen Testkarte (nie in Produktion) |
+| `PASPORT_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM` | leer: fülle sie selbst aus                            |
+
+Geheimnisse stehen nie im Code, nur in `backend/.env` (und diese Datei steht in `.gitignore`).
+
+## Starten
+
+In drei Terminals:
+
+```bash
+cd backend && npm run dev        # Datenbank, Migrationen und das Backend auf 4001
+cd backend && npm run eid:mock   # nur ohne Kartenleser: virtuelle Karte auf 47821
+cd frontend && npm run dev       # das Frontend auf http://localhost:4000
+```
+
+Mit der virtuellen Karte startest du das Frontend mit `NEXT_PUBLIC_EID_BRIDGE_URL=http://127.0.0.1:47821`. Die virtuelle
+Karte gehört Jan Pieter Specimen, mit PIN 1234.
+
+## Mail
+
+Ohne `PASPORT_SMTP_HOST` verschickt Pasport (nur außerhalb der Produktion) keine E-Mails, sondern speichert sie in der
+Datenbank. Du liest sie unter [http://localhost:4000/dev/mail](http://localhost:4000/dev/mail), mit klickbaren Links.
+
+Für echte E-Mails: ein eigenes Postfach (z. B. `noreply@...`), immer TLS (Port 465, oder 587 mit STARTTLS), und SPF,
+DKIM und DMARC für deine Domain eingerichtet. In Produktion startet Pasport nicht ohne `PASPORT_SMTP_HOST`. Der Name
+beginnt mit `PASPORT_`, damit ein `SMTP_HOST` eines anderen Projekts auf deinem PC Pasport nie mailen lässt.

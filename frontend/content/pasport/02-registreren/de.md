@@ -1,0 +1,43 @@
+---
+title: Registrieren
+description:
+    Ein Konto in drei Schritten. Zuerst deine eID mit PIN, dann E-Mail, Passwort und Praxis, dann die Bestätigungsmail.
+---
+
+## Schritt 1: deine eID
+
+Stecke deine eID in den Kartenleser. Pasport zeigt sofort, wem die Karte gehört („eID von ..."). Gib deine PIN ein und
+klicke auf **eID einlesen**. Die Karte signiert eine einmalige Anfrage von Pasport; Pasport prüft diese Signatur und das
+Zertifikat der Karte.
+
+Deine PIN geht nur an deinen Kartenleser, über das Programm dafke-eid auf deinem PC. Läuft dafke-eid nicht, steckt keine
+Karte im Leser oder ist die PIN falsch, sagt Pasport das in einfachen Worten (mit den verbleibenden Versuchen).
+
+Gehört diese eID schon zu einem Konto, endet es hier: eine eID, ein Konto.
+
+## Schritt 2: dein Konto
+
+Pasport begrüßt dich mit deinem Vornamen und fragt nach:
+
+- **E-Mail-Adresse**
+- **Passwort**: mindestens 12 Zeichen, zweimal
+- **Name deiner Praxis**: Pasport legt sie an und du wirst ihr Administrator
+
+## Schritt 3: deine E-Mail bestätigen
+
+Du bekommst eine E-Mail mit einem Link, der 24 Stunden gültig ist. Klicke darauf und deine E-Mail-Adresse ist bestätigt.
+Erst danach kannst du dich anmelden. Keine E-Mail bekommen? Auf dem Anmeldebildschirm gibt es einen Knopf, um sie erneut
+zu senden.
+
+Existiert die E-Mail-Adresse schon, sagt Pasport das nicht auf dem Bildschirm (so kann niemand herausfinden, wer ein
+Konto hat). Der Inhaber dieser Adresse bekommt aber eine E-Mail.
+
+## Bei deiner ersten Anmeldung: 2FA
+
+Beim ersten Anmelden richtest du die Zwei-Faktor-Bestätigung ein:
+
+1. Scanne den QR-Code mit einer Authenticator-App (Microsoft Authenticator, Google Authenticator, ...). Klappt das
+   Scannen nicht, steht der Schlüssel auch als Text da.
+2. Gib den 6-stelligen Code aus der App ein.
+3. Du bekommst **10 Wiederherstellungscodes**. Bewahre sie gut auf: Du siehst sie nur einmal. Jeder Code funktioniert
+   einmal, für den Fall, dass du dein Telefon nicht dabeihast.

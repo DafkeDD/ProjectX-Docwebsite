@@ -1,0 +1,43 @@
+---
+title: Testing with Playwright
+description: Playwright tests every button and every feature of Pasport, also visible on your screen.
+---
+
+## Run
+
+```bash
+cd frontend
+npm run test:e2e        # invisible
+npm run test:e2e:show   # in a visible browser, slow enough to follow along
+```
+
+Playwright starts everything itself on ports of its own, separate from `npm run dev`:
+
+| What                           | Port  |
+| ------------------------------ | ----- |
+| Frontend                       | 4100  |
+| Backend                        | 4101  |
+| Virtual eID (dafke-eid --mock) | 47821 |
+
+## What is tested
+
+1. The home page: the buttons, the language and light/dark.
+2. Registering with the virtual eID and PIN 1234, with the error cases (passwords differ, too short).
+3. Registering the same eID a second time: refused.
+4. Signing in before confirmation (password and eID): refused, and sending the email again.
+5. The confirmation link from the test mailbox, and an invalid link.
+6. A wrong password.
+7. Setting up 2FA: the QR code, a wrong code first, then the right one, and the 10 recovery codes.
+8. Signing in with password and code, with password and recovery code (which works only once), and with eID + PIN (a
+   wrong PIN first).
+9. Signing out, and the links between the screens.
+
+Playwright computes the 6-digit code itself from the key on the screen, just like an authenticator app.
+
+## The test user
+
+Before the tests Playwright removes all test accounts (email addresses ending in `.test`), so the virtual eID is free
+again. After the tests `npm run db:seed:test` restores the test user from `backend/.env`: email confirmed, linked to the
+virtual card, with 2FA. That script refuses to run in production.
+
+The rule: every new button or feature, in every app, gets a Playwright test.

@@ -1,0 +1,43 @@
+---
+title: Register
+description:
+    Create an account in three steps. First your eID with PIN, then email, password and practice, then the confirmation
+    email.
+---
+
+## Step 1: your eID
+
+Insert your eID into the card reader. Pasport shows straight away whose card it is ("eID of ..."). Enter your PIN and
+click **Read eID**. The card signs a one-time challenge from Pasport; Pasport checks that signature and the card's
+certificate.
+
+Your PIN only goes to your card reader, through the dafke-eid program on your computer. If dafke-eid is not running,
+there is no card in the reader or the PIN is wrong, Pasport says so in plain words (with the attempts you have left).
+
+If this eID already belongs to an account, it stops here: one eID, one account.
+
+## Step 2: your account
+
+Pasport greets you by your first name and asks for:
+
+- **Email address**
+- **Password**: at least 12 characters, twice
+- **Name of your practice**: Pasport creates it and you become its administrator
+
+## Step 3: confirm your email
+
+You get an email with a link that is valid for 24 hours. Click it and your email address is confirmed. Only then can you
+sign in. No email? The sign-in screen has a button to send it again.
+
+If the email address already exists, Pasport does not say so on screen (so nobody can find out who has an account). The
+owner of that address does get an email.
+
+## At your first sign-in: 2FA
+
+The first time you sign in, you set up two-step verification:
+
+1. Scan the QR code with an authenticator app (Microsoft Authenticator, Google Authenticator, ...). If scanning does not
+   work, the key is shown as text too.
+2. Enter the 6-digit code from the app.
+3. You get **10 recovery codes**. Keep them safe: you only see them once. Each code works once, for when you don't have
+   your phone.

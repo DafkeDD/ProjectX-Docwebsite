@@ -1,0 +1,56 @@
+---
+title: Installeren en starten
+description: Pasport op je eigen pc laten draaien. Database, geheimen, backend, frontend en een virtuele eID-kaart.
+---
+
+## Wat je nodig hebt
+
+- Node.js 24.7 of later (voor argon2 in `node:crypto`)
+- Docker Desktop (voor PostgreSQL)
+- Voor een echte eID: een kaartlezer en het programma **dafke-eid** (zie ProjectX-eID). Zonder kaartlezer kan je een
+  virtuele kaart gebruiken.
+
+## De eerste keer
+
+```bash
+cd backend
+npm install
+npm run setup          # maakt de geheimen in backend/.env
+npm run db:seed:test   # de testgebruiker voor Playwright
+cd ../frontend
+npm install
+```
+
+`npm run setup` vult `backend/.env` aan met wat er nog ontbreekt en overschrijft niets:
+
+| Sleutel                                                     | Wat                                                  |
+| ----------------------------------------------------------- | ---------------------------------------------------- |
+| `TOTP_KEY`                                                  | versleutelt de 2FA-sleutels (32 bytes)               |
+| `EID_HMAC_KEY`                                              | voor de HMAC van het rijksregisternummer (32 bytes)  |
+| `E2E_USER_EMAIL`, `E2E_USER_PASSWORD`, `E2E_TOTP_SECRET`    | de testgebruiker (wachtwoord van 32 tekens)          |
+| `EID_TEST_ROOTS=true`                                       | vertrouwt de virtuele testkaart (nooit in productie) |
+| `PASPORT_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM` | leeg: vul ze zelf in                                 |
+
+Geheimen staan nooit in de code, alleen in `backend/.env` (en dat bestand staat in `.gitignore`).
+
+## Starten
+
+In drie terminals:
+
+```bash
+cd backend && npm run dev        # database, migraties en de backend op 4001
+cd backend && npm run eid:mock   # alleen zonder kaartlezer: virtuele kaart op 47821
+cd frontend && npm run dev       # de frontend op http://localhost:4000
+```
+
+Met de virtuele kaart start je de frontend met `NEXT_PUBLIC_EID_BRIDGE_URL=http://127.0.0.1:47821`. De virtuele kaart is
+van Jan Pieter Specimen, met PIN 1234.
+
+## Mail
+
+Zonder `PASPORT_SMTP_HOST` verstuurt Pasport (alleen buiten productie) geen mails maar bewaart ze in de database. Je
+leest ze op [http://localhost:4000/dev/mail](http://localhost:4000/dev/mail), met klikbare links.
+
+Voor echte mails: een eigen mailbox (bv. `noreply@...`), altijd TLS (poort 465, of 587 met STARTTLS), en SPF, DKIM en
+DMARC ingesteld bij je domein. In productie weigert Pasport te starten zonder `PASPORT_SMTP_HOST`. De naam begint met
+`PASPORT_`, zodat een `SMTP_HOST` van een ander project op je pc Pasport nooit laat mailen.

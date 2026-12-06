@@ -1,0 +1,44 @@
+---
+title: S'inscrire
+description:
+    Créer un compte en trois étapes. D'abord votre eID avec PIN, puis e-mail, mot de passe et cabinet, puis l'e-mail de
+    confirmation.
+---
+
+## Étape 1 : votre eID
+
+Insérez votre eID dans le lecteur. Pasport affiche tout de suite à qui appartient la carte (« eID de ... »). Entrez
+votre PIN et cliquez sur **Lire l'eID**. La carte signe une question unique de Pasport ; Pasport vérifie cette signature
+et le certificat de la carte.
+
+Votre PIN va uniquement à votre lecteur, via le programme dafke-eid sur votre ordinateur. Si dafke-eid ne fonctionne
+pas, s'il n'y a pas de carte dans le lecteur ou si le PIN est faux, Pasport le dit en mots simples (avec le nombre
+d'essais restants).
+
+Si cette eID appartient déjà à un compte, cela s'arrête ici : une eID, un compte.
+
+## Étape 2 : votre compte
+
+Pasport vous salue par votre prénom et demande :
+
+- **Adresse e-mail**
+- **Mot de passe** : au moins 12 caractères, deux fois
+- **Nom de votre cabinet** : Pasport le crée et vous en devenez l'administrateur
+
+## Étape 3 : confirmer votre e-mail
+
+Vous recevez un e-mail avec un lien valable 24 heures. Cliquez dessus et votre adresse est confirmée. Ce n'est
+qu'ensuite que vous pouvez vous connecter. Rien reçu ? L'écran de connexion a un bouton pour le renvoyer.
+
+Si l'adresse e-mail existe déjà, Pasport ne le dit pas à l'écran (ainsi personne ne peut savoir qui a un compte). Le
+propriétaire de cette adresse reçoit bien un e-mail.
+
+## À votre première connexion : 2FA
+
+La première fois que vous vous connectez, vous configurez la vérification en deux étapes :
+
+1. Scannez le code QR avec une app d'authentification (Microsoft Authenticator, Google Authenticator, ...). Si le scan
+   ne fonctionne pas, la clé est aussi affichée en texte.
+2. Entrez le code à 6 chiffres de l'app.
+3. Vous recevez **10 codes de récupération**. Conservez-les bien : vous ne les voyez qu'une fois. Chaque code fonctionne
+   une fois, pour quand vous n'avez pas votre téléphone.

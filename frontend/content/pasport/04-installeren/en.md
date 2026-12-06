@@ -1,0 +1,56 @@
+---
+title: Install and start
+description: Run Pasport on your own computer. Database, secrets, backend, frontend and a virtual eID card.
+---
+
+## What you need
+
+- Node.js 24.7 or later (for argon2 in `node:crypto`)
+- Docker Desktop (for PostgreSQL)
+- For a real eID: a card reader and the **dafke-eid** program (see ProjectX-eID). Without a card reader you can use a
+  virtual card.
+
+## The first time
+
+```bash
+cd backend
+npm install
+npm run setup          # creates the secrets in backend/.env
+npm run db:seed:test   # the test user for Playwright
+cd ../frontend
+npm install
+```
+
+`npm run setup` adds whatever is missing to `backend/.env` and overwrites nothing:
+
+| Key                                                         | What                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------- |
+| `TOTP_KEY`                                                  | encrypts the 2FA keys (32 bytes)                        |
+| `EID_HMAC_KEY`                                              | for the HMAC of the national register number (32 bytes) |
+| `E2E_USER_EMAIL`, `E2E_USER_PASSWORD`, `E2E_TOTP_SECRET`    | the test user (32-character password)                   |
+| `EID_TEST_ROOTS=true`                                       | trusts the virtual test card (never in production)      |
+| `PASPORT_SMTP_HOST`, `_PORT`, `_USER`, `_PASSWORD`, `_FROM` | empty: fill them in yourself                            |
+
+Secrets are never in the code, only in `backend/.env` (and that file is in `.gitignore`).
+
+## Start
+
+In three terminals:
+
+```bash
+cd backend && npm run dev        # database, migrations and the backend on 4001
+cd backend && npm run eid:mock   # only without a card reader: virtual card on 47821
+cd frontend && npm run dev       # the frontend on http://localhost:4000
+```
+
+With the virtual card, start the frontend with `NEXT_PUBLIC_EID_BRIDGE_URL=http://127.0.0.1:47821`. The virtual card
+belongs to Jan Pieter Specimen, with PIN 1234.
+
+## Mail
+
+Without `PASPORT_SMTP_HOST` Pasport (outside production only) sends no emails but stores them in the database. You read
+them at [http://localhost:4000/dev/mail](http://localhost:4000/dev/mail), with clickable links.
+
+For real emails: a mailbox of its own (e.g. `noreply@...`), always TLS (port 465, or 587 with STARTTLS), and SPF, DKIM
+and DMARC set up for your domain. In production Pasport refuses to start without `PASPORT_SMTP_HOST`. The name starts
+with `PASPORT_` so that an `SMTP_HOST` of another project on your computer can never make Pasport send mail.
