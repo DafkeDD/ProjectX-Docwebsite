@@ -24,4 +24,5 @@ The CLI changes the default style in the files it created and formats them with 
 - Refresh the screenshots of the Playwright test with `npm run test:e2e:update`
 - For HTML with Tailwind: `npm run build`
 
-> A style you already picked in the browser stays there until you pick another one.
+> The browser shows the new style right away. A choice on the page only counts as long as the style from the CLI stays
+> the same: a new project on the same port also starts with the style you picked in the CLI.

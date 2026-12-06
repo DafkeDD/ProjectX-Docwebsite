@@ -26,4 +26,5 @@ Le CLI modifie le style par défaut dans les fichiers qu'il a créés et les met
 - Renouvelez les captures d'écran du test Playwright avec `npm run test:e2e:update`
 - Pour HTML avec Tailwind : `npm run build`
 
-> Un style déjà choisi dans le navigateur y reste jusqu'à ce que vous en choisissiez un autre.
+> Le navigateur affiche tout de suite le nouveau style. Un choix sur la page ne vaut que tant que le style du CLI reste
+> le même : un nouveau projet sur le même port commence lui aussi avec le style choisi dans le CLI.

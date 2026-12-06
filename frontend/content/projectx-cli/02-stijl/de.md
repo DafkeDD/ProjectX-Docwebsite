@@ -24,4 +24,5 @@ Die CLI ändert den Standardstil in den Dateien, die sie erstellt hat, und forma
 - Erneuere die Screenshots des Playwright-Tests mit `npm run test:e2e:update`
 - Bei HTML mit Tailwind: `npm run build`
 
-> Ein Stil, den du im Browser schon gewählt hast, bleibt dort, bis du einen anderen wählst.
+> Der Browser zeigt sofort den neuen Stil. Eine Wahl auf der Seite gilt nur, solange der Stil aus der CLI gleich bleibt:
+> Auch ein neues Projekt auf demselben Port beginnt mit dem Stil, den du in der CLI gewählt hast.

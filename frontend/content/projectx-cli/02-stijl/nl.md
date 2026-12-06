@@ -24,4 +24,5 @@ De CLI past de standaardstijl aan in de bestanden die hij aanmaakte en maakt ze 
 - Vernieuw de screenshots van de Playwright-test met `npm run test:e2e:update`
 - Bij HTML met Tailwind: `npm run build`
 
-> Een stijl die je al in de browser koos, blijft daar staan tot je een andere kiest.
+> De browser toont meteen de nieuwe stijl. Een keuze op de pagina geldt alleen zolang de stijl uit de CLI dezelfde
+> blijft: ook een nieuw project op dezelfde poort begint met de stijl die je in de CLI koos.
