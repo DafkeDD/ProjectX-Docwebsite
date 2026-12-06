@@ -55,3 +55,7 @@ Datenbank. Du liest sie unter [http://localhost:4000/dev/mail](http://localhost:
 Für echte E-Mails: ein eigenes Postfach (z. B. `noreply@...`), immer TLS (Port 465, oder 587 mit STARTTLS), und SPF,
 DKIM und DMARC für deine Domain eingerichtet. In Produktion startet Pasport nicht ohne `PASPORT_SMTP_HOST`. Der Name
 beginnt mit `PASPORT_`, damit ein `SMTP_HOST` eines anderen Projekts auf deinem PC Pasport nie mailen lässt.
+
+![Das Test-Postfach unter /dev/mail, mit klickbaren Links.](/screenshots/pasport/testmailbox-de.jpg 'Das Test-Postfach unter /dev/mail, mit klickbaren Links')
+
+![Nach einem Klick auf den Link ist deine E-Mail-Adresse bestätigt.](/screenshots/pasport/bevestigd-de.jpg 'Nach einem Klick auf den Link ist deine E-Mail-Adresse bestätigt')

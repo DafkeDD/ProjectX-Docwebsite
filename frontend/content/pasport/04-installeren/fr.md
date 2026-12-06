@@ -56,3 +56,7 @@ Pour de vrais e-mails : une boîte mail dédiée (p. ex. `noreply@...`), toujour
 SPF, DKIM et DMARC configurés pour votre domaine. En production, Pasport refuse de démarrer sans `PASPORT_SMTP_HOST`. Le
 nom commence par `PASPORT_` pour qu'un `SMTP_HOST` d'un autre projet sur votre ordinateur ne fasse jamais envoyer de
 mail par Pasport.
+
+![La boîte mail de test sur /dev/mail, avec des liens cliquables.](/screenshots/pasport/testmailbox-fr.jpg 'La boîte mail de test sur /dev/mail, avec des liens cliquables')
+
+![Après un clic sur le lien, votre adresse est confirmée.](/screenshots/pasport/bevestigd-fr.jpg 'Après un clic sur le lien, votre adresse est confirmée')

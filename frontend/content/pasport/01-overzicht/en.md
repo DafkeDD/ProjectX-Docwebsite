@@ -15,6 +15,8 @@ then on you sign in everywhere with that account.
 - **Practices**: when you register you create your practice, and you become its administrator.
 - **In four languages**: Dutch, English, French and German.
 
+![The Pasport home page.](/screenshots/pasport/start-en.jpg 'The Pasport home page')
+
 ## What is it built with?
 
 Pasport was made with the [ProjectX CLI](/projectx-cli/installeren):

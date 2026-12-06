@@ -14,6 +14,10 @@ home page shows how many you have left.
 If your email address or password is wrong, Pasport only says the combination is wrong (not which of the two). After 5
 wrong attempts you have to wait a quarter of an hour.
 
+![Signing in with email and password.](/screenshots/pasport/aanmelden-wachtwoord-en.jpg 'Signing in with email and password')
+
+![Then the code from your authenticator app.](/screenshots/pasport/2fa-code-en.jpg 'Then the code from your authenticator app')
+
 ## With your eID
 
 1. Choose **eID** and insert your card into the reader.
@@ -22,6 +26,8 @@ wrong attempts you have to wait a quarter of an hour.
 An eID with PIN is already a second step by itself (something you have and something you know), so no code from the app
 is needed. Your email address does have to be confirmed.
 
+![Signing in with your eID and PIN.](/screenshots/pasport/aanmelden-eid-en.jpg 'Signing in with your eID and PIN')
+
 ## After signing in
 
 The home page shows your name, your email address, whether your eID is verified, your practice and your role
@@ -29,3 +35,7 @@ The home page shows your name, your email address, whether your eID is verified,
 for 8 hours.
 
 At the top right of every screen you choose the language and light or dark.
+
+![Signed in: your details, your practice and your recovery codes.](/screenshots/pasport/aangemeld-en.jpg 'Signed in: your details, your practice and your recovery codes')
+
+![And this is what it looks like on a phone.](/screenshots/pasport/aanmelden-gsm.jpg 'And this is what it looks like on a phone')

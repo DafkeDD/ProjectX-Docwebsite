@@ -16,6 +16,8 @@ deiner belgischen eID, und meldest dich danach überall mit diesem Konto an.
 - **Praxen**: Bei der Registrierung legst du deine Praxis an und wirst deren Administrator.
 - **In vier Sprachen**: Niederländisch, Englisch, Französisch und Deutsch.
 
+![Die Startseite von Pasport.](/screenshots/pasport/start-de.jpg 'Die Startseite von Pasport')
+
 ## Womit ist es gebaut?
 
 Pasport wurde mit der [ProjectX CLI](/projectx-cli/installeren) erstellt:

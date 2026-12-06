@@ -18,6 +18,8 @@ eID belge, et ensuite vous vous connectez partout avec ce compte.
 - **Cabinets** : lors de l'inscription, vous créez votre cabinet et vous en devenez l'administrateur.
 - **En quatre langues** : néerlandais, anglais, français et allemand.
 
+![La page d'accueil de Pasport.](/screenshots/pasport/start-fr.jpg 'La page d’accueil de Pasport')
+
 ## Avec quoi est-il construit ?
 
 Pasport a été créé avec la [ProjectX CLI](/projectx-cli/installeren) :

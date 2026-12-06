@@ -54,3 +54,7 @@ leest ze op [http://localhost:4000/dev/mail](http://localhost:4000/dev/mail), me
 Voor echte mails: een eigen mailbox (bv. `noreply@...`), altijd TLS (poort 465, of 587 met STARTTLS), en SPF, DKIM en
 DMARC ingesteld bij je domein. In productie weigert Pasport te starten zonder `PASPORT_SMTP_HOST`. De naam begint met
 `PASPORT_`, zodat een `SMTP_HOST` van een ander project op je pc Pasport nooit laat mailen.
+
+![De testmailbox op /dev/mail, met klikbare links.](/screenshots/pasport/testmailbox.jpg 'De testmailbox op /dev/mail, met klikbare links')
+
+![Na een klik op de link is je e-mailadres bevestigd.](/screenshots/pasport/bevestigd.jpg 'Na een klik op de link is je e-mailadres bevestigd')

@@ -16,6 +16,8 @@ there is no card in the reader or the PIN is wrong, Pasport says so in plain wor
 
 If this eID already belongs to an account, it stops here: one eID, one account.
 
+![Step 1: the eID is found, you enter your PIN.](/screenshots/pasport/registreren-eid-en.jpg 'Step 1: the eID is found, you enter your PIN')
+
 ## Step 2: your account
 
 Pasport greets you by your first name and asks for:
@@ -24,6 +26,8 @@ Pasport greets you by your first name and asks for:
 - **Password**: at least 12 characters, twice
 - **Name of your practice**: Pasport creates it and you become its administrator
 
+![Step 2: email, password and practice.](/screenshots/pasport/registreren-account-en.jpg 'Step 2: email, password and practice')
+
 ## Step 3: confirm your email
 
 You get an email with a link that is valid for 24 hours. Click it and your email address is confirmed. Only then can you
@@ -31,6 +35,8 @@ sign in. No email? The sign-in screen has a button to send it again.
 
 If the email address already exists, Pasport does not say so on screen (so nobody can find out who has an account). The
 owner of that address does get an email.
+
+![Step 3: check your inbox.](/screenshots/pasport/registreren-mail-en.jpg 'Step 3: check your inbox')
 
 ## At your first sign-in: 2FA
 
@@ -41,3 +47,7 @@ The first time you sign in, you set up two-step verification:
 2. Enter the 6-digit code from the app.
 3. You get **10 recovery codes**. Keep them safe: you only see them once. Each code works once, for when you don't have
    your phone.
+
+![Setting up 2FA: scan the QR code and enter the first code.](/screenshots/pasport/2fa-instellen-en.jpg 'Setting up 2FA: scan the QR code and enter the first code')
+
+![The 10 recovery codes, shown only once.](/screenshots/pasport/herstelcodes-en.jpg 'The 10 recovery codes, shown only once')

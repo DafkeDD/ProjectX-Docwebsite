@@ -15,6 +15,8 @@ Karte im Leser oder ist die PIN falsch, sagt Pasport das in einfachen Worten (mi
 
 Gehört diese eID schon zu einem Konto, endet es hier: eine eID, ein Konto.
 
+![Schritt 1: Die eID ist gefunden, du gibst deine PIN ein.](/screenshots/pasport/registreren-eid-de.jpg 'Schritt 1: Die eID ist gefunden, du gibst deine PIN ein')
+
 ## Schritt 2: dein Konto
 
 Pasport begrüßt dich mit deinem Vornamen und fragt nach:
@@ -22,6 +24,8 @@ Pasport begrüßt dich mit deinem Vornamen und fragt nach:
 - **E-Mail-Adresse**
 - **Passwort**: mindestens 12 Zeichen, zweimal
 - **Name deiner Praxis**: Pasport legt sie an und du wirst ihr Administrator
+
+![Schritt 2: E-Mail, Passwort und Praxis.](/screenshots/pasport/registreren-account-de.jpg 'Schritt 2: E-Mail, Passwort und Praxis')
 
 ## Schritt 3: deine E-Mail bestätigen
 
@@ -32,6 +36,8 @@ zu senden.
 Existiert die E-Mail-Adresse schon, sagt Pasport das nicht auf dem Bildschirm (so kann niemand herausfinden, wer ein
 Konto hat). Der Inhaber dieser Adresse bekommt aber eine E-Mail.
 
+![Schritt 3: Sieh in dein Postfach.](/screenshots/pasport/registreren-mail-de.jpg 'Schritt 3: Sieh in dein Postfach')
+
 ## Bei deiner ersten Anmeldung: 2FA
 
 Beim ersten Anmelden richtest du die Zwei-Faktor-Bestätigung ein:
@@ -41,3 +47,7 @@ Beim ersten Anmelden richtest du die Zwei-Faktor-Bestätigung ein:
 2. Gib den 6-stelligen Code aus der App ein.
 3. Du bekommst **10 Wiederherstellungscodes**. Bewahre sie gut auf: Du siehst sie nur einmal. Jeder Code funktioniert
    einmal, für den Fall, dass du dein Telefon nicht dabeihast.
+
+![2FA einrichten: Scanne den QR-Code und gib den ersten Code ein.](/screenshots/pasport/2fa-instellen-de.jpg '2FA einrichten: Scanne den QR-Code und gib den ersten Code ein')
+
+![Die 10 Wiederherstellungscodes, nur einmal angezeigt.](/screenshots/pasport/herstelcodes-de.jpg 'Die 10 Wiederherstellungscodes, nur einmal angezeigt')

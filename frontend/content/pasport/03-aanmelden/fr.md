@@ -14,6 +14,10 @@ code ne fonctionne qu'une fois ; la page d'accueil indique combien il vous en re
 Si votre adresse ou votre mot de passe est faux, Pasport dit seulement que la combinaison est incorrecte (pas lequel des
 deux). Après 5 tentatives erronées, vous devez attendre un quart d'heure.
 
+![Connexion avec e-mail et mot de passe.](/screenshots/pasport/aanmelden-wachtwoord-fr.jpg 'Connexion avec e-mail et mot de passe')
+
+![Ensuite le code de votre app d'authentification.](/screenshots/pasport/2fa-code-fr.jpg 'Ensuite le code de votre app d’authentification')
+
 ## Avec votre eID
 
 1. Choisissez **eID** et insérez votre carte dans le lecteur.
@@ -22,6 +26,8 @@ deux). Après 5 tentatives erronées, vous devez attendre un quart d'heure.
 Une eID avec PIN est déjà une deuxième étape à elle seule (quelque chose que vous avez et quelque chose que vous savez),
 aucun code de l'app n'est donc nécessaire. Votre adresse e-mail doit cependant être confirmée.
 
+![Connexion avec votre eID et votre PIN.](/screenshots/pasport/aanmelden-eid-fr.jpg 'Connexion avec votre eID et votre PIN')
+
 ## Après la connexion
 
 La page d'accueil affiche votre nom, votre adresse e-mail, si votre eID est vérifiée, votre cabinet et votre rôle
@@ -29,3 +35,7 @@ La page d'accueil affiche votre nom, votre adresse e-mail, si votre eID est vér
 Une session reste valable 8 heures.
 
 En haut à droite de chaque écran, vous choisissez la langue et clair ou sombre.
+
+![Connecté : vos données, votre cabinet et vos codes de récupération.](/screenshots/pasport/aangemeld-fr.jpg 'Connecté : vos données, votre cabinet et vos codes de récupération')
+
+![Et voici à quoi cela ressemble sur un téléphone.](/screenshots/pasport/aanmelden-gsm.jpg 'Et voici à quoi cela ressemble sur un téléphone')

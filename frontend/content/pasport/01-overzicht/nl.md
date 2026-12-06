@@ -15,6 +15,8 @@ Belgische eID, en daarna meld je je overal aan met dat account.
 - **Praktijken**: bij het registreren maak je je praktijk aan, en je wordt er de beheerder van.
 - **In vier talen**: Nederlands, Engels, Frans en Duits.
 
+![De startpagina van Pasport.](/screenshots/pasport/start.jpg 'De startpagina van Pasport')
+
 ## Waarmee is het gebouwd?
 
 Pasport is gemaakt met de [ProjectX CLI](/projectx-cli/installeren):

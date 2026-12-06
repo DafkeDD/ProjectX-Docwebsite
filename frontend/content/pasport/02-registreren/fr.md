@@ -17,6 +17,8 @@ d'essais restants).
 
 Si cette eID appartient déjà à un compte, cela s'arrête ici : une eID, un compte.
 
+![Étape 1 : l'eID est trouvée, vous entrez votre PIN.](/screenshots/pasport/registreren-eid-fr.jpg 'Étape 1 : l’eID est trouvée, vous entrez votre PIN')
+
 ## Étape 2 : votre compte
 
 Pasport vous salue par votre prénom et demande :
@@ -25,6 +27,8 @@ Pasport vous salue par votre prénom et demande :
 - **Mot de passe** : au moins 12 caractères, deux fois
 - **Nom de votre cabinet** : Pasport le crée et vous en devenez l'administrateur
 
+![Étape 2 : e-mail, mot de passe et cabinet.](/screenshots/pasport/registreren-account-fr.jpg 'Étape 2 : e-mail, mot de passe et cabinet')
+
 ## Étape 3 : confirmer votre e-mail
 
 Vous recevez un e-mail avec un lien valable 24 heures. Cliquez dessus et votre adresse est confirmée. Ce n'est
@@ -32,6 +36,8 @@ qu'ensuite que vous pouvez vous connecter. Rien reçu ? L'écran de connexion a 
 
 Si l'adresse e-mail existe déjà, Pasport ne le dit pas à l'écran (ainsi personne ne peut savoir qui a un compte). Le
 propriétaire de cette adresse reçoit bien un e-mail.
+
+![Étape 3 : consultez votre boîte mail.](/screenshots/pasport/registreren-mail-fr.jpg 'Étape 3 : consultez votre boîte mail')
 
 ## À votre première connexion : 2FA
 
@@ -42,3 +48,7 @@ La première fois que vous vous connectez, vous configurez la vérification en d
 2. Entrez le code à 6 chiffres de l'app.
 3. Vous recevez **10 codes de récupération**. Conservez-les bien : vous ne les voyez qu'une fois. Chaque code fonctionne
    une fois, pour quand vous n'avez pas votre téléphone.
+
+![Configurer la 2FA : scannez le code QR et entrez le premier code.](/screenshots/pasport/2fa-instellen-fr.jpg 'Configurer la 2FA : scannez le code QR et entrez le premier code')
+
+![Les 10 codes de récupération, affichés une seule fois.](/screenshots/pasport/herstelcodes-fr.jpg 'Les 10 codes de récupération, affichés une seule fois')
