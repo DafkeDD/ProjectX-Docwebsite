@@ -30,8 +30,10 @@ The CLI asks you these questions:
 4. **Style**: one of the ProjectX UI colour themes (DafkeDD, Neutraal, Oceaan, Roos, Bos or Terra), each with its own
    colours and font
 5. **Backend**: NestJS, Node.js with Express or no backend (see [Backend](/projectx-cli/backend))
+6. **Push**: to GitHub or not, and for GitHub the name of the repo (see [Push to GitHub](/projectx-cli/github))
 
-Then the CLI installs everything in one go, with a single progress bar.
+Then the CLI installs everything in one go, with a single progress bar. If you chose GitHub, it asks at the end whether
+you want to push now.
 
 ## What you always get
 

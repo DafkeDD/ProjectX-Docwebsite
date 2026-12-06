@@ -30,8 +30,10 @@ De CLI stelt je deze vragen:
 4. **Stijl**: een van de kleurthema's van ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos of Terra), elk met eigen
    kleuren en lettertype
 5. **Backend**: NestJS, Node.js met Express of geen backend (zie [Backend](/projectx-cli/backend))
+6. **Pushen**: naar GitHub of niet, en bij GitHub de naam van de repo (zie [Pushen naar GitHub](/projectx-cli/github))
 
-Daarna installeert de CLI alles in één keer, met één voortgangsbalk.
+Daarna installeert de CLI alles in één keer, met één voortgangsbalk. Koos je GitHub, dan vraagt hij op het einde nog of
+je nu wilt pushen.
 
 ## Wat je altijd krijgt
 
