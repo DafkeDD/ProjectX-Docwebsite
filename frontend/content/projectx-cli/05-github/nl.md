@@ -5,7 +5,7 @@ description: Zet je nieuwe project meteen in een privérepo op GitHub, met een n
 
 ## De vragen
 
-Na de vraag over de backend vraagt de CLI of je het project naar een repo wilt pushen:
+Na de vragen over de backend en de database vraagt de CLI of je het project naar een repo wilt pushen:
 
 - **GitHub**: een nieuwe privérepo op je eigen account
 - **Niet pushen**: alles blijft alleen op je pc

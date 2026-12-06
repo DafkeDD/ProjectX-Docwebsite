@@ -5,7 +5,7 @@ description: Start a new project with one command, straight from GitHub.
 
 ## What you need
 
-- **Node.js** (the LTS version) with npm
+- **Node.js** 24.7 or newer with npm
 - **Git**, because npx fetches the CLI straight from GitHub
 
 You don't have to install anything up front: npx downloads the CLI, runs it and cleans up afterwards.
@@ -30,7 +30,9 @@ The CLI asks you these questions:
 4. **Style**: one of the ProjectX UI colour themes (DafkeDD, Neutraal, Oceaan, Roos, Bos or Terra), each with its own
    colours and font
 5. **Backend**: NestJS, Node.js with Express or no backend (see [Backend](/projectx-cli/backend))
-6. **Push**: to GitHub or not, and for GitHub the name of the repo (see [Push to GitHub](/projectx-cli/github))
+6. **Database**: with a backend PostgreSQL or none, in Docker or local, and the name of the database (see
+   [Database](/projectx-cli/database))
+7. **Push**: to GitHub or not, and for GitHub the name of the repo (see [Push to GitHub](/projectx-cli/github))
 
 Then the CLI installs everything in one go, with a single progress bar. If you chose GitHub, it asks at the end whether
 you want to push now.

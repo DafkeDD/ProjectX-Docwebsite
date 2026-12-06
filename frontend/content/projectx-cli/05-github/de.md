@@ -5,7 +5,7 @@ description: Lege dein neues Projekt direkt in einem privaten GitHub-Repo ab, mi
 
 ## Die Fragen
 
-Nach der Frage zum Backend fragt die CLI, ob du das Projekt in ein Repo pushen willst:
+Nach den Fragen zu Backend und Datenbank fragt die CLI, ob du das Projekt in ein Repo pushen willst:
 
 - **GitHub**: ein neues privates Repo auf deinem eigenen Konto
 - **Nicht pushen**: alles bleibt nur auf deinem Rechner

@@ -5,7 +5,7 @@ description: Put your new project straight into a private GitHub repo, with a na
 
 ## The questions
 
-After the backend question, the CLI asks whether you want to push the project to a repo:
+After the backend and database questions, the CLI asks whether you want to push the project to a repo:
 
 - **GitHub**: a new private repo on your own account
 - **Don't push**: everything stays on your computer only
