@@ -204,7 +204,16 @@ export function ThemeScript({
   defaultPalette?: Palette;
 }) {
   const code = `(function(){try{var t=localStorage.getItem('${storageKey}')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.style.colorScheme=d?'dark':'light';var y=localStorage.getItem('${storageKey}-density');if(y)r.setAttribute('data-density',y);r.setAttribute('data-palette',localStorage.getItem('${storageKey}-palette')||'${defaultPalette}');}catch(e){}})();`;
-  return <script dangerouslySetInnerHTML={{ __html: code }} />;
+  // Op de server een gewone script (die draait vóór de eerste weergave). Rendert React de layout later opnieuw in
+  // de browser (taalwissel, 404), dan als text/plain: zo'n script zou daar toch niet meer draaien, en React 19
+  // waarschuwt anders in de console.
+  return (
+    <script
+      suppressHydrationWarning
+      type={typeof window === "undefined" ? undefined : "text/plain"}
+      dangerouslySetInnerHTML={{ __html: code }}
+    />
+  );
 }
 
 export interface DensityToggleProps extends React.HTMLAttributes<HTMLDivElement> {
