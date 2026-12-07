@@ -1,0 +1,80 @@
+---
+title: Connexion (OIDC)
+description: Connexion à votre app via Pasport. Un nouveau Pasport, se brancher sur un Pasport qui tourne déjà, ou rien.
+---
+
+## La question
+
+Après le backend et la base de données, la CLI demande : **Wil je aanmelden via een OIDC-server (Pasport)?**
+
+| Choix                             | Ce que fait la CLI                                                                                       |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Nieuwe OIDC-server (Pasport)**  | installe Pasport dans `./pasport`, avec sa propre base de données, et y enregistre directement votre app |
+| **Aansluiten op een OIDC-server** | demande l'adresse, le `client_id` et le secret d'un Pasport (ou autre serveur OIDC) qui tourne déjà      |
+| **Niets**                         | pas de connexion                                                                                         |
+
+Se brancher n'est possible qu'avec un backend : c'est lui qui gère la connexion. L'inscription se fait toujours chez
+Pasport ; votre app ne fait que connecter.
+
+## Nouveau serveur OIDC (Pasport)
+
+La CLI :
+
+1. récupère Pasport (avec `gh`, depuis `DafkeDD/ProjectX-Pasport`) dans `./pasport`, comme simple dossier de votre
+   projet ;
+2. démarre pour Pasport son propre PostgreSQL dans Docker (à partir du port 5433, le prochain libre), avec son propre
+   utilisateur ;
+3. installe le backend et le frontend de Pasport, crée les secrets (`npm run setup`), exécute les migrations et prépare
+   l'utilisateur de test de Playwright ;
+4. enregistre votre app chez Pasport, avec le nom de votre dossier comme `client_id`. Le secret se trouve dans
+   `backend/.env` de votre app, jamais à l'écran.
+
+Démarrez ensuite Pasport dans deux terminaux supplémentaires :
+
+```bash
+cd pasport/backend && npm run dev
+cd pasport/frontend && npm run dev     # http://localhost:4000
+```
+
+Il vous faut `gh` (connecté, avec accès au dépôt) et Docker Desktop.
+
+## Se brancher sur un serveur OIDC
+
+La CLI demande :
+
+1. **Adres van de OIDC-server (issuer)?** Par défaut `http://localhost:4000`. La CLI vérifie si le serveur répond, mais
+   continue même s'il ne tourne pas maintenant.
+2. **client_id van deze app?** Par défaut le nom de votre dossier.
+3. **client_secret?** Vous pouvez le laisser vide et le remplir plus tard dans `backend/.env`.
+
+Enregistrez ensuite votre app chez Pasport (dans `pasport/backend`) ; la CLI affiche la commande, par ex. :
+
+```bash
+npm run oidc:client -- add --id mon-app --name mon-app \
+    --redirect http://localhost:3001/api/auth/callback --logout http://localhost:3000/
+```
+
+## Ce que reçoit votre backend
+
+| Route                    | Rôle                                                               |
+| ------------------------ | ------------------------------------------------------------------ |
+| `GET /api/auth/login`    | vers Pasport pour se connecter                                     |
+| `GET /api/auth/register` | vers l'écran d'inscription de Pasport                              |
+| `GET /api/auth/callback` | Pasport revient ici ; le backend vérifie tout et ouvre une session |
+| `GET /api/auth/logout`   | se déconnecter, aussi chez Pasport                                 |
+| `GET /api/auth/me`       | qui suis-je : nom, e-mail et cabinets avec rôle (ou 401)           |
+
+Tout se trouve dans `src/auth/oidc.ts`, sans paquet supplémentaire : Authorization Code avec PKCE, et l'ID token vérifié
+avec la clé de Pasport. CORS autorise les cookies, pour que le frontend puisse appeler `/api/auth/me` (avec
+`credentials: 'include'`). Les réglages se trouvent dans `backend/.env` :
+
+```bash
+OIDC_ISSUER=http://localhost:4000
+OIDC_CLIENT_ID=mon-app
+OIDC_CLIENT_SECRET=...
+OIDC_REDIRECT_URI=http://localhost:3001/api/auth/callback
+OIDC_AFTER_LOGIN=http://localhost:3000/
+```
+
+Les sessions sont en mémoire dans le backend : après un redémarrage, vous vous reconnectez, instantanément, car Pasport
+se souvient de vous pendant 8 heures. Un test vérifie que `/api/auth/me` renvoie 401 sans connexion.

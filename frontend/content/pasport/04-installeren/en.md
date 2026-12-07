@@ -58,3 +58,15 @@ with `PASPORT_` so that an `SMTP_HOST` of another project on your computer can n
 ![The test mailbox at /dev/mail, with clickable links.](/screenshots/pasport/testmailbox-en.jpg 'The test mailbox at /dev/mail, with clickable links')
 
 ![After clicking the link your email address is confirmed.](/screenshots/pasport/bevestigd-en.jpg 'After clicking the link your email address is confirmed')
+
+## Wiping the database
+
+```bash
+cd backend
+npm run db:reset
+```
+
+Wipes all of Pasport's data: users, practices, sessions, mails, the apps (OIDC) and the token signing key. It then puts
+the Playwright test user back, so the tests work again right away. It first asks you to type `WISSEN` (or
+`npm run db:reset -- --yes`) and refuses in production. The tables stay, the migrations do not need to run again. Apps
+you registered, you register again with `npm run oidc:client -- add ...`.

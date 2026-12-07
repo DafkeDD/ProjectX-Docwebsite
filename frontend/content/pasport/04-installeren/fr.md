@@ -60,3 +60,15 @@ mail par Pasport.
 ![La boîte mail de test sur /dev/mail, avec des liens cliquables.](/screenshots/pasport/testmailbox-fr.jpg 'La boîte mail de test sur /dev/mail, avec des liens cliquables')
 
 ![Après un clic sur le lien, votre adresse est confirmée.](/screenshots/pasport/bevestigd-fr.jpg 'Après un clic sur le lien, votre adresse est confirmée')
+
+## Vider la base de données
+
+```bash
+cd backend
+npm run db:reset
+```
+
+Efface toutes les données de Pasport : utilisateurs, cabinets, sessions, mails, les apps (OIDC) et la clé des jetons. Il
+remet ensuite l'utilisateur de test de Playwright, pour que les tests fonctionnent tout de suite. Il demande d'abord de
+taper `WISSEN` (ou `npm run db:reset -- --yes`) et refuse en production. Les tables restent, les migrations ne doivent
+pas être relancées. Les apps enregistrées doivent l'être à nouveau avec `npm run oidc:client -- add ...`.

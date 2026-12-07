@@ -1,0 +1,79 @@
+---
+title: Sign-in (OIDC)
+description:
+    Sign in to your app through Pasport. Add a new Pasport, connect to a Pasport that is already running, or nothing.
+---
+
+## The question
+
+After the backend and the database, the CLI asks: **Wil je aanmelden via een OIDC-server (Pasport)?**
+
+| Choice                            | What the CLI does                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Nieuwe OIDC-server (Pasport)**  | puts Pasport in `./pasport`, with its own database, and registers your app right away          |
+| **Aansluiten op een OIDC-server** | asks the address, `client_id` and secret of a Pasport (or other OIDC server) that already runs |
+| **Niets**                         | no sign-in                                                                                     |
+
+Connecting is only possible with a backend: it does the sign-in. Registering always happens at Pasport; your app only
+signs in.
+
+## New OIDC server (Pasport)
+
+The CLI:
+
+1. fetches Pasport (with `gh`, from `DafkeDD/ProjectX-Pasport`) into `./pasport`, as a plain folder in your project;
+2. starts its own PostgreSQL in Docker for Pasport (from port 5433, the next free one), with its own user;
+3. installs Pasport's backend and frontend, creates the secrets (`npm run setup`), runs the migrations and prepares the
+   Playwright test user;
+4. registers your app at Pasport, with your project folder's name as `client_id`. The secret is in your app's
+   `backend/.env`, never on screen.
+
+Then start Pasport in two extra terminals:
+
+```bash
+cd pasport/backend && npm run dev
+cd pasport/frontend && npm run dev     # http://localhost:4000
+```
+
+You need `gh` (signed in, with access to the repo) and Docker Desktop.
+
+## Connecting to an OIDC server
+
+The CLI asks:
+
+1. **Adres van de OIDC-server (issuer)?** Default `http://localhost:4000`. The CLI checks whether the server answers,
+   but continues if it is not running now.
+2. **client_id van deze app?** Default: your project folder's name.
+3. **client_secret?** You may leave it empty and fill it in `backend/.env` later.
+
+Then register your app at Pasport (in `pasport/backend`); the CLI shows the command, e.g.:
+
+```bash
+npm run oidc:client -- add --id my-app --name my-app \
+    --redirect http://localhost:3001/api/auth/callback --logout http://localhost:3000/
+```
+
+## What your backend gets
+
+| Route                    | What                                                                    |
+| ------------------------ | ----------------------------------------------------------------------- |
+| `GET /api/auth/login`    | to Pasport to sign in                                                   |
+| `GET /api/auth/register` | to Pasport's registration screen                                        |
+| `GET /api/auth/callback` | Pasport returns here; the backend checks everything and opens a session |
+| `GET /api/auth/logout`   | sign out, also at Pasport                                               |
+| `GET /api/auth/me`       | who am I: name, email and practices with role (or 401)                  |
+
+Everything is in `src/auth/oidc.ts`, without extra packages: Authorization Code with PKCE, and the ID token checked with
+Pasport's key. CORS allows cookies, so the frontend can call `/api/auth/me` (with `credentials: 'include'`). The
+settings are in `backend/.env`:
+
+```bash
+OIDC_ISSUER=http://localhost:4000
+OIDC_CLIENT_ID=my-app
+OIDC_CLIENT_SECRET=...
+OIDC_REDIRECT_URI=http://localhost:3001/api/auth/callback
+OIDC_AFTER_LOGIN=http://localhost:3000/
+```
+
+Sessions live in the backend's memory: after a restart you sign in again, which is instant because Pasport remembers you
+for 8 hours. A test checks that `/api/auth/me` returns 401 without sign-in.

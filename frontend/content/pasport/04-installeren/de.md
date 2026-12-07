@@ -59,3 +59,16 @@ beginnt mit `PASPORT_`, damit ein `SMTP_HOST` eines anderen Projekts auf deinem 
 ![Das Test-Postfach unter /dev/mail, mit klickbaren Links.](/screenshots/pasport/testmailbox-de.jpg 'Das Test-Postfach unter /dev/mail, mit klickbaren Links')
 
 ![Nach einem Klick auf den Link ist deine E-Mail-Adresse bestätigt.](/screenshots/pasport/bevestigd-de.jpg 'Nach einem Klick auf den Link ist deine E-Mail-Adresse bestätigt')
+
+## Die Datenbank leeren
+
+```bash
+cd backend
+npm run db:reset
+```
+
+Löscht alle Daten von Pasport: Benutzer, Praxen, Sitzungen, Mails, die Apps (OIDC) und den Schlüssel der Tokens. Danach
+wird der Playwright-Testbenutzer wiederhergestellt, sodass die Tests sofort wieder funktionieren. Zuerst müssen Sie
+`WISSEN` eintippen (oder `npm run db:reset -- --yes`), und in Produktion verweigert der Befehl. Die Tabellen bleiben,
+die Migrationen müssen nicht erneut laufen. Registrierte Apps registrieren Sie danach erneut mit
+`npm run oidc:client -- add ...`.

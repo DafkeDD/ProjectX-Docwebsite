@@ -58,3 +58,15 @@ DMARC ingesteld bij je domein. In productie weigert Pasport te starten zonder `P
 ![De testmailbox op /dev/mail, met klikbare links.](/screenshots/pasport/testmailbox.jpg 'De testmailbox op /dev/mail, met klikbare links')
 
 ![Na een klik op de link is je e-mailadres bevestigd.](/screenshots/pasport/bevestigd.jpg 'Na een klik op de link is je e-mailadres bevestigd')
+
+## De database wissen
+
+```bash
+cd backend
+npm run db:reset
+```
+
+Wist alle gegevens van Pasport: gebruikers, praktijken, sessies, mails, de apps (OIDC) en de sleutel van de tokens.
+Daarna zet hij de testgebruiker van Playwright terug, zodat de tests meteen weer werken. Hij vraagt eerst om `WISSEN` te
+typen (of `npm run db:reset -- --yes`) en weigert in productie. De tabellen blijven, de migraties hoeven niet opnieuw.
+Apps die je registreerde, registreer je daarna opnieuw met `npm run oidc:client -- add ...`.
