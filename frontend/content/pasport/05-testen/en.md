@@ -13,11 +13,12 @@ npm run test:e2e:show   # in a visible browser, slow enough to follow along
 
 Playwright starts everything itself on ports of its own, separate from `npm run dev`:
 
-| What                           | Port  |
-| ------------------------------ | ----- |
-| Frontend                       | 4100  |
-| Backend                        | 4101  |
-| Virtual eID (dafke-eid --mock) | 47821 |
+| What                                       | Port  |
+| ------------------------------------------ | ----- |
+| Frontend                                   | 4100  |
+| Backend                                    | 4101  |
+| Virtual eID (dafke-eid --mock)             | 47821 |
+| Demo app signing in through Pasport (OIDC) | 4300  |
 
 ## What is tested
 
@@ -31,6 +32,8 @@ Playwright starts everything itself on ports of its own, separate from `npm run 
 8. Signing in with password and code, with password and recovery code (which works only once), and with eID + PIN (a
    wrong PIN first).
 9. Signing out, and the links between the screens.
+10. Another app (the demo app): signing in through Pasport and back, straight in when you are already signed in at
+    Pasport, signing out (also at Pasport), and registering happens at Pasport.
 
 Playwright computes the 6-digit code itself from the key on the screen, just like an authenticator app.
 
@@ -48,8 +51,8 @@ npm test             # unit: TOTP, recovery codes, passwords
 npm run test:e2e     # every API route, with the virtual eID
 ```
 
-The e2e tests talk to the API directly (Vitest and supertest) and also test the security: a 6-digit code works only once,
-a POST from another website is refused (`origin-not-allowed`) and no API response is ever cached. The test routes
+The e2e tests talk to the API directly (Vitest and supertest) and also test the security: a 6-digit code works only
+once, a POST from another website is refused (`origin-not-allowed`) and no API response is ever cached. The test routes
 (`/api/dev/...`) only exist with `PASPORT_DEV_ROUTES=true` and never in production.
 
 The rule: every new button or feature, in every app, gets a Playwright test.

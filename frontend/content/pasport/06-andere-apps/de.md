@@ -1,0 +1,110 @@
+---
+title: Anmeldung bei anderen Apps (OIDC)
+description:
+    Pasport ist ein OpenID-Connect-Server. Andere Apps melden über Pasport an; registrieren können Sie sich nur bei
+    Pasport.
+---
+
+## So funktioniert es
+
+Pasport ist der einzige Ort, an dem Sie ein Konto anlegen und Ihre Identität nachweisen (eID, E-Mail, 2FA). Jede andere
+App meldet über Pasport an, mit OpenID Connect (Authorization Code mit PKCE):
+
+1. In der App klicken Sie auf **Anmelden**. Die App schickt Sie zu Pasport.
+2. Sind Sie noch nicht angemeldet, melden Sie sich bei Pasport an (eID + PIN oder E-Mail + Passwort + 2FA). Pasport
+   zeigt, für welche App: „Sie melden sich bei Notizen an."
+3. Pasport schickt Sie mit einem Code zurück zur App. Der Server der App tauscht diesen Code gegen Tokens und weiß, wer
+   Sie sind, mit Ihrer Praxis und Ihrer Rolle.
+
+Sind Sie bei Pasport bereits angemeldet (eine Sitzung dauert 8 Stunden), kommen Sie ohne Formular direkt zurück in die
+App. Eine Anmeldung genügt für alle Apps.
+
+Klicken Sie in der App auf **Registrieren**, landen Sie auf dem Registrierungsbildschirm von Pasport. Nach der
+Registrierung (eID, E-Mail bestätigen, 2FA) geht es weiter zur App.
+
+## Eine App hinzufügen
+
+Eine App kann sich nur anmelden, wenn Pasport sie kennt:
+
+```bash
+cd backend
+npm run oidc:client -- add --id notizen --name "Notizen" \
+    --redirect https://notizen.dafkedd.be/callback --logout https://notizen.dafkedd.be/
+npm run oidc:client -- list
+npm run oidc:client -- remove --id notizen
+```
+
+`add` zeigt das Geheimnis (`client_secret`) ein einziges Mal: Tragen Sie es in die `.env` der App ein. Pasport speichert
+nur den Hash. Dasselbe `add` noch einmal ergibt ein neues Geheimnis. Eine App ohne Server (nur ein Browser oder ein
+Handy) fügen Sie mit `--public` hinzu: Sie hat kein Geheimnis. `--redirect` und `--logout` dürfen mehrfach vorkommen;
+nur https oder http auf localhost.
+
+## Einstellungen für die App
+
+| Einstellung     | Wert                                                       |
+| --------------- | ---------------------------------------------------------- |
+| Issuer          | die Adresse von Pasport, lokal `http://localhost:4000`     |
+| Discovery       | `<issuer>/.well-known/openid-configuration`                |
+| `client_id`     | die `--id` von oben                                        |
+| `client_secret` | das Geheimnis von `add` (nicht bei einer öffentlichen App) |
+| `redirect_uri`  | genau eine der `--redirect`-Adressen                       |
+| Scope           | `openid profile email organizations`                       |
+| PKCE            | Pflicht, mit `S256`                                        |
+| Registrieren    | dieselbe Anfrage mit `prompt=create`                       |
+
+Jede OIDC-Bibliothek (z. B. `openid-client` oder Auth.js) liest den Rest aus der Discovery.
+
+## Was die App über Sie weiß
+
+| Scope           | Daten                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------ |
+| `openid`        | `sub`: Ihre feste, eindeutige Nummer bei Pasport                                                       |
+| `profile`       | `name`, `given_name`, `family_name`, `locale`, `eid_verified`                                          |
+| `email`         | `email`, `email_verified`                                                                              |
+| `organizations` | `organizations`: Ihre Praxen mit Ihrer Rolle, z. B. `[{ "name": "Praxis De Linde", "role": "admin" }]` |
+
+Sie stehen im ID-Token und in `/oidc/userinfo`. Ihre Nationalregisternummer gibt Pasport nie weiter.
+
+## Tokens
+
+- **Access-Token** und **ID-Token**: JWTs, signiert mit RS256, 10 Minuten gültig. Der öffentliche Schlüssel steht unter
+  `/oidc/jwks`; Pasport erstellt seinen Schlüssel bei der ersten Anmeldung selbst (verschlüsselt in der Datenbank).
+- **Refresh-Token**: für neue Tokens ohne erneute Anmeldung. Bei jeder Nutzung ein neues (das alte verfällt), und es
+  lebt so lange wie Ihre Sitzung bei Pasport.
+- Ein Code lebt 60 Sekunden und funktioniert nur einmal, und nur mit dem richtigen `code_verifier` (PKCE).
+
+## Abmelden
+
+Abmelden in einer App schickt Sie zu `/oidc/end_session` mit `id_token_hint` und `post_logout_redirect_uri` (eine der
+`--logout`-Adressen). Dann sind Sie auch bei Pasport abgemeldet, und die Refresh-Tokens dieser Sitzung funktionieren
+nicht mehr. Ohne gültiges `id_token_hint` meldet Pasport Sie nicht ab: So kann eine andere Website Sie nicht einfach
+abmelden.
+
+## Die Demo-App
+
+In `examples/demo-app` steht eine kleine App ohne ein einziges Paket, die über Pasport anmeldet: Dort sehen Sie, wie es
+im Code funktioniert.
+
+```bash
+cd backend
+npm run oidc:client -- add --id demo --name "Demo-app" \
+    --redirect http://localhost:4300/callback --logout http://localhost:4300/
+cd ..
+DEMO_CLIENT_SECRET=<das Geheimnis> node examples/demo-app/server.mjs
+```
+
+Öffnen Sie [http://localhost:4300](http://localhost:4300) und klicken Sie auf **Aanmelden met Pasport**.
+
+## Die Routen
+
+| Route                               | Was                                                      |
+| ----------------------------------- | -------------------------------------------------------- |
+| `/.well-known/openid-configuration` | die Discovery: alle Adressen und was Pasport unterstützt |
+| `/oidc/jwks`                        | der öffentliche Schlüssel                                |
+| `/oidc/authorize`                   | die App schickt den Benutzer hierher                     |
+| `/oidc/token`                       | die App tauscht den Code oder das Refresh-Token          |
+| `/oidc/userinfo`                    | die Daten, mit dem Access-Token                          |
+| `/oidc/end_session`                 | abmelden                                                 |
+
+Das Frontend leitet diese Routen an das Backend weiter, genau wie `/api`. Getestet in `backend/test/oidc.e2e-spec.ts`
+und in Playwright (`frontend/e2e/oidc.spec.ts`, mit der Demo-App auf Port 4300).

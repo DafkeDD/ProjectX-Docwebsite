@@ -1,0 +1,106 @@
+---
+title: Andere apps aanmelden (OIDC)
+description:
+    Pasport is een OpenID Connect-server. Andere apps melden aan via Pasport; registreren kan alleen bij Pasport.
+---
+
+## Hoe het werkt
+
+Pasport is de enige plek waar je een account maakt en je identiteit bewijst (eID, e-mail, 2FA). Elke andere app meldt
+aan via Pasport, met OpenID Connect (Authorization Code met PKCE):
+
+1. In de app klik je op **Aanmelden**. De app stuurt je naar Pasport.
+2. Ben je nog niet aangemeld, dan meld je je aan bij Pasport (eID + PIN, of e-mail + wachtwoord + 2FA). Pasport toont
+   voor welke app: "Je meldt je aan voor Notities."
+3. Pasport stuurt je terug naar de app, met een code. De server van de app ruilt die code voor tokens en weet wie je
+   bent, met je praktijk en je rol.
+
+Ben je al aangemeld bij Pasport (een sessie duurt 8 uur), dan kom je meteen terug in de app, zonder formulier. Zo is één
+aanmelding genoeg voor alle apps.
+
+Klik je in de app op **Registreren**, dan kom je op het registratiescherm van Pasport. Na het registreren (eID, e-mail
+bevestigen, 2FA) ga je verder naar de app.
+
+## Een app toevoegen
+
+Een app mag alleen aanmelden als Pasport hem kent:
+
+```bash
+cd backend
+npm run oidc:client -- add --id notities --name "Notities" \
+    --redirect https://notities.dafkedd.be/callback --logout https://notities.dafkedd.be/
+npm run oidc:client -- list
+npm run oidc:client -- remove --id notities
+```
+
+`add` toont het geheim (`client_secret`) één keer: zet het in de `.env` van de app. Pasport bewaart alleen de hash.
+Dezelfde `add` nog eens geeft een nieuw geheim. Een app zonder server (alleen een browser of gsm) voeg je toe met
+`--public`: die heeft geen geheim. `--redirect` en `--logout` mogen meer dan eens; alleen https, of http op localhost.
+
+## Instellingen voor de app
+
+| Instelling      | Waarde                                                |
+| --------------- | ----------------------------------------------------- |
+| Issuer          | het adres van Pasport, lokaal `http://localhost:4000` |
+| Discovery       | `<issuer>/.well-known/openid-configuration`           |
+| `client_id`     | de `--id` van hierboven                               |
+| `client_secret` | het geheim van `add` (niet bij een publieke app)      |
+| `redirect_uri`  | precies een van de `--redirect`-adressen              |
+| Scope           | `openid profile email organizations`                  |
+| PKCE            | verplicht, met `S256`                                 |
+| Registreren     | dezelfde aanvraag met `prompt=create`                 |
+
+Elke OIDC-bibliotheek (bv. `openid-client` of Auth.js) leest de rest uit de discovery.
+
+## Wat de app over je weet
+
+| Scope           | Gegevens                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| `openid`        | `sub`: je vaste, unieke nummer bij Pasport                                                          |
+| `profile`       | `name`, `given_name`, `family_name`, `locale`, `eid_verified`                                       |
+| `email`         | `email`, `email_verified`                                                                           |
+| `organizations` | `organizations`: je praktijken met je rol, bv. `[{ "name": "Praktijk De Linde", "role": "admin" }]` |
+
+Ze staan in het ID-token en in `/oidc/userinfo`. Je rijksregisternummer geeft Pasport nooit door.
+
+## Tokens
+
+- **Access token** en **ID-token**: JWT's getekend met RS256, 10 minuten geldig. De publieke sleutel staat op
+  `/oidc/jwks`; Pasport maakt zijn sleutel zelf bij de eerste aanmelding (versleuteld in de database).
+- **Refresh token**: voor nieuwe tokens zonder opnieuw aan te melden. Bij elk gebruik een nieuw (het oude vervalt), en
+  het leeft zo lang als je sessie bij Pasport.
+- Een code leeft 60 seconden en werkt maar één keer, alleen met de juiste `code_verifier` (PKCE).
+
+## Afmelden
+
+Afmelden in een app stuurt je naar `/oidc/end_session` met `id_token_hint` en `post_logout_redirect_uri` (een van de
+`--logout`-adressen). Dan ben je ook bij Pasport afgemeld, en werken de refresh tokens van die sessie niet meer. Zonder
+geldig `id_token_hint` meldt Pasport je niet af: zo kan een andere website je niet zomaar afmelden.
+
+## De demo-app
+
+In `examples/demo-app` staat een kleine app zonder één pakket die via Pasport aanmeldt: kijk daar hoe het in code gaat.
+
+```bash
+cd backend
+npm run oidc:client -- add --id demo --name "Demo-app" \
+    --redirect http://localhost:4300/callback --logout http://localhost:4300/
+cd ..
+DEMO_CLIENT_SECRET=<het geheim> node examples/demo-app/server.mjs
+```
+
+Open [http://localhost:4300](http://localhost:4300) en klik op **Aanmelden met Pasport**.
+
+## De routes
+
+| Route                               | Wat                                                    |
+| ----------------------------------- | ------------------------------------------------------ |
+| `/.well-known/openid-configuration` | de discovery: alle adressen en wat Pasport ondersteunt |
+| `/oidc/jwks`                        | de publieke sleutel                                    |
+| `/oidc/authorize`                   | de app stuurt de gebruiker hierheen                    |
+| `/oidc/token`                       | de app ruilt de code of het refresh token              |
+| `/oidc/userinfo`                    | de gegevens, met het access token                      |
+| `/oidc/end_session`                 | afmelden                                               |
+
+De frontend stuurt deze routes door naar de backend, net zoals `/api`. Getest in `backend/test/oidc.e2e-spec.ts` en in
+Playwright (`frontend/e2e/oidc.spec.ts`, met de demo-app op poort 4300).

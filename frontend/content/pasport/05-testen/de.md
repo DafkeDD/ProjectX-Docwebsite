@@ -13,11 +13,12 @@ npm run test:e2e:show   # in einem sichtbaren Browser, langsam genug zum Mitscha
 
 Playwright startet alles selbst auf eigenen Ports, getrennt von `npm run dev`:
 
-| Was                              | Port  |
-| -------------------------------- | ----- |
-| Frontend                         | 4100  |
-| Backend                          | 4101  |
-| Virtuelle eID (dafke-eid --mock) | 47821 |
+| Was                                        | Port  |
+| ------------------------------------------ | ----- |
+| Frontend                                   | 4100  |
+| Backend                                    | 4101  |
+| Virtuelle eID (dafke-eid --mock)           | 47821 |
+| Demo-App mit Anmeldung über Pasport (OIDC) | 4300  |
 
 ## Was getestet wird
 
@@ -31,6 +32,8 @@ Playwright startet alles selbst auf eigenen Ports, getrennt von `npm run dev`:
 8. Anmelden mit Passwort und Code, mit Passwort und Wiederherstellungscode (der nur einmal funktioniert) und mit eID +
    PIN (zuerst eine falsche PIN).
 9. Abmelden, und die Links zwischen den Bildschirmen.
+10. Eine andere App (die Demo-App): Anmeldung über Pasport und zurück, direkt drin, wenn Sie bei Pasport schon
+    angemeldet sind, Abmelden (auch bei Pasport), und Registrieren geschieht bei Pasport.
 
 Playwright berechnet den 6-stelligen Code selbst aus dem Schlüssel auf dem Bildschirm, genau wie eine Authenticator-App.
 

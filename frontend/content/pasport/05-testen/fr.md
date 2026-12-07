@@ -13,11 +13,12 @@ npm run test:e2e:show   # dans un navigateur visible, assez lent pour suivre
 
 Playwright démarre tout lui-même sur ses propres ports, séparés de `npm run dev` :
 
-| Quoi                             | Port  |
-| -------------------------------- | ----- |
-| Frontend                         | 4100  |
-| Backend                          | 4101  |
-| eID virtuelle (dafke-eid --mock) | 47821 |
+| Quoi                                    | Port  |
+| --------------------------------------- | ----- |
+| Frontend                                | 4100  |
+| Backend                                 | 4101  |
+| eID virtuelle (dafke-eid --mock)        | 47821 |
+| App de démonstration via Pasport (OIDC) | 4300  |
 
 ## Ce qui est testé
 
@@ -31,6 +32,8 @@ Playwright démarre tout lui-même sur ses propres ports, séparés de `npm run 
 8. Se connecter avec mot de passe et code, avec mot de passe et code de récupération (qui ne fonctionne qu'une fois), et
    avec eID + PIN (d'abord un mauvais PIN).
 9. Se déconnecter, et les liens entre les écrans.
+10. Une autre app (l'app de démonstration) : connexion via Pasport et retour, accès direct si vous êtes déjà connecté
+    chez Pasport, déconnexion (aussi chez Pasport), et l'inscription se fait chez Pasport.
 
 Playwright calcule lui-même le code à 6 chiffres à partir de la clé affichée, comme une app d'authentification.
 
@@ -49,7 +52,8 @@ npm run test:e2e     # chaque route de l'API, avec l'eID virtuelle
 ```
 
 Les tests e2e parlent directement à l'API (Vitest et supertest) et testent aussi la sécurité : un code à 6 chiffres ne
-fonctionne qu'une fois, un POST venant d'un autre site est refusé (`origin-not-allowed`) et aucune réponse de l'API n'est
-mise en cache. Les routes de test (`/api/dev/...`) n'existent qu'avec `PASPORT_DEV_ROUTES=true`, jamais en production.
+fonctionne qu'une fois, un POST venant d'un autre site est refusé (`origin-not-allowed`) et aucune réponse de l'API
+n'est mise en cache. Les routes de test (`/api/dev/...`) n'existent qu'avec `PASPORT_DEV_ROUTES=true`, jamais en
+production.
 
 La règle : chaque nouveau bouton ou fonction, dans chaque app, reçoit un test Playwright.

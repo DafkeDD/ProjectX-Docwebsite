@@ -13,11 +13,12 @@ npm run test:e2e:show   # in een zichtbare browser, traag genoeg om mee te kijke
 
 Playwright start alles zelf op eigen poorten, los van `npm run dev`:
 
-| Wat                             | Poort |
-| ------------------------------- | ----- |
-| Frontend                        | 4100  |
-| Backend                         | 4101  |
-| Virtuele eID (dafke-eid --mock) | 47821 |
+| Wat                                      | Poort |
+| ---------------------------------------- | ----- |
+| Frontend                                 | 4100  |
+| Backend                                  | 4101  |
+| Virtuele eID (dafke-eid --mock)          | 47821 |
+| Demo-app die via Pasport aanmeldt (OIDC) | 4300  |
 
 ## Wat getest wordt
 
@@ -31,6 +32,8 @@ Playwright start alles zelf op eigen poorten, los van `npm run dev`:
 8. Aanmelden met wachtwoord en code, met wachtwoord en herstelcode (die maar één keer werkt), en met eID + PIN (eerst
    een verkeerde PIN).
 9. Afmelden, en de links tussen de schermen.
+10. Een andere app (de demo-app): aanmelden via Pasport en terug, meteen binnen als je al bij Pasport aangemeld bent,
+    afmelden (ook bij Pasport), en registreren gebeurt bij Pasport.
 
 Playwright berekent de code van 6 cijfers zelf uit de sleutel op het scherm, net zoals een authenticator-app.
 
