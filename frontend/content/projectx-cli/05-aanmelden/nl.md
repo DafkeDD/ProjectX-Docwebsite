@@ -8,11 +8,11 @@ description:
 
 Na de backend en de database vraagt de CLI: **Wil je aanmelden via een OIDC-server (Pasport)?**
 
-| Keuze                             | Wat de CLI doet                                                                                      |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Nieuwe OIDC-server (Pasport)**  | zet Pasport in `./pasport`, met een eigen database, en registreert je app er meteen                  |
-| **Aansluiten op een OIDC-server** | vraagt het adres, de `client_id` en het geheim van een Pasport (of andere OIDC-server) die al draait |
-| **Niets**                         | geen aanmelden                                                                                       |
+| Keuze                             | Wat de CLI doet                                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Nieuwe OIDC-server (Pasport)**  | zet Pasport in `./pasport`, met een eigen database, en registreert je app er meteen                |
+| **Aansluiten op een OIDC-server** | vraagt het adres en een koppelcode van een Pasport die al draait (of de `client_id` en het geheim) |
+| **Niets**                         | geen aanmelden                                                                                     |
 
 Aansluiten kan alleen met een backend: die doet het aanmelden. Registreren gebeurt altijd bij Pasport; je app meldt
 alleen aan.
@@ -43,10 +43,13 @@ De CLI vraagt:
 
 1. **Adres van de OIDC-server (issuer)?** Standaard `http://localhost:4000`. De CLI kijkt of de server antwoordt, maar
    gaat ook verder als hij nu niet draait.
-2. **client_id van deze app?** Standaard de naam van je projectmap.
-3. **client_secret?** Leeg laten mag: vul het later zelf in `backend/.env` in.
-
-Registreer je app daarna bij Pasport (in `pasport/backend`); de CLI toont het commando, bv.:
+2. **Koppelcode van Pasport?** Maak de code in Pasport: meld je aan als superadmin en klik op **Apps beheren** en dan
+   **Koppelcode maken**. Plak de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`) en de CLI koppelt je app: Pasport geeft de
+   `client_id` en het geheim, en de CLI zet ze in `backend/.env`. De code werkt daarna niet meer. Een foute, gebruikte
+   of verlopen code: de CLI vraagt opnieuw.
+3. Laat je de koppelcode leeg (of kent de server geen koppelcodes), dan vraagt de CLI zoals vroeger de **client_id** en
+   het **client_secret**. Het geheim mag leeg blijven: vul het later zelf in `backend/.env` in. Registreer je app dan
+   zelf bij Pasport (in `pasport/backend`):
 
 ```bash
 npm run oidc:client -- add --id mijn-app --name mijn-app \

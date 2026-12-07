@@ -44,10 +44,13 @@ La CLI demande :
 
 1. **Adres van de OIDC-server (issuer)?** Par défaut `http://localhost:4000`. La CLI vérifie si le serveur répond, mais
    continue même s'il ne tourne pas maintenant.
-2. **client_id van deze app?** Par défaut le nom de votre dossier.
-3. **client_secret?** Vous pouvez le laisser vide et le remplir plus tard dans `backend/.env`.
-
-Enregistrez ensuite votre app chez Pasport (dans `pasport/backend`) ; la CLI affiche la commande, par ex. :
+2. **Koppelcode van Pasport?** (le code de liaison) Créez-le dans Pasport : connectez-vous en tant que superadmin,
+   cliquez sur **Gérer les apps** puis sur **Créer un code de liaison**. Collez le code (par ex.
+   `PSP-ABCD-EFGH-JKMN-PQRS`) et la CLI lie votre app : Pasport fournit le `client_id` et le secret, et la CLI les écrit
+   dans `backend/.env`. Ensuite, le code ne fonctionne plus. Un code faux, déjà utilisé ou expiré : la CLI redemande.
+3. Si vous laissez le code vide (ou si le serveur ne connaît pas les codes de liaison), la CLI demande comme avant le
+   **client_id** et le **client_secret**. Le secret peut rester vide : remplissez-le plus tard dans `backend/.env`.
+   Enregistrez alors vous-même votre app chez Pasport (dans `pasport/backend`) :
 
 ```bash
 npm run oidc:client -- add --id mon-app --name mon-app \

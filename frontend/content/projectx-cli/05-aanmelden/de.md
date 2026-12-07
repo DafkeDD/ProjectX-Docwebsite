@@ -42,10 +42,14 @@ Die CLI fragt:
 
 1. **Adres van de OIDC-server (issuer)?** Standard `http://localhost:4000`. Die CLI prüft, ob der Server antwortet,
    macht aber auch weiter, wenn er gerade nicht läuft.
-2. **client_id van deze app?** Standard: der Name Ihres Projektordners.
-3. **client_secret?** Sie dürfen es leer lassen und später in `backend/.env` eintragen.
-
-Registrieren Sie Ihre App danach bei Pasport (in `pasport/backend`); die CLI zeigt den Befehl, z. B.:
+2. **Koppelcode van Pasport?** (der Verknüpfungscode) Erstellen Sie ihn in Pasport: Melden Sie sich als Superadmin an,
+   klicken Sie auf **Apps verwalten** und dann auf **Verknüpfungscode erstellen**. Fügen Sie den Code ein (z. B.
+   `PSP-ABCD-EFGH-JKMN-PQRS`), und die CLI verknüpft Ihre App: Pasport vergibt die `client_id` und das Geheimnis, und
+   die CLI schreibt sie in `backend/.env`. Danach funktioniert der Code nicht mehr. Ein falscher, benutzter oder
+   abgelaufener Code: Die CLI fragt erneut.
+3. Lassen Sie den Code leer (oder kennt der Server keine Verknüpfungscodes), fragt die CLI wie bisher nach der
+   **client_id** und dem **client_secret**. Das Geheimnis darf leer bleiben: Tragen Sie es später selbst in
+   `backend/.env` ein. Registrieren Sie Ihre App dann selbst bei Pasport (in `pasport/backend`):
 
 ```bash
 npm run oidc:client -- add --id meine-app --name meine-app \

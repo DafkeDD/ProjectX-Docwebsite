@@ -21,7 +21,33 @@ sign-in is enough for every app.
 If you click **Register** in the app, you land on Pasport's registration screen. After registering (eID, confirming your
 email, 2FA) you continue to the app.
 
-## Adding an app
+## Linking an app with a link code
+
+`davey@itworxs.be` is always a superadmin (more superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`).
+After signing in, a superadmin sees the **Manage apps** button (`/admin`):
+
+1. Optionally fill in the app's name and click **Create link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`)
+   only once; **Copy** puts it on the clipboard. It is valid for 24 hours.
+2. Give the code to the app. The ProjectX CLI asks for it under **Connect to an OIDC server**; another app sends it to
+   `POST /oidc/register` itself:
+
+```json
+{
+    "code": "PSP-ABCD-EFGH-JKMN-PQRS",
+    "client_name": "Notes",
+    "redirect_uris": ["https://notes.dafkedd.be/callback"],
+    "post_logout_redirect_uris": ["https://notes.dafkedd.be/"]
+}
+```
+
+3. Pasport answers with the `client_id` and the `client_secret` (with `"token_endpoint_auth_method": "none"` a public
+   app, without a secret). From then on the code is **Used** and unusable, and the app is listed under **Linked apps**.
+
+On the same page you revoke a code that has not been used yet, and you unlink an app: it can no longer sign in and its
+tokens expire. A wrong code gives `401 invalid_link_code`; after 10 wrong codes in 15 minutes Pasport refuses for a
+while (`429`).
+
+## Adding an app from the command line
 
 An app can only sign in if Pasport knows it:
 
@@ -102,6 +128,7 @@ Open [http://localhost:4300](http://localhost:4300) and click **Aanmelden met Pa
 | `/oidc/token`                       | the app exchanges the code or the refresh token        |
 | `/oidc/userinfo`                    | the user's data, with the access token                 |
 | `/oidc/end_session`                 | signing out                                            |
+| `/oidc/register`                    | an app links itself with a link code                   |
 
 The frontend forwards these routes to the backend, just like `/api`. Tested in `backend/test/oidc.e2e-spec.ts` and in
 Playwright (`frontend/e2e/oidc.spec.ts`, with the demo app on port 4300).

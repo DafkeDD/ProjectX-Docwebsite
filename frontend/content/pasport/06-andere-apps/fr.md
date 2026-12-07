@@ -22,7 +22,33 @@ formulaire. Une seule connexion suffit pour toutes les apps.
 Si vous cliquez sur **S'inscrire** dans l'app, vous arrivez sur l'écran d'inscription de Pasport. Après l'inscription
 (eID, confirmation de l'e-mail, 2FA), vous continuez vers l'app.
 
-## Ajouter une app
+## Lier une app avec un code de liaison
+
+`davey@itworxs.be` est toujours superadmin (d'autres superadmins : `PASPORT_SUPERADMINS=a@b.be,c@d.be` dans
+`backend/.env`). Après la connexion, un superadmin voit le bouton **Gérer les apps** (`/admin`) :
+
+1. Indiquez éventuellement le nom de l'app et cliquez sur **Créer un code de liaison**. Vous ne voyez le code (par ex.
+   `PSP-ABCD-EFGH-JKMN-PQRS`) qu'une fois ; **Copier** le met dans le presse-papiers. Il est valable 24 heures.
+2. Donnez le code à l'app. La ProjectX CLI le demande sous **Se brancher sur un serveur OIDC** ; une autre app l'envoie
+   elle-même à `POST /oidc/register` :
+
+```json
+{
+    "code": "PSP-ABCD-EFGH-JKMN-PQRS",
+    "client_name": "Notes",
+    "redirect_uris": ["https://notes.dafkedd.be/callback"],
+    "post_logout_redirect_uris": ["https://notes.dafkedd.be/"]
+}
+```
+
+3. Pasport répond avec le `client_id` et le `client_secret` (avec `"token_endpoint_auth_method": "none"`, une app
+   publique, sans secret). Dès lors, le code est **Utilisé** et inutilisable, et l'app figure sous **Apps liées**.
+
+Sur la même page, vous révoquez un code pas encore utilisé et vous déliez une app : elle ne peut plus se connecter et
+ses jetons expirent. Un code faux donne `401 invalid_link_code` ; après 10 codes faux en 15 minutes, Pasport refuse un
+moment (`429`).
+
+## Ajouter une app en ligne de commande
 
 Une app ne peut se connecter que si Pasport la connaît :
 
@@ -105,6 +131,7 @@ Ouvrez [http://localhost:4300](http://localhost:4300) et cliquez sur **Aanmelden
 | `/oidc/token`                       | l'app échange le code ou le refresh token                     |
 | `/oidc/userinfo`                    | les données, avec l'access token                              |
 | `/oidc/end_session`                 | la déconnexion                                                |
+| `/oidc/register`                    | une app se lie avec un code de liaison                        |
 
 Le frontend transmet ces routes au backend, comme `/api`. Testé dans `backend/test/oidc.e2e-spec.ts` et dans Playwright
 (`frontend/e2e/oidc.spec.ts`, avec l'app de démonstration sur le port 4300).

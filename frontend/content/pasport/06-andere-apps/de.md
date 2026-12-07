@@ -22,7 +22,34 @@ App. Eine Anmeldung genügt für alle Apps.
 Klicken Sie in der App auf **Registrieren**, landen Sie auf dem Registrierungsbildschirm von Pasport. Nach der
 Registrierung (eID, E-Mail bestätigen, 2FA) geht es weiter zur App.
 
-## Eine App hinzufügen
+## Eine App mit einem Verknüpfungscode verbinden
+
+`davey@itworxs.be` ist immer Superadmin (weitere Superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`).
+Nach der Anmeldung sieht ein Superadmin die Schaltfläche **Apps verwalten** (`/admin`):
+
+1. Geben Sie optional den Namen der App ein und klicken Sie auf **Verknüpfungscode erstellen**. Sie sehen den Code (z.
+   B. `PSP-ABCD-EFGH-JKMN-PQRS`) nur einmal; **Kopieren** legt ihn in die Zwischenablage. Er ist 24 Stunden gültig.
+2. Geben Sie den Code der App. Die ProjectX CLI fragt ihn unter **Anschluss an einen OIDC-Server** ab; eine andere App
+   sendet ihn selbst an `POST /oidc/register`:
+
+```json
+{
+    "code": "PSP-ABCD-EFGH-JKMN-PQRS",
+    "client_name": "Notizen",
+    "redirect_uris": ["https://notizen.dafkedd.be/callback"],
+    "post_logout_redirect_uris": ["https://notizen.dafkedd.be/"]
+}
+```
+
+3. Pasport antwortet mit der `client_id` und dem `client_secret` (mit `"token_endpoint_auth_method": "none"` eine
+   öffentliche App, ohne Geheimnis). Ab dann ist der Code **Verwendet** und unbrauchbar, und die App steht unter
+   **Verknüpfte Apps**.
+
+Auf derselben Seite widerrufen Sie einen noch nicht benutzten Code und trennen eine App: Sie kann sich dann nicht mehr
+anmelden, und ihre Tokens verfallen. Ein falscher Code ergibt `401 invalid_link_code`; nach 10 falschen Codes in 15
+Minuten verweigert Pasport eine Weile (`429`).
+
+## Eine App über die Befehlszeile hinzufügen
 
 Eine App kann sich nur anmelden, wenn Pasport sie kennt:
 
@@ -105,6 +132,7 @@ DEMO_CLIENT_SECRET=<das Geheimnis> node examples/demo-app/server.mjs
 | `/oidc/token`                       | die App tauscht den Code oder das Refresh-Token          |
 | `/oidc/userinfo`                    | die Daten, mit dem Access-Token                          |
 | `/oidc/end_session`                 | abmelden                                                 |
+| `/oidc/register`                    | eine App verbindet sich mit einem Verknüpfungscode       |
 
 Das Frontend leitet diese Routen an das Backend weiter, genau wie `/api`. Getestet in `backend/test/oidc.e2e-spec.ts`
 und in Playwright (`frontend/e2e/oidc.spec.ts`, mit der Demo-App auf Port 4300).

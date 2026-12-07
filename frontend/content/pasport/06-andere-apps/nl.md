@@ -21,7 +21,33 @@ aanmelding genoeg voor alle apps.
 Klik je in de app op **Registreren**, dan kom je op het registratiescherm van Pasport. Na het registreren (eID, e-mail
 bevestigen, 2FA) ga je verder naar de app.
 
-## Een app toevoegen
+## Een app koppelen met een koppelcode
+
+`davey@itworxs.be` is altijd superadmin (meer superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`). Een
+superadmin ziet na het aanmelden de knop **Apps beheren** (`/admin`):
+
+1. Vul eventueel de naam van de app in en klik op **Koppelcode maken**. Je ziet de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`)
+   maar één keer; met **Kopiëren** zet je hem op het klembord. Hij is 24 uur geldig.
+2. Geef de code aan de app. De ProjectX CLI vraagt hem bij **Aansluiten op een OIDC-server**; een andere app stuurt hem
+   zelf naar `POST /oidc/register`:
+
+```json
+{
+    "code": "PSP-ABCD-EFGH-JKMN-PQRS",
+    "client_name": "Notities",
+    "redirect_uris": ["https://notities.dafkedd.be/callback"],
+    "post_logout_redirect_uris": ["https://notities.dafkedd.be/"]
+}
+```
+
+3. Pasport antwoordt met de `client_id` en het `client_secret` (met `"token_endpoint_auth_method": "none"` een publieke
+   app, zonder geheim). Vanaf dan is de code **Gebruikt** en onbruikbaar, en staat de app bij **Gekoppelde apps**.
+
+Op dezelfde pagina trek je een code in die nog niet gebruikt is, en ontkoppel je een app: die kan dan niet meer
+aanmelden en zijn tokens vervallen. Een foute code geeft `401 invalid_link_code`; na 10 foute codes in 15 minuten
+weigert Pasport even (`429`).
+
+## Een app toevoegen met de opdrachtregel
 
 Een app mag alleen aanmelden als Pasport hem kent:
 
@@ -101,6 +127,7 @@ Open [http://localhost:4300](http://localhost:4300) en klik op **Aanmelden met P
 | `/oidc/token`                       | de app ruilt de code of het refresh token              |
 | `/oidc/userinfo`                    | de gegevens, met het access token                      |
 | `/oidc/end_session`                 | afmelden                                               |
+| `/oidc/register`                    | een app koppelt zich met een koppelcode                |
 
 De frontend stuurt deze routes door naar de backend, net zoals `/api`. Getest in `backend/test/oidc.e2e-spec.ts` en in
 Playwright (`frontend/e2e/oidc.spec.ts`, met de demo-app op poort 4300).
