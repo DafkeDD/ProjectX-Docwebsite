@@ -5,7 +5,7 @@ description: Zwei Wege zur Anmeldung. E-Mail und Passwort mit einem Code aus dei
 
 ## Mit E-Mail und Passwort
 
-1. Wähle **Passwort**, gib deine E-Mail-Adresse und dein Passwort ein.
+1. Wähle **E-Mail**, gib deine E-Mail-Adresse und dein Passwort ein.
 2. Gib den 6-stelligen Code aus deiner Authenticator-App ein.
 
 Telefon nicht dabei? Klicke auf **Einen Wiederherstellungscode verwenden** und gib einen deiner Codes ein. Jeder Code
@@ -20,7 +20,7 @@ beiden). Nach 5 falschen Versuchen musst du eine Viertelstunde warten.
 
 ## Mit deiner eID
 
-1. Wähle **eID** und stecke deine Karte in den Leser.
+1. Der Reiter **eID** ist schon offen: Stecke deine Karte in den Leser.
 2. Gib deine PIN ein und klicke auf **Mit eID anmelden**.
 
 Eine eID mit PIN ist schon allein ein zweiter Schritt (etwas, das du hast, und etwas, das du weißt), also ist kein Code

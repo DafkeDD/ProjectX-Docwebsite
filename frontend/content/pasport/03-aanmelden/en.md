@@ -5,7 +5,7 @@ description: Two ways to sign in. Email and password with a code from your app, 
 
 ## With email and password
 
-1. Choose **Password**, enter your email address and password.
+1. Choose **Email**, enter your email address and password.
 2. Enter the 6-digit code from your authenticator app.
 
 Phone not with you? Click **Use a recovery code** and enter one of your recovery codes. Each code works only once; the
@@ -20,7 +20,7 @@ wrong attempts you have to wait a quarter of an hour.
 
 ## With your eID
 
-1. Choose **eID** and insert your card into the reader.
+1. The **eID** tab is already open: insert your card into the reader.
 2. Enter your PIN and click **Sign in with eID**.
 
 An eID with PIN is already a second step by itself (something you have and something you know), so no code from the app

@@ -5,7 +5,7 @@ description: Twee manieren om je aan te melden. E-mail en wachtwoord met een cod
 
 ## Met e-mail en wachtwoord
 
-1. Kies **Wachtwoord**, geef je e-mailadres en wachtwoord.
+1. Kies **E-mail**, geef je e-mailadres en wachtwoord.
 2. Geef de code van 6 cijfers uit je authenticator-app.
 
 Telefoon niet bij? Klik op **Een herstelcode gebruiken** en geef een van je herstelcodes. Elke code werkt maar één keer;
@@ -20,7 +20,7 @@ Na 5 foute pogingen moet je een kwartier wachten.
 
 ## Met je eID
 
-1. Kies **eID** en steek je kaart in de lezer.
+1. Het tabblad **eID** staat al open: steek je kaart in de lezer.
 2. Geef je PIN en klik op **Aanmelden met eID**.
 
 Een eID met PIN is zelf al een tweede stap (iets wat je hebt én iets wat je weet), dus er is geen code uit de app nodig.
