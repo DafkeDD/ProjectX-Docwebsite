@@ -25,7 +25,9 @@ Si vous cliquez sur **S'inscrire** dans l'app, vous arrivez sur l'écran d'inscr
 ## Lier une app avec un code de liaison
 
 `davey@itworxs.be` est toujours superadmin (d'autres superadmins : `PASPORT_SUPERADMINS=a@b.be,c@d.be` dans
-`backend/.env`). Après la connexion, un superadmin voit le bouton **Gérer les apps** (`/admin`) :
+`backend/.env`). Après la connexion, un superadmin voit le bouton **Gérer les apps**. Il ouvre le tableau de bord
+(`/admin`), avec une barre latérale à gauche : **Aperçu** (les chiffres et les derniers codes), **Apps** et **Codes de
+liaison**. Sur un smartphone, la barre latérale se trouve derrière le menu en haut à gauche. Pour lier une app :
 
 1. Indiquez éventuellement le nom de l'app et cliquez sur **Créer un code de liaison**. Vous ne voyez le code (par ex.
    `PSP-ABCD-EFGH-JKMN-PQRS`) qu'une fois ; **Copier** le met dans le presse-papiers. Il est valable 24 heures.

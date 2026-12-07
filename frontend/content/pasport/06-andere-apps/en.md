@@ -24,7 +24,9 @@ email, 2FA) you continue to the app.
 ## Linking an app with a link code
 
 `davey@itworxs.be` is always a superadmin (more superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`).
-After signing in, a superadmin sees the **Manage apps** button (`/admin`):
+After signing in, a superadmin sees the **Manage apps** button. It opens the dashboard (`/admin`), with a sidebar on the
+left: **Overview** (the counts and the latest codes), **Apps** and **Link codes**. On a phone the sidebar sits behind
+the menu at the top left. To link an app:
 
 1. Optionally fill in the app's name and click **Create link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`)
    only once; **Copy** puts it on the clipboard. It is valid for 24 hours.
