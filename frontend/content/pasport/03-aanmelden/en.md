@@ -49,9 +49,10 @@ address without an account: that way nobody can find out who has an account.
 
 ## Your account
 
-Click your name at the top right and choose **Account**. A window opens:
+Click your name at the top right and choose **Account**. You see your email address and your password, each with a
+**Change** button that opens its own window. You confirm every change with the code from your authenticator app (2FA):
 
-- **Change email address**: enter the new address and your password. The new address gets a link to confirm it (valid
+- **Change email address**: enter the new address and your 2FA code. The new address gets a link to confirm it (valid
   for 24 hours); only then do you sign in with it. Your old address gets a notice.
 - **Change password**: with your current password. Your other sessions are signed out, and you get a notice by email.
   Forgot your current password? Use the link **Forgot your current password?**.

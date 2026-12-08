@@ -49,9 +49,11 @@ donne toujours la même réponse, même pour une adresse sans compte : ainsi per
 
 ## Votre compte
 
-Cliquez sur votre nom en haut à droite et choisissez **Compte**. Une fenêtre s'ouvre :
+Cliquez sur votre nom en haut à droite et choisissez **Compte**. Vous voyez votre adresse e-mail et votre mot de
+passe, chacun avec un bouton **Modifier** qui ouvre sa propre fenêtre. Vous confirmez chaque modification avec le code
+de votre application d'authentification (2FA) :
 
-- **Changer l'adresse e-mail** : indiquez la nouvelle adresse et votre mot de passe. La nouvelle adresse reçoit un lien
+- **Changer l'adresse e-mail** : indiquez la nouvelle adresse et votre code 2FA. La nouvelle adresse reçoit un lien
   pour la confirmer (valable 24 heures) ; ce n'est qu'ensuite que vous vous connectez avec elle. Votre ancienne adresse
   reçoit un message.
 - **Changer le mot de passe** : avec votre mot de passe actuel. Vos autres sessions sont déconnectées, et vous recevez

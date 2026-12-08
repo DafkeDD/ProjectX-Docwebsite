@@ -48,9 +48,10 @@ zonder account: zo kan niemand uitzoeken wie een account heeft.
 
 ## Je account
 
-Klik rechtsboven op je naam en kies **Account**. Er opent een venster:
+Klik rechtsboven op je naam en kies **Account**. Je ziet je e-mailadres en je wachtwoord, elk met een knop
+**Wijzigen** die een eigen venster opent. Elke wijziging bevestig je met de code uit je authenticator-app (2FA):
 
-- **E-mailadres wijzigen**: geef het nieuwe adres en je wachtwoord. Het nieuwe adres krijgt een link om het te
+- **E-mailadres wijzigen**: geef het nieuwe adres en je 2FA-code. Het nieuwe adres krijgt een link om het te
   bevestigen (24 uur geldig); pas daarna meld je je ermee aan. Je oude adres krijgt een bericht.
 - **Wachtwoord wijzigen**: met je huidige wachtwoord. Je andere sessies worden afgemeld, en je krijgt een bericht per
   mail. Je huidige wachtwoord vergeten? Gebruik dan de link **Huidig wachtwoord vergeten?**.

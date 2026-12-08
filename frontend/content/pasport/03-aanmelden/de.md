@@ -49,9 +49,11 @@ Pasport gibt immer dieselbe Antwort, auch für eine Adresse ohne Konto: So kann 
 
 ## Ihr Konto
 
-Klicken Sie oben rechts auf Ihren Namen und wählen Sie **Konto**. Ein Fenster öffnet sich:
+Klicken Sie oben rechts auf Ihren Namen und wählen Sie **Konto**. Sie sehen Ihre E-Mail-Adresse und Ihr Passwort,
+jeweils mit einer Schaltfläche **Ändern**, die ein eigenes Fenster öffnet. Jede Änderung bestätigen Sie mit dem Code aus
+Ihrer Authenticator-App (2FA):
 
-- **E-Mail-Adresse ändern**: Geben Sie die neue Adresse und Ihr Passwort ein. Die neue Adresse erhält einen Link zur
+- **E-Mail-Adresse ändern**: Geben Sie die neue Adresse und Ihren 2FA-Code ein. Die neue Adresse erhält einen Link zur
   Bestätigung (24 Stunden gültig); erst danach melden Sie sich damit an. Ihre alte Adresse erhält eine Nachricht.
 - **Passwort ändern**: mit Ihrem aktuellen Passwort. Ihre anderen Sitzungen werden abgemeldet, und Sie erhalten eine
   Nachricht per E-Mail. Aktuelles Passwort vergessen? Nutzen Sie den Link **Aktuelles Passwort vergessen?**.
