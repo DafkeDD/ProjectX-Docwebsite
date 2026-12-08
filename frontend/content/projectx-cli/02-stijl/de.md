@@ -34,7 +34,7 @@ gleich aus, wie Pasport. Jede Seite steht im selben Rahmen (`frontend/src/compon
 
 - links eine **Seitenleiste** mit den Seiten aus `src/lib/nav.ts`; der **Hamburger-Knopf** klappt sie auf die Symbole
   ein (der Browser merkt es sich), auf dem Smartphone ist sie ein Menü;
-- oben das **Suchfeld** (auch mit Strg K oder ⌘K): Es findet jede Seite aus `src/lib/nav.ts`, eigene Ergebnisse
+- oben in der Mitte das **Suchfeld** (auch mit Strg K oder ⌘K): Es findet jede Seite aus `src/lib/nav.ts`, eigene Ergebnisse
   fügen Sie in `src/components/app/search-field.tsx` hinzu;
 - oben die **Glocke** mit den Benachrichtigungen (Ihre eigenen Benachrichtigungen verbinden Sie in
   `src/lib/notifications.ts`);

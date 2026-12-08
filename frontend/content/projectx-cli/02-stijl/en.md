@@ -34,7 +34,7 @@ same, like Pasport. Every page sits in the same shell (`frontend/src/components/
 
 - a **sidebar** on the left with the pages from `src/lib/nav.ts`; the **hamburger button** collapses it to just the
   icons (the browser remembers), on a phone it is a menu;
-- the **search field** at the top (also with Ctrl K or ⌘K): it finds every page from `src/lib/nav.ts`, and you add
+- the **search field** in the middle of the top bar (also with Ctrl K or ⌘K): it finds every page from `src/lib/nav.ts`, and you add
   your own results in `src/components/app/search-field.tsx`;
 - the **bell** with notifications at the top (connect your own notifications in `src/lib/notifications.ts`);
 - the **account** on the right: with a backend that knows sign-in your name, email and Sign out, and always
