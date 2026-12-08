@@ -26,7 +26,7 @@ Registrierung (eID, E-Mail bestätigen, 2FA) geht es weiter zur App.
 
 `davey@itworxs.be` ist immer Superadmin (weitere Superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`).
 Nach der Anmeldung landen alle auf dem Dashboard (`/dashboard`) mit einer Seitenleiste links. **Übersicht** zeigt Ihre Daten; ein Superadmin sieht dort auch die Zahlen und die letzten Codes und hat zusätzlich **Apps** und **Verknüpfungscodes**. Auf dem
-Smartphone liegt die Seitenleiste hinter dem Menü oben links. Oben rechts steht Ihr Name: Sein Menü öffnet die **Einstellungen** (ein Fenster mit Darstellung, hell, dunkel oder wie Ihr System, und Sprache) und meldet Sie ab. Mit der Hamburger-Schaltfläche oben links oder **Einklappen** unten in der Seitenleiste bleiben nur die Symbole; Ihr Browser merkt sich das. So verbinden Sie eine App:
+Smartphone liegt die Seitenleiste hinter dem Menü oben links. Oben rechts steht Ihr Name: Sein Menü öffnet die **Einstellungen** (ein Fenster mit Darstellung, hell, dunkel oder wie Ihr System, und Sprache) und meldet Sie ab. Mit der Hamburger-Schaltfläche oben links bleiben nur die Symbole; Ihr Browser merkt sich das. So verbinden Sie eine App:
 
 1. Geben Sie optional den Namen der App ein und klicken Sie auf **Verknüpfungscode erstellen**. Sie sehen den Code (z.
    B. `PSP-ABCD-EFGH-JKMN-PQRS`) nur einmal; **Kopieren** legt ihn in die Zwischenablage. Er ist 24 Stunden gültig.

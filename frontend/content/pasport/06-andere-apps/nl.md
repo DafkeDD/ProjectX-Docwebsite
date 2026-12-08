@@ -25,7 +25,7 @@ bevestigen, 2FA) ga je verder naar de app.
 
 `davey@itworxs.be` is altijd superadmin (meer superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`). Een
 Na het aanmelden komt iedereen op het dashboard (`/dashboard`), met links een zijbalk. **Overzicht** toont je gegevens; een superadmin ziet daar ook de aantallen en de laatste codes, en heeft daarnaast **Apps** en **Koppelcodes**. Op de gsm zit de zijbalk achter het menu
-linksboven. Rechtsboven staat je naam: dat menu opent **Instellingen** (één venster met Weergave, licht, donker of zoals je systeem, en Taal) en meldt je af. Met de hamburgerknop links bovenaan, of **Inklappen** onderaan de zijbalk, hou je alleen de iconen over; je browser onthoudt dat. Zo koppel je
+linksboven. Rechtsboven staat je naam: dat menu opent **Instellingen** (één venster met Weergave, licht, donker of zoals je systeem, en Taal) en meldt je af. Met de hamburgerknop links bovenaan hou je alleen de iconen over; je browser onthoudt dat. Zo koppel je
 een app:
 
 1. Vul eventueel de naam van de app in en klik op **Koppelcode maken**. Je ziet de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`)
