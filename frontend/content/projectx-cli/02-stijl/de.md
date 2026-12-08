@@ -5,8 +5,8 @@ description: Wähle einen anderen Stil auf der Seite oder ändere den Standardst
 
 ## Auf der Seite
 
-Die Startseite hat eine Auswahlliste mit den sechs Stilen: DafkeDD, Neutraal, Oceaan, Roos, Bos und Terra. Wählst du
-einen anderen Stil, ändern sich Farben und Schrift sofort. Der Browser merkt sich deine Wahl, auch nach dem Neuladen.
+Bei Next.js wählst du den Stil in den **Einstellungen** (oben rechts), bei HTML in der Auswahlliste auf der Startseite.
+Es gibt sechs Stile: DafkeDD, Neutraal, Oceaan, Roos, Bos und Terra. Wählst du einen anderen Stil, ändern sich Farben und Schrift sofort. Der Browser merkt sich deine Wahl, auch nach dem Neuladen.
 
 ## Der Standardstil deines Projekts
 
@@ -29,8 +29,18 @@ Die CLI ändert den Standardstil in den Dateien, die sie erstellt hat, und forma
 
 ## Dasselbe Design in jeder App
 
-Wählen Sie bei Next.js ProjectX UI, dann ist das ProjectX-Design verpflichtend: Jede App sieht gleich aus, wie Pasport.
-Dazu legt die CLI in Ihrem Projekt an:
+Bei Next.js ist ProjectX UI verpflichtend (die CLI fragt nicht mehr), und damit auch das ProjectX-Design: Jede App sieht
+gleich aus, wie Pasport. Jede Seite steht im selben Rahmen (`frontend/src/components/app`):
+
+- links eine **Seitenleiste** mit den Seiten aus `src/lib/nav.ts`; der **Hamburger-Knopf** klappt sie auf die Symbole
+  ein (der Browser merkt es sich), auf dem Smartphone ist sie ein Menü;
+- oben die **Glocke** mit den Benachrichtigungen (Ihre eigenen Benachrichtigungen verbinden Sie in
+  `src/lib/notifications.ts`);
+- rechts das **Konto**: mit einem Backend, das die Anmeldung kennt, Ihr Name, Ihre E-Mail und Abmelden, und immer die
+  **Einstellungen** mit Darstellung (hell, dunkel oder System), Stil und Sprache in einem Fenster.
+
+Eine neue Seite bekommt eine Zeile in `src/lib/nav.ts`, mit ihrem Namen in den vier Sprachen. Außerdem legt die CLI in
+Ihrem Projekt an:
 
 - `frontend/DESIGN.md`: den Design-Leitfaden mit den Regeln. Nur Komponenten und Symbole von ProjectX UI, Farben nur
   aus den Tokens (`var(--accent)`, `bg-accent`, `text-text-2`), keine eigene Schriftart, hell und dunkel, Desktop und
@@ -38,7 +48,8 @@ Dazu legt die CLI in Ihrem Projekt an:
 - den Skill `projectx-design`: Claude liest den Leitfaden vor jeder Änderung am Bildschirm;
 - `npm run check:design` in `./frontend`: schlägt fehl bei einer anderen Komponentenbibliothek oder Symbolsammlung,
   einer festen Farbe (Hex, RGB, HSL), einer Tailwind-Farbe wie `bg-blue-500` oder `text-white`, einer eigenen
-  Schriftart oder einem Text, der nicht in allen vier Sprachen steht. Bei jedem Fehler steht, was Sie stattdessen tun;
+  Schriftart, einem Text, der nicht in allen vier Sprachen steht, einer Seite außerhalb des Rahmens oder einer eigenen
+  Seiten- oder Kopfleiste. Bei jedem Fehler steht, was Sie stattdessen tun;
 - einen Stop-Hook für Claude Code in `.claude/settings.json`: Solange `check:design` fehlschlägt, hört Claude nicht auf,
   sondern behebt es zuerst.
 

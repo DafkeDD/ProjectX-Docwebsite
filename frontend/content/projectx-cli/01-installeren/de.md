@@ -26,13 +26,12 @@ Die CLI stellt dir diese Fragen:
 
 1. **Frontend**: Next.js oder einfaches HTML
 2. **Styling**: einfaches CSS oder Tailwind (neueste Version)
-3. **ProjectX UI**: die Komponenten hinzufügen, ja oder nein (nur bei Next.js)
-4. **Stil**: eines der Farbthemen von ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos oder Terra), jedes mit eigenen
+3. **Stil**: eines der Farbthemen von ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos oder Terra), jedes mit eigenen
    Farben und eigener Schrift
-5. **Backend**: NestJS, Node.js mit Express oder kein Backend (siehe [Backend](/projectx-cli/backend))
-6. **Datenbank**: mit einem Backend PostgreSQL oder keine, in Docker oder lokal, und der Name der Datenbank (siehe
+4. **Backend**: NestJS, Node.js mit Express oder kein Backend (siehe [Backend](/projectx-cli/backend))
+5. **Datenbank**: mit einem Backend PostgreSQL oder keine, in Docker oder lokal, und der Name der Datenbank (siehe
    [Datenbank](/projectx-cli/database))
-7. **Pushen**: zu GitHub oder nicht, und bei GitHub der Name des Repos (siehe [Zu GitHub pushen](/projectx-cli/github))
+6. **Pushen**: zu GitHub oder nicht, und bei GitHub der Name des Repos (siehe [Zu GitHub pushen](/projectx-cli/github))
 
 Danach installiert die CLI alles in einem Durchgang, mit einem einzigen Fortschrittsbalken. Hast du GitHub gewählt,
 fragt sie am Ende, ob du jetzt pushen willst.
@@ -41,7 +40,12 @@ fragt sie am Ende, ob du jetzt pushen willst.
 
 Ohne Frage:
 
-- **Eine Startseite**: eine Karte in der Mitte des Bildschirms, auf der du Sprache, Stil und hell/dunkel wechselst
+- **ProjectX UI** (bei Next.js, immer): alle Komponenten in `src/components/ui`, und jede Seite im selben Rahmen wie
+  Pasport: links eine Seitenleiste (mit dem Hamburger-Knopf einklappbar), oben die Glocke mit den Benachrichtigungen und
+  rechts das Konto mit den **Einstellungen** (hell/dunkel, Stil und Sprache). Siehe
+  [Dasselbe Design in jeder App](/projectx-cli/stijl)
+- **Eine Startseite**: bei HTML eine Karte in der Mitte des Bildschirms, auf der du Sprache, Stil und hell/dunkel
+  wechselst
 - **Hell und dunkel**: folgt standardmäßig deinem System, der Knopf merkt sich deine Wahl
 - **Vier Sprachen**: NL, FR, EN und DE (mit next-intl bei Next.js)
 - **Prettier** mit festen Einstellungen, und **Playwright**, das jede Sprache auf Computer und Handy testet

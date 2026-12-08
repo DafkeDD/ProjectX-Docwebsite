@@ -5,8 +5,8 @@ description: Choisissez un autre style sur la page, ou changez le style par déf
 
 ## Sur la page
 
-La page d'accueil a une liste avec les six styles : DafkeDD, Neutraal, Oceaan, Roos, Bos et Terra. Si vous choisissez un
-autre style, les couleurs et la police changent tout de suite. Le navigateur retient votre choix, même après un
+Avec Next.js, vous choisissez le style dans les **Paramètres** (en haut à droite), avec HTML dans la liste de la page
+d'accueil. Il y a six styles : DafkeDD, Neutraal, Oceaan, Roos, Bos et Terra. Si vous choisissez un autre style, les couleurs et la police changent tout de suite. Le navigateur retient votre choix, même après un
 rechargement.
 
 ## Le style par défaut de votre projet
@@ -31,8 +31,17 @@ Le CLI modifie le style par défaut dans les fichiers qu'il a créés et les met
 
 ## Le même design dans chaque app
 
-Si vous choisissez ProjectX UI avec Next.js, le design ProjectX est obligatoire : chaque app se ressemble, comme
-Pasport. Pour cela, la CLI ajoute à votre projet :
+Avec Next.js, ProjectX UI est obligatoire (le CLI ne le demande plus), et donc aussi le design ProjectX : chaque app se
+ressemble, comme Pasport. Chaque page se trouve dans le même cadre (`frontend/src/components/app`) :
+
+- à gauche une **barre latérale** avec les pages de `src/lib/nav.ts` ; le **bouton hamburger** la replie pour ne
+  garder que les icônes (le navigateur s'en souvient), sur un smartphone c'est un menu ;
+- en haut la **cloche** des notifications (branchez vos propres notifications dans `src/lib/notifications.ts`) ;
+- à droite le **compte** : avec un backend qui gère la connexion votre nom, votre e-mail et Se déconnecter, et toujours
+  les **Paramètres** avec Apparence (clair, sombre ou système), Style et Langue dans une seule fenêtre.
+
+Une nouvelle page reçoit une ligne dans `src/lib/nav.ts`, avec son nom dans les quatre langues. La CLI ajoute aussi à
+votre projet :
 
 - `frontend/DESIGN.md` : le guide de design avec les règles. Uniquement les composants et icônes de ProjectX UI, les
   couleurs uniquement via les tokens (`var(--accent)`, `bg-accent`, `text-text-2`), pas de police à vous, clair et
@@ -40,7 +49,8 @@ Pasport. Pour cela, la CLI ajoute à votre projet :
 - la skill `projectx-design` : Claude lit le guide avant chaque modification de l'écran ;
 - `npm run check:design` dans `./frontend` : échoue en cas d'autre bibliothèque de composants ou d'icônes, de couleur
   fixe (hex, rgb, hsl), de couleur Tailwind comme `bg-blue-500` ou `text-white`, de police à vous, ou de texte absent
-  d'une des quatre langues. Chaque erreur indique quoi faire à la place ;
+  d'une des quatre langues, de page hors du cadre ou de barre latérale ou supérieure à vous. Chaque erreur indique quoi
+  faire à la place ;
 - un hook Stop pour Claude Code dans `.claude/settings.json` : tant que `check:design` échoue, Claude ne s'arrête pas
   mais corrige d'abord.
 

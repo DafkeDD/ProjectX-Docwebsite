@@ -26,13 +26,12 @@ Le CLI vous pose ces questions :
 
 1. **Frontend** : Next.js ou HTML simple
 2. **Mise en forme** : CSS simple ou Tailwind (dernière version)
-3. **ProjectX UI** : ajouter les composants, oui ou non (Next.js uniquement)
-4. **Style** : un des thèmes de couleurs de ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos ou Terra), chacun avec ses
+3. **Style** : un des thèmes de couleurs de ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos ou Terra), chacun avec ses
    couleurs et sa police
-5. **Backend** : NestJS, Node.js avec Express ou pas de backend (voir [Backend](/projectx-cli/backend))
-6. **Base de données** : avec un backend PostgreSQL ou aucune, dans Docker ou en local, et le nom de la base de données
+4. **Backend** : NestJS, Node.js avec Express ou pas de backend (voir [Backend](/projectx-cli/backend))
+5. **Base de données** : avec un backend PostgreSQL ou aucune, dans Docker ou en local, et le nom de la base de données
    (voir [Base de données](/projectx-cli/database))
-7. **Push** : vers GitHub ou non, et pour GitHub le nom du dépôt (voir [Pousser vers GitHub](/projectx-cli/github))
+6. **Push** : vers GitHub ou non, et pour GitHub le nom du dépôt (voir [Pousser vers GitHub](/projectx-cli/github))
 
 Le CLI installe ensuite tout en une fois, avec une seule barre de progression. Si vous avez choisi GitHub, il demande à
 la fin si vous voulez pousser maintenant.
@@ -41,7 +40,12 @@ la fin si vous voulez pousser maintenant.
 
 Sans question :
 
-- **Une page d'accueil** : une carte au centre de l'écran, où vous changez la langue, le style et clair/sombre
+- **ProjectX UI** (avec Next.js, toujours) : tous les composants dans `src/components/ui`, et chaque page dans le même
+  cadre que Pasport : une barre latérale à gauche (repliable avec le bouton hamburger), la cloche des notifications en
+  haut et le compte à droite avec les **Paramètres** (clair/sombre, le style et la langue). Voir
+  [Le même design dans chaque app](/projectx-cli/stijl)
+- **Une page d'accueil** : avec HTML une carte au centre de l'écran, où vous changez la langue, le style et
+  clair/sombre
 - **Clair et sombre** : suit votre système par défaut, le bouton retient votre choix
 - **Quatre langues** : NL, FR, EN et DE (avec next-intl pour Next.js)
 - **Prettier** avec des réglages fixes, et **Playwright**, qui teste chaque langue sur ordinateur et smartphone

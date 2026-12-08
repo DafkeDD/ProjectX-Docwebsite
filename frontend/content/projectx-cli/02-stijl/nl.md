@@ -5,8 +5,8 @@ description: Kies een andere stijl op de pagina, of zet de standaardstijl van je
 
 ## Op de pagina
 
-Op de startpagina staat een keuzelijst met de zes stijlen: DafkeDD, Neutraal, Oceaan, Roos, Bos en Terra. Kies je een
-andere stijl, dan veranderen de kleuren en het lettertype meteen. De browser onthoudt je keuze, ook na herladen.
+Bij Next.js kies je de stijl in **Instellingen** (rechtsboven), bij HTML in de keuzelijst op de startpagina. Er zijn zes
+stijlen: DafkeDD, Neutraal, Oceaan, Roos, Bos en Terra. Kies je een andere stijl, dan veranderen de kleuren en het lettertype meteen. De browser onthoudt je keuze, ook na herladen.
 
 ## De standaardstijl van je project
 
@@ -29,8 +29,17 @@ De CLI past de standaardstijl aan in de bestanden die hij aanmaakte en maakt ze 
 
 ## Hetzelfde design in elke app
 
-Kies je bij Next.js voor ProjectX UI, dan is het ProjectX-design verplicht: elke app ziet er hetzelfde uit, zoals
-Pasport. De CLI zet daarvoor in je project:
+Bij Next.js is ProjectX UI verplicht (de CLI vraagt het niet meer), en daarmee ook het ProjectX-design: elke app ziet er
+hetzelfde uit, zoals Pasport. Elke pagina staat in dezelfde schil (`frontend/src/components/app`):
+
+- links een **zijbalk** met de pagina's uit `src/lib/nav.ts`; de **hamburgerknop** klapt ze in tot alleen de iconen (de
+  browser onthoudt het), op een gsm is het een menu;
+- boven het **belletje** met de meldingen (koppel je eigen meldingen in `src/lib/notifications.ts`);
+- rechts het **account**: met een backend die aanmelden kent je naam, e-mail en Afmelden, en altijd **Instellingen**
+  met Weergave (licht, donker of systeem), Stijl en Taal in één venster.
+
+Een nieuwe pagina krijgt een regel in `src/lib/nav.ts`, met haar naam in de vier talen. De CLI zet daarnaast in je
+project:
 
 - `frontend/DESIGN.md`: de designgids met de regels. Alleen componenten en iconen van ProjectX UI, kleuren alleen uit
   de tokens (`var(--accent)`, `bg-accent`, `text-text-2`), geen eigen lettertype, licht en donker, desktop en gsm, en
@@ -38,7 +47,8 @@ Pasport. De CLI zet daarvoor in je project:
 - de skill `projectx-design`: Claude leest de gids vóór elke wijziging aan het scherm;
 - `npm run check:design` in `./frontend`: faalt bij een andere componentenbibliotheek of icoonset, een vaste kleur
   (hex, rgb, hsl), een Tailwind-kleur zoals `bg-blue-500` of `text-white`, een eigen lettertype, of een tekst die niet
-  in alle vier de talen staat. Bij elke fout staat wat je in de plaats doet;
+  in alle vier de talen staat, een pagina buiten de schil of een eigen zijbalk of bovenbalk. Bij elke fout staat wat
+  je in de plaats doet;
 - een Stop-hook voor Claude Code in `.claude/settings.json`: zolang `check:design` faalt, stopt Claude niet maar lost
   hij het eerst op.
 

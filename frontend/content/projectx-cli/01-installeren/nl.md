@@ -26,13 +26,12 @@ De CLI stelt je deze vragen:
 
 1. **Frontend**: Next.js of gewone HTML
 2. **Opmaak**: plain CSS of Tailwind (de nieuwste versie)
-3. **ProjectX UI**: de componenten erbij zetten, ja of nee (alleen bij Next.js)
-4. **Stijl**: een van de kleurthema's van ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos of Terra), elk met eigen
+3. **Stijl**: een van de kleurthema's van ProjectX UI (DafkeDD, Neutraal, Oceaan, Roos, Bos of Terra), elk met eigen
    kleuren en lettertype
-5. **Backend**: NestJS, Node.js met Express of geen backend (zie [Backend](/projectx-cli/backend))
-6. **Database**: met een backend PostgreSQL of geen, in Docker of lokaal, en de naam van de database (zie
+4. **Backend**: NestJS, Node.js met Express of geen backend (zie [Backend](/projectx-cli/backend))
+5. **Database**: met een backend PostgreSQL of geen, in Docker of lokaal, en de naam van de database (zie
    [Database](/projectx-cli/database))
-7. **Pushen**: naar GitHub of niet, en bij GitHub de naam van de repo (zie [Pushen naar GitHub](/projectx-cli/github))
+6. **Pushen**: naar GitHub of niet, en bij GitHub de naam van de repo (zie [Pushen naar GitHub](/projectx-cli/github))
 
 Daarna installeert de CLI alles in één keer, met één voortgangsbalk. Koos je GitHub, dan vraagt hij op het einde nog of
 je nu wilt pushen.
@@ -41,7 +40,11 @@ je nu wilt pushen.
 
 Zonder dat je erom vraagt:
 
-- **Een startpagina**: één kaart in het midden van het scherm, waar je de taal, de stijl en licht/donker wisselt
+- **ProjectX UI** (bij Next.js, altijd): alle componenten in `src/components/ui`, en elke pagina in dezelfde schil
+  als Pasport: links een zijbalk (in te klappen met de hamburgerknop), boven het belletje met de meldingen en rechts het
+  account met **Instellingen** (licht/donker, de stijl en de taal). Zie [Hetzelfde design in elke app](/projectx-cli/stijl)
+- **Een startpagina**: bij HTML één kaart in het midden van het scherm, waar je de taal, de stijl en licht/donker
+  wisselt
 - **Licht en donker**: volgt standaard je systeem, de knop onthoudt je keuze
 - **Vier talen**: NL, FR, EN en DE (met next-intl bij Next.js)
 - **Prettier** met vaste instellingen, en **Playwright** dat elke taal test op computer en gsm

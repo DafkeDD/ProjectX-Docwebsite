@@ -5,8 +5,8 @@ description: Pick another style on the page, or change your project's default st
 
 ## On the page
 
-The start page has a dropdown with the six styles: DafkeDD, Neutraal, Oceaan, Roos, Bos and Terra. When you pick another
-style, the colours and the font change right away. The browser remembers your choice, also after a reload.
+With Next.js you pick the style in **Settings** (top right), with HTML in the dropdown on the start page. There are six
+styles: DafkeDD, Neutraal, Oceaan, Roos, Bos and Terra. When you pick another style, the colours and the font change right away. The browser remembers your choice, also after a reload.
 
 ## Your project's default style
 
@@ -29,8 +29,16 @@ The CLI changes the default style in the files it created and formats them with 
 
 ## The same design in every app
 
-If you choose ProjectX UI with Next.js, the ProjectX design is mandatory: every app looks the same, like Pasport. To
-make that happen, the CLI adds to your project:
+With Next.js, ProjectX UI is mandatory (the CLI no longer asks), and so is the ProjectX design: every app looks the
+same, like Pasport. Every page sits in the same shell (`frontend/src/components/app`):
+
+- a **sidebar** on the left with the pages from `src/lib/nav.ts`; the **hamburger button** collapses it to just the
+  icons (the browser remembers), on a phone it is a menu;
+- the **bell** with notifications at the top (connect your own notifications in `src/lib/notifications.ts`);
+- the **account** on the right: with a backend that knows sign-in your name, email and Sign out, and always
+  **Settings** with Appearance (light, dark or system), Style and Language in one window.
+
+A new page gets a line in `src/lib/nav.ts`, with its name in the four languages. The CLI also adds to your project:
 
 - `frontend/DESIGN.md`: the design guide with the rules. Only components and icons from ProjectX UI, colours only from
   the tokens (`var(--accent)`, `bg-accent`, `text-text-2`), no font of your own, light and dark, desktop and phone, and
@@ -38,7 +46,7 @@ make that happen, the CLI adds to your project:
 - the skill `projectx-design`: Claude reads the guide before every change to the screen;
 - `npm run check:design` in `./frontend`: fails on another component library or icon set, a fixed colour (hex, rgb,
   hsl), a Tailwind colour such as `bg-blue-500` or `text-white`, a font of your own, or a text that is not in all four
-  languages. Every error says what to do instead;
+  languages, a page outside the shell, or a sidebar or top bar of your own. Every error says what to do instead;
 - a Stop hook for Claude Code in `.claude/settings.json`: as long as `check:design` fails, Claude does not stop but
   fixes it first.
 
