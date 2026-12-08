@@ -26,7 +26,8 @@ bevestigen, 2FA) ga je verder naar de app.
 `davey@itworxs.be` is altijd superadmin (meer superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`). Een
 superadmin ziet na het aanmelden de knop **Apps beheren**. Die opent het dashboard (`/admin`), met links een zijbalk:
 **Overzicht** (de aantallen en de laatste codes), **Apps** en **Koppelcodes**. Op de gsm zit de zijbalk achter het menu
-linksboven. Zo koppel je een app:
+linksboven. Rechtsboven staat je naam: dat menu brengt je terug naar Pasport, kiest de taal en meldt je af. Zo koppel je
+een app:
 
 1. Vul eventueel de naam van de app in en klik op **Koppelcode maken**. Je ziet de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`)
    maar één keer; met **Kopiëren** zet je hem op het klembord. Hij is 24 uur geldig.
