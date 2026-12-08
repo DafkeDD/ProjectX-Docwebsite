@@ -38,3 +38,19 @@ Rechtsboven op elk scherm kies je de taal en licht of donker.
 ![Aangemeld: je gegevens, je praktijk en je herstelcodes.](/screenshots/pasport/aangemeld.jpg 'Aangemeld: je gegevens, je praktijk en je herstelcodes')
 
 ![En zo ziet het eruit op een gsm.](/screenshots/pasport/aanmelden-gsm.jpg 'En zo ziet het eruit op een gsm')
+
+## Wachtwoord vergeten
+
+Klik bij aanmelden met e-mail op **Wachtwoord vergeten?** en geef je e-mailadres. Je krijgt een link die 1 uur geldig
+is en maar één keer werkt. Daarmee kies je een nieuw wachtwoord (minstens 12 tekens). Al je sessies worden afgemeld, en
+bij het aanmelden vraagt Pasport nog altijd je 2FA-code. Pasport geeft altijd hetzelfde antwoord, ook voor een adres
+zonder account: zo kan niemand uitzoeken wie een account heeft.
+
+## Je account
+
+In het dashboard staat **Account** (ook in het menu rechtsboven):
+
+- **E-mailadres wijzigen**: geef het nieuwe adres en je wachtwoord. Het nieuwe adres krijgt een link om het te
+  bevestigen (24 uur geldig); pas daarna meld je je ermee aan. Je oude adres krijgt een bericht.
+- **Wachtwoord wijzigen**: met je huidige wachtwoord. Je andere sessies worden afgemeld, en je krijgt een bericht per
+  mail. Je huidige wachtwoord vergeten? Gebruik dan de link **Huidig wachtwoord vergeten?**.

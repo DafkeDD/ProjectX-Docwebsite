@@ -39,3 +39,20 @@ En haut à droite de chaque écran, vous choisissez la langue et clair ou sombre
 ![Connecté : vos données, votre cabinet et vos codes de récupération.](/screenshots/pasport/aangemeld-fr.jpg 'Connecté : vos données, votre cabinet et vos codes de récupération')
 
 ![Et voici à quoi cela ressemble sur un téléphone.](/screenshots/pasport/aanmelden-gsm.jpg 'Et voici à quoi cela ressemble sur un téléphone')
+
+## Mot de passe oublié
+
+Lors de la connexion par e-mail, cliquez sur **Mot de passe oublié ?** et indiquez votre adresse e-mail. Vous recevez un
+lien valable 1 heure, qui ne fonctionne qu'une fois. Avec ce lien, vous choisissez un nouveau mot de passe (au moins 12
+caractères). Toutes vos sessions sont déconnectées, et à la connexion Pasport demande toujours votre code 2FA. Pasport
+donne toujours la même réponse, même pour une adresse sans compte : ainsi personne ne peut savoir qui a un compte.
+
+## Votre compte
+
+Le tableau de bord contient **Compte** (aussi dans le menu en haut à droite) :
+
+- **Changer l'adresse e-mail** : indiquez la nouvelle adresse et votre mot de passe. La nouvelle adresse reçoit un lien
+  pour la confirmer (valable 24 heures) ; ce n'est qu'ensuite que vous vous connectez avec elle. Votre ancienne adresse
+  reçoit un message.
+- **Changer le mot de passe** : avec votre mot de passe actuel. Vos autres sessions sont déconnectées, et vous recevez
+  un message par e-mail. Mot de passe actuel oublié ? Utilisez le lien **Mot de passe actuel oublié ?**.

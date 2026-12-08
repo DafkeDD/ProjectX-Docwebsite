@@ -39,3 +39,19 @@ Oben rechts auf jedem Bildschirm wählst du die Sprache und hell oder dunkel.
 ![Angemeldet: deine Daten, deine Praxis und deine Wiederherstellungscodes.](/screenshots/pasport/aangemeld-de.jpg 'Angemeldet: deine Daten, deine Praxis und deine Wiederherstellungscodes')
 
 ![Und so sieht es auf dem Handy aus.](/screenshots/pasport/aanmelden-gsm.jpg 'Und so sieht es auf dem Handy aus')
+
+## Passwort vergessen
+
+Klicken Sie bei der Anmeldung mit E-Mail auf **Passwort vergessen?** und geben Sie Ihre E-Mail-Adresse ein. Sie erhalten
+einen Link, der 1 Stunde gültig ist und nur einmal funktioniert. Damit wählen Sie ein neues Passwort (mindestens 12
+Zeichen). Alle Ihre Sitzungen werden abgemeldet, und bei der Anmeldung fragt Pasport weiterhin nach Ihrem 2FA-Code.
+Pasport gibt immer dieselbe Antwort, auch für eine Adresse ohne Konto: So kann niemand herausfinden, wer ein Konto hat.
+
+## Ihr Konto
+
+Im Dashboard finden Sie **Konto** (auch im Menü oben rechts):
+
+- **E-Mail-Adresse ändern**: Geben Sie die neue Adresse und Ihr Passwort ein. Die neue Adresse erhält einen Link zur
+  Bestätigung (24 Stunden gültig); erst danach melden Sie sich damit an. Ihre alte Adresse erhält eine Nachricht.
+- **Passwort ändern**: mit Ihrem aktuellen Passwort. Ihre anderen Sitzungen werden abgemeldet, und Sie erhalten eine
+  Nachricht per E-Mail. Aktuelles Passwort vergessen? Nutzen Sie den Link **Aktuelles Passwort vergessen?**.

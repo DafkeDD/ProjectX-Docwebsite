@@ -39,3 +39,19 @@ At the top right of every screen you choose the language and light or dark.
 ![Signed in: your details, your practice and your recovery codes.](/screenshots/pasport/aangemeld-en.jpg 'Signed in: your details, your practice and your recovery codes')
 
 ![And this is what it looks like on a phone.](/screenshots/pasport/aanmelden-gsm.jpg 'And this is what it looks like on a phone')
+
+## Forgot your password
+
+When signing in with email, click **Forgot your password?** and enter your email address. You get a link that is valid
+for 1 hour and works only once. With it you choose a new password (at least 12 characters). All your sessions are
+signed out, and when you sign in Pasport still asks for your 2FA code. Pasport always gives the same answer, also for an
+address without an account: that way nobody can find out who has an account.
+
+## Your account
+
+The dashboard has **Account** (also in the menu at the top right):
+
+- **Change email address**: enter the new address and your password. The new address gets a link to confirm it (valid
+  for 24 hours); only then do you sign in with it. Your old address gets a notice.
+- **Change password**: with your current password. Your other sessions are signed out, and you get a notice by email.
+  Forgot your current password? Use the link **Forgot your current password?**.
