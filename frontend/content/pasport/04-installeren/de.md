@@ -47,6 +47,18 @@ cd frontend && npm run dev       # das Frontend auf http://localhost:4000
 Mit der virtuellen Karte startest du das Frontend mit `NEXT_PUBLIC_EID_BRIDGE_URL=http://127.0.0.1:47821`. Die virtuelle
 Karte gehört Jan Pieter Specimen, mit PIN 1234.
 
+## Anmelden ohne eID
+
+Sie haben schon ein Konto, aber keinen Kartenleser zur Hand? Erstellen Sie ein Passwort im Ordner `backend`:
+
+```bash
+npm run user:password -- sie@beispiel.de
+```
+
+Sie erhalten ein neues, zufälliges Passwort mit 20 Zeichen. Sie sehen es nur jetzt: Bewahren Sie es in Ihrem
+Passwortmanager auf. Pasport speichert nur den Hash. Danach melden Sie sich mit Ihrer E-Mail und diesem Passwort an.
+Pasport fragt immer auch nach einem Code aus Ihrer Authenticator-App oder lässt Sie beim ersten Mal 2FA einrichten.
+
 ## Mail
 
 Ohne `PASPORT_SMTP_HOST` verschickt Pasport (nur außerhalb der Produktion) keine E-Mails, sondern speichert sie in der

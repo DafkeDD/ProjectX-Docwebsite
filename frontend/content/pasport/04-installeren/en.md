@@ -46,6 +46,18 @@ cd frontend && npm run dev       # the frontend on http://localhost:4000
 With the virtual card, start the frontend with `NEXT_PUBLIC_EID_BRIDGE_URL=http://127.0.0.1:47821`. The virtual card
 belongs to Jan Pieter Specimen, with PIN 1234.
 
+## Signing in without eID
+
+Already have an account but no card reader at hand? Create a password in the `backend` folder:
+
+```bash
+npm run user:password -- you@example.com
+```
+
+You get a new, random password of 20 characters. You only see it now: keep it in your password manager. Pasport only
+stores the hash. Then you sign in with your email and that password. Pasport always also asks for a code from your
+authenticator app, or has you set up 2FA the first time.
+
 ## Mail
 
 Without `PASPORT_SMTP_HOST` Pasport (outside production only) sends no emails but stores them in the database. You read
