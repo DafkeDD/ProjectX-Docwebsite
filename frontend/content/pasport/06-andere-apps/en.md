@@ -25,8 +25,10 @@ email, 2FA) you continue to the app.
 
 `davey@itworxs.be` is always a superadmin (more superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`).
 After signing in, everyone lands on the dashboard (`/dashboard`), with a sidebar on the left. **Overview** shows your
-details; a superadmin also sees the counts and the latest codes there, and also has **Apps** and **Link codes**. On a
-phone the sidebar sits behind the menu at the top left. At the top right a **bell** shows your notifications (the number
+details; a superadmin also sees the counts and the latest codes there, and also has **Apps**, **Link codes**, **Users**
+(all accounts, with eID, 2FA and the last sign-in) and **Tenants** (the organisations with their admins and members;
+click a tenant to see its members). On a phone the sidebar sits behind the menu at the top left. The **search field** at
+the top (or Ctrl K, ⌘K on a Mac) finds every page, and for a superadmin also users, tenants and apps. At the top right a **bell** shows your notifications (the number
 is what you have not read yet): a welcome, signing in with a recovery code, and for a superadmin every app that links
 itself. Clicking a notification opens the page it belongs to; **Mark all as read** sets the number to zero. Your name
 sits next to it: its menu opens **Settings** (one window with Appearance, light, dark or follow your system, and

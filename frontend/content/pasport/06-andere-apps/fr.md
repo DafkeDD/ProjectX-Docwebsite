@@ -27,8 +27,10 @@ Si vous cliquez sur **S'inscrire** dans l'app, vous arrivez sur l'écran d'inscr
 `davey@itworxs.be` est toujours superadmin (d'autres superadmins : `PASPORT_SUPERADMINS=a@b.be,c@d.be` dans
 `backend/.env`). Après la connexion, chacun arrive sur le tableau de bord (`/dashboard`), avec une barre latérale à
 gauche. **Aperçu** montre vos données ; un superadmin y voit aussi les chiffres et les derniers codes, et dispose en
-plus de **Apps** et **Codes de liaison**. Sur un smartphone, la barre latérale se trouve derrière le menu en haut à
-gauche. En haut à droite, une **cloche** affiche vos notifications (le nombre indique ce que vous n’avez pas encore lu)
+plus de **Apps**, **Codes de liaison**, **Utilisateurs** (tous les comptes, avec eID, 2FA et la dernière connexion) et
+**Tenants** (les organisations avec leurs administrateurs et membres ; cliquez sur un tenant pour voir ses membres). Sur
+un smartphone, la barre latérale se trouve derrière le menu en haut à gauche. Le **champ de recherche** en haut (ou
+Ctrl K, ⌘K sur un Mac) trouve chaque page et, pour un superadmin, aussi les utilisateurs, les tenants et les apps. En haut à droite, une **cloche** affiche vos notifications (le nombre indique ce que vous n’avez pas encore lu)
 : un message de bienvenue, une connexion avec un code de récupération et, pour un superadmin, chaque app qui se lie.
 Cliquer sur une notification ouvre la page correspondante ; **Tout marquer comme lu** remet le nombre à zéro. Votre nom
 est juste à côté : son menu ouvre les **Paramètres** (une seule fenêtre avec Apparence, clair, sombre ou comme votre

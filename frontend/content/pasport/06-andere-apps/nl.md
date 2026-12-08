@@ -25,8 +25,11 @@ bevestigen, 2FA) ga je verder naar de app.
 
 `davey@itworxs.be` is altijd superadmin (meer superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`). Een
 Na het aanmelden komt iedereen op het dashboard (`/dashboard`), met links een zijbalk. **Overzicht** toont je gegevens;
-een superadmin ziet daar ook de aantallen en de laatste codes, en heeft daarnaast **Apps** en **Koppelcodes**. Op de gsm
-zit de zijbalk achter het menu linksboven. Rechtsboven staat een **belletje** met je meldingen (het getal is wat je nog
+een superadmin ziet daar ook de aantallen en de laatste codes, en heeft daarnaast **Apps**, **Koppelcodes**,
+**Gebruikers** (alle accounts, met eID, 2FA en de laatste aanmelding) en **Tenants** (de organisaties met hun
+beheerders en leden; klik op een tenant voor zijn leden). Op de gsm zit de zijbalk achter het menu linksboven. Het
+**zoekveld** bovenaan (of Ctrl K, ⌘K op een Mac) vindt elke pagina, en voor een superadmin ook gebruikers, tenants en
+apps. Rechtsboven staat een **belletje** met je meldingen (het getal is wat je nog
 niet las): een welkom, aanmelden met een herstelcode, en voor een superadmin elke app die zich koppelt. Een melding
 aanklikken opent de pagina die erbij hoort; **Alles gelezen** zet het getal op nul. Daarnaast staat je naam: dat menu
 opent **Instellingen** (één venster met Weergave, licht, donker of zoals je systeem, en Taal) en meldt je af. Met de

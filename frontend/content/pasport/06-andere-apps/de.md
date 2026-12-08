@@ -26,8 +26,11 @@ Registrierung (eID, E-Mail bestätigen, 2FA) geht es weiter zur App.
 
 `davey@itworxs.be` ist immer Superadmin (weitere Superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`).
 Nach der Anmeldung landen alle auf dem Dashboard (`/dashboard`) mit einer Seitenleiste links. **Übersicht** zeigt Ihre
-Daten; ein Superadmin sieht dort auch die Zahlen und die letzten Codes und hat zusätzlich **Apps** und
-**Verknüpfungscodes**. Auf dem Smartphone liegt die Seitenleiste hinter dem Menü oben links. Oben rechts zeigt eine
+Daten; ein Superadmin sieht dort auch die Zahlen und die letzten Codes und hat zusätzlich **Apps**,
+**Verknüpfungscodes**, **Benutzer** (alle Konten, mit eID, 2FA und der letzten Anmeldung) und **Mandanten** (die
+Organisationen mit ihren Administratoren und Mitgliedern; ein Klick auf einen Mandanten zeigt seine Mitglieder). Auf
+dem Smartphone liegt die Seitenleiste hinter dem Menü oben links. Das **Suchfeld** oben (oder Strg K, ⌘K auf einem Mac)
+findet jede Seite und für einen Superadmin auch Benutzer, Mandanten und Apps. Oben rechts zeigt eine
 **Glocke** Ihre Benachrichtigungen (die Zahl ist, was Sie noch nicht gelesen haben): eine Begrüßung, eine Anmeldung mit
 einem Wiederherstellungscode und für einen Superadmin jede App, die sich verknüpft. Ein Klick auf eine Benachrichtigung
 öffnet die zugehörige Seite; **Alle als gelesen markieren** setzt die Zahl auf null. Daneben steht Ihr Name: Sein Menü
