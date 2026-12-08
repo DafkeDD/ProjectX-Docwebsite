@@ -44,3 +44,14 @@ make that happen, the CLI adds to your project:
 
 A new app passes right away: the CLI runs `check:design` after the installation. If something really cannot be done
 any other way (e.g. a brand colour in a logo), put `design-ok: <why>` in a comment on the same line.
+
+### In an existing project
+
+In a project that already exists (Next.js with ProjectX UI) you add the design with one command, in the project folder:
+
+```bash
+projectx design
+```
+
+This adds `DESIGN.md`, the skill, `npm run check:design` and the Stop hook, and runs the check right away: you see
+what does not match yet. Running it again updates the guide, the skill and the check to the latest version.

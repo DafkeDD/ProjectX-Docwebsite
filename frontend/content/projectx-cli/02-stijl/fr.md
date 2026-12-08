@@ -47,3 +47,15 @@ Pasport. Pour cela, la CLI ajoute à votre projet :
 Une nouvelle app réussit tout de suite : la CLI lance `check:design` après l'installation. Si quelque chose ne peut
 vraiment pas se faire autrement (p. ex. la couleur d'une marque dans un logo), mettez `design-ok: <pourquoi>` dans un
 commentaire sur la même ligne.
+
+### Dans un projet existant
+
+Dans un projet qui existe déjà (Next.js avec ProjectX UI), vous ajoutez le design avec une seule commande, dans le
+dossier du projet :
+
+```bash
+projectx design
+```
+
+Cela ajoute `DESIGN.md`, la skill, `npm run check:design` et le hook Stop, et lance tout de suite le contrôle : vous
+voyez ce qui ne correspond pas encore. Le relancer met à jour le guide, la skill et le contrôle vers la dernière version.

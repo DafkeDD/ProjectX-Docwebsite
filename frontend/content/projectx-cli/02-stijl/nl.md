@@ -44,3 +44,14 @@ Pasport. De CLI zet daarvoor in je project:
 
 Een nieuwe app slaagt meteen: de CLI voert `check:design` uit na de installatie. Kan iets echt niet anders (bv. de
 kleur van een merk in een logo), zet dan `design-ok: <waarom>` in een commentaar op dezelfde regel.
+
+### In een bestaand project
+
+In een project dat al bestaat (Next.js met ProjectX UI) zet je het design met één commando, in de map van het project:
+
+```bash
+projectx design
+```
+
+Dat zet `DESIGN.md`, de skill, `npm run check:design` en de Stop-hook erin, en voert de controle meteen uit: je ziet
+wat er nog niet klopt. Nog een keer uitvoeren werkt de gids, de skill en de controle bij naar de nieuwste versie.
