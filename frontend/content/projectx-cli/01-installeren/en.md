@@ -54,6 +54,34 @@ At the end the CLI tests your new app itself: `npm run dev` must start without e
 Afterwards it cleans up: Next.js leaves an empty `cache` folder behind during that test, which is removed again (a folder
 with contents always stays).
 
+## Every button has a test
+
+This is not a choice but a rule, in every project of the CLI (Next.js and HTML): everything you can click or fill in
+in the app has a Playwright test. In `./frontend` you get:
+
+- `TESTS.md`: the rules. Every button, link, field, choice and menu item gets a `data-testid`, and a test in `e2e/`
+  clicks it or fills it in and checks what happens, including the error cases, on desktop and phone;
+- the skill `projectx-tests`: Claude reads the rules before every change to the screen;
+- `npm run check:tests`: fails when something has no `data-testid`, or when a `data-testid` is in no test at all.
+  Every error shows the file and the line;
+- a Stop hook for Claude Code in `.claude/settings.json`: as long as `check:tests` fails, Claude does not stop but
+  writes the test first.
+
+A new app passes right away: the CLI runs `check:tests` before the self-test. `check:tests` checks that a test exists;
+whether it passes, you see with `npm run test:e2e`. If something really cannot be tested, put
+`test-ok: <why>` in a comment in the element.
+
+```bash
+npm run check:tests
+npm run test:e2e
+```
+
+To watch while the tests run, start them with a visible browser:
+
+```bash
+npx playwright test --headed --project=desktop
+```
+
 ## Run it
 
 Your app lives in the `frontend` folder:

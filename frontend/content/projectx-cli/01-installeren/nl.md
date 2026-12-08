@@ -53,6 +53,34 @@ Op het einde test de CLI je nieuwe app zelf: `npm run dev` moet zonder fouten st
 Daarna ruimt hij op: Next.js laat bij die test een lege map `cache` achter, die verdwijnt weer (een map met
 inhoud blijft altijd staan).
 
+## Elke knop heeft een test
+
+Dit is geen keuze maar een regel, in elk project van de CLI (Next.js en HTML): alles wat je in de app kan aanklikken
+of invullen heeft een Playwright-test. In `./frontend` krijg je:
+
+- `TESTS.md`: de regels. Elke knop, link, veld, keuze en elk menu-item krijgt een `data-testid`, en een test in `e2e/`
+  klikt het aan of vult het in en kijkt na wat er gebeurt, ook de foutgevallen, op desktop en gsm;
+- de skill `projectx-tests`: Claude leest de regels vóór elke wijziging aan het scherm;
+- `npm run check:tests`: faalt als iets geen `data-testid` heeft, of als een `data-testid` in geen enkele test staat.
+  Bij elke fout staan het bestand en de regel;
+- een Stop-hook voor Claude Code in `.claude/settings.json`: zolang `check:tests` faalt, stopt Claude niet maar
+  schrijft hij eerst de test.
+
+Een nieuwe app slaagt meteen: de CLI voert `check:tests` uit vóór de zelftest. `check:tests` kijkt of er een test
+bestaat; of hij slaagt, zie je met `npm run test:e2e`. Kan iets echt niet getest worden, zet dan
+`test-ok: <waarom>` in een commentaar in het element.
+
+```bash
+npm run check:tests
+npm run test:e2e
+```
+
+Wil je meekijken terwijl de tests lopen, start ze dan met een zichtbare browser:
+
+```bash
+npx playwright test --headed --project=desktop
+```
+
 ## Starten
 
 Je app staat in de map `frontend`:

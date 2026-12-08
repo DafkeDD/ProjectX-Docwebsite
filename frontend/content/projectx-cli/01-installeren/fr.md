@@ -55,6 +55,35 @@ Playwright doit réussir.
 Ensuite il fait le ménage : Next.js laisse un dossier `cache` vide pendant ce test, qui est supprimé (un dossier qui
 contient quelque chose reste toujours).
 
+## Chaque bouton a un test
+
+Ce n'est pas un choix mais une règle, dans chaque projet du CLI (Next.js et HTML) : tout ce que vous pouvez cliquer ou
+remplir dans l'application a un test Playwright. Dans `./frontend` vous recevez :
+
+- `TESTS.md` : les règles. Chaque bouton, lien, champ, choix et élément de menu reçoit un `data-testid`, et un test
+  dans `e2e/` le clique ou le remplit et vérifie ce qui se passe, y compris les cas d'erreur, sur ordinateur et
+  smartphone ;
+- la skill `projectx-tests` : Claude lit les règles avant chaque modification de l'écran ;
+- `npm run check:tests` : échoue quand quelque chose n'a pas de `data-testid`, ou quand un `data-testid` ne se
+  trouve dans aucun test. Chaque erreur indique le fichier et la ligne ;
+- un hook Stop pour Claude Code dans `.claude/settings.json` : tant que `check:tests` échoue, Claude ne s'arrête pas
+  mais écrit d'abord le test.
+
+Une nouvelle application réussit tout de suite : le CLI exécute `check:tests` avant l'autotest. `check:tests` vérifie
+qu'un test existe ; s'il réussit, vous le voyez avec `npm run test:e2e`. Si quelque chose ne peut vraiment pas être
+testé, mettez `test-ok: <pourquoi>` dans un commentaire dans l'élément.
+
+```bash
+npm run check:tests
+npm run test:e2e
+```
+
+Pour regarder pendant que les tests tournent, lancez-les avec un navigateur visible :
+
+```bash
+npx playwright test --headed --project=desktop
+```
+
 ## Démarrer
 
 Votre application se trouve dans le dossier `frontend` :
