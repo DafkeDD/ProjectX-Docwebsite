@@ -46,7 +46,14 @@ export function DocsShell({
         <div className='docs-shell'>
             <DocsNav projects={projects} current={current} open={open} onClose={() => setOpen(false)} />
             {/* Verduistering naast de open navigatie op gsm; een tik erop sluit ze. */}
-            {open && <div className='docs-nav-scrim' aria-hidden='true' onClick={() => setOpen(false)} />}
+            {open && (
+                <div
+                    className='docs-nav-scrim'
+                    aria-hidden='true'
+                    onClick={() => setOpen(false)}
+                    data-testid='nav-scrim'
+                />
+            )}
             <div className='docs-main'>
                 <header className='docs-topbar'>
                     <Button
@@ -57,8 +64,9 @@ export function DocsShell({
                         aria-expanded={open}
                         icon={<Icon name='menu' />}
                         onClick={() => setOpen(value => !value)}
+                        data-testid='nav-toggle'
                     />
-                    <Link href={`/${current}`} className='docs-topbar-title'>
+                    <Link href={`/${current}`} className='docs-topbar-title' data-testid='topbar-title'>
                         {project?.name ?? t('docs')}
                     </Link>
                     <Badge tone='accent' size='sm' className='docs-topbar-version'>
@@ -66,9 +74,9 @@ export function DocsShell({
                     </Badge>
                     <span style={{ flex: 1 }} />
                     <DocsSearch entries={search} />
-                    <PalettePicker size='sm' className='docs-palette' aria-label={t('palette')} />
+                    <PalettePicker size='sm' className='docs-palette' aria-label={t('palette')} data-testid='palette' />
                     <LocaleSwitcher />
-                    <ThemeToggle size='sm' />
+                    <ThemeToggle size='sm' data-testid='theme-toggle' />
                 </header>
                 {children}
             </div>

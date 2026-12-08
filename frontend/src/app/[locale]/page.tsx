@@ -45,7 +45,12 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
                             </Card>
                         )
                         return pages.length > 0 ? (
-                            <Link key={project.slug} href={`/${project.slug}`} className='docs-project-card'>
+                            <Link
+                                key={project.slug}
+                                href={`/${project.slug}`}
+                                className='docs-project-card'
+                                data-testid={`home-project-${project.slug}`}
+                            >
                                 {card}
                             </Link>
                         ) : (

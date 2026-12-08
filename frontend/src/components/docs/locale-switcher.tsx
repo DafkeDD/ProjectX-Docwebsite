@@ -29,6 +29,7 @@ export function LocaleSwitcher() {
                     icon={<Icon name='globe' size={15} />}
                     iconRight={<Icon name='chevronDown' size={13} />}
                     suppressHydrationWarning
+                    data-testid='locale-switcher'
                 >
                     {current?.short ?? locale.toUpperCase()}
                 </Button>
@@ -37,6 +38,7 @@ export function LocaleSwitcher() {
                 {LOCALES.map(item => (
                     <DropdownMenuItem
                         key={item.code}
+                        data-testid={`locale-${item.code}`}
                         icon={item.code === locale ? <Icon name='check' size={14} /> : undefined}
                         onClick={() => item.code !== locale && router.replace(pathname, { locale: item.code })}
                     >

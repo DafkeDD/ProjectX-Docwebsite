@@ -50,9 +50,10 @@ export function DocsSearch({
                 placeholder={t('placeholder')}
                 aria-label={t('placeholder')}
                 onClick={() => setOpen(true)}
+                data-testid='search-open'
             />
             <CommandDialog open={open} onOpenChange={setOpen} shortcut={shortcut} aria-label={t('title')}>
-                <CommandInput placeholder={t('placeholder')} />
+                <CommandInput placeholder={t('placeholder')} data-testid='search-input' />
                 <CommandList>
                     <CommandEmpty>{t('empty')}</CommandEmpty>
                     {Object.entries(groups).map(([project, items]) => (
@@ -63,6 +64,7 @@ export function DocsSearch({
                                     value={`${entry.title} ${entry.project} ${entry.text}`}
                                     icon={<Icon name='file' />}
                                     onSelect={() => go(entry.href)}
+                                    data-testid='search-result'
                                 >
                                     {entry.title}
                                 </CommandItem>

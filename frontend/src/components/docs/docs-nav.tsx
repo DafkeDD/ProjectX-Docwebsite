@@ -66,10 +66,16 @@ export function DocsNav({
     return (
         <nav className='docs-nav' aria-label={t('label')} data-open={open ? '' : undefined}>
             {/* Enkel op gsm zichtbaar: de knop in de bovenbalk valt daar onder de open navigatie. */}
-            <button type='button' className='docs-nav-close' aria-label={t('close')} onClick={onClose}>
+            <button
+                type='button'
+                className='docs-nav-close'
+                aria-label={t('close')}
+                onClick={onClose}
+                data-testid='nav-close'
+            >
                 <Icon name='x' size={18} />
             </button>
-            <Link href='/' className='docs-nav-brand'>
+            <Link href='/' className='docs-nav-brand' data-testid='nav-brand'>
                 <span className='docs-nav-mark'>D</span>
                 <span>
                     <span className='docs-nav-name'>DafkeDD Docs</span>
@@ -104,6 +110,7 @@ export function DocsNav({
                                             key={page.href}
                                             href={page.href}
                                             className='docs-nav-link'
+                                            data-testid='nav-page'
                                             data-active={isActive ? '' : undefined}
                                             aria-current={isActive ? 'page' : undefined}
                                         >

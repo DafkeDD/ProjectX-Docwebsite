@@ -62,6 +62,9 @@ for (const locale of LOCALES) {
     })
 }
 
+/** Een element op het scherm (Next houdt de vorige pagina soms verborgen in de pagina). */
+const shown = (page: Page, id: string) => page.getByTestId(id).filter({ visible: true })
+
 /** Zet de taal vast op Nederlands voor de tests hieronder. */
 async function dutch(page: Page) {
     await page.context().addCookies([{ name: 'NEXT_LOCALE', value: 'nl', url: BASE }])
@@ -73,17 +76,18 @@ test('Ctrl+K zoekt ook in de tekst van een pagina', async ({ page, isMobile }) =
     test.skip(isMobile, 'geen toetsenbord op gsm')
     await dutch(page)
     await page.keyboard.press('Control+k')
-    const input = page.getByRole('dialog').getByPlaceholder(nl.search.placeholder)
+    const input = page.getByTestId('search-input')
+    await expect(input).toHaveAttribute('placeholder', nl.search.placeholder)
     await input.fill('localhost')
-    await expect(page.getByRole('option', { name: 'Installeren' })).toBeVisible()
+    await expect(page.getByTestId('search-result').filter({ hasText: /^Installeren$/ })).toBeVisible()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/projectx-cli\/installeren$/)
 })
 
 test('de taalkeuze wisselt de taal en onthoudt ze', async ({ page }) => {
     await dutch(page)
-    await page.getByRole('button', { name: nl.shell.language }).click()
-    await page.getByRole('menuitem', { name: 'Deutsch' }).click()
+    await page.getByTestId('locale-switcher').click()
+    await page.getByTestId('locale-de').click()
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(de.home.projects)
     await page.reload()
     await expect(page.getByRole('heading', { level: 2 })).toHaveText(de.home.projects)
@@ -114,7 +118,7 @@ test('een project in de zijbalk klapt open en dicht', async ({ page, isMobile })
     await trigger.click()
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await trigger.click()
-    await expect(page.locator('.docs-nav').getByRole('link', { name: /Installeren/ })).toBeVisible()
+    await expect(page.locator('.docs-nav [data-testid="nav-page"][href="/projectx-cli/installeren"]')).toBeVisible()
 })
 
 test('codeblokken blijven gevuld na heen en weer klikken', async ({ page, isMobile }) => {
@@ -122,9 +126,100 @@ test('codeblokken blijven gevuld na heen en weer klikken', async ({ page, isMobi
     await dutch(page)
     await page.goto('/projectx-cli/backend')
     const nav = page.locator('.docs-nav:visible')
-    await nav.getByRole('link', { name: /Installeren/ }).click()
+    await nav.locator('[data-testid="nav-page"][href="/projectx-cli/installeren"]').click()
     await expect(page).toHaveURL(/installeren$/)
-    await nav.getByRole('link', { name: /Backend/ }).click()
+    await nav.locator('[data-testid="nav-page"][href="/projectx-cli/backend"]').click()
     await expect(page).toHaveURL(/backend$/)
     await expect(page.locator('.lui-codeblock:visible').first()).toContainText('cd backend')
+})
+
+test('de zoekknop bovenaan opent het zoeken, ook op gsm; een resultaat opent de pagina', async ({ page }) => {
+    await dutch(page)
+    await page.getByTestId('search-open').filter({ visible: true }).click()
+    await page.getByTestId('search-input').fill('check:api')
+    const result = page.getByTestId('search-result').filter({ hasText: 'Backend' })
+    await expect(result).toBeVisible()
+    await result.click()
+    await expect(page).toHaveURL(/\/projectx-cli\/backend$/)
+    await expect(page.getByTestId('search-input')).toBeHidden()
+})
+
+test('een project op de startpagina opent zijn eerste pagina; vorige en volgende bladeren', async ({ page }) => {
+    await dutch(page)
+    await page.getByTestId('home-project-projectx-cli').click()
+    await expect(page).toHaveURL(/\/projectx-cli$/)
+    await expect(page.getByTestId('docs-prev')).toHaveCount(0)
+    const next = page.getByTestId('docs-next')
+    const href = await next.getAttribute('href')
+    await next.click()
+    await expect(page).toHaveURL(new RegExp(`${href}$`))
+    await page.getByTestId('docs-prev').click()
+    await expect(page).toHaveURL(/\/projectx-cli\/installeren$/)
+})
+
+test('de inhoudstafel springt naar een titel', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'de inhoudstafel staat enkel op een groot scherm')
+    await dutch(page)
+    await page.goto('/projectx-cli/backend')
+    const link = page.getByTestId('docs-toc-link').filter({ hasText: 'Testen' })
+    await link.click()
+    await expect(page).toHaveURL(/#testen$/)
+    await expect(page.locator('#testen')).toBeInViewport()
+})
+
+test('de bovenbalk: de projectnaam, licht/donker en het kleurthema', async ({ page }) => {
+    await dutch(page)
+    await page.goto('/projectx-cli/backend')
+    await shown(page, 'topbar-title').click()
+    await expect(page).toHaveURL(/\/projectx-cli$/)
+
+    const html = page.locator('html')
+    const before = await html.getAttribute('data-theme')
+    await shown(page, 'theme-toggle').click()
+    await expect(html).not.toHaveAttribute('data-theme', before ?? '')
+    await page.reload()
+    await expect(html).not.toHaveAttribute('data-theme', before ?? '')
+    await shown(page, 'theme-toggle').click()
+    await expect(html).toHaveAttribute('data-theme', before ?? '')
+
+    const palette = page.getByTestId('palette').filter({ visible: true })
+    test.skip(!(await palette.isVisible()), 'het kleurthema staat niet in de bovenbalk op dit scherm')
+    const swatch = palette.locator('[data-palette]:not([data-active])').first()
+    const choice = await swatch.getAttribute('data-palette')
+    await swatch.click()
+    await expect(html).toHaveAttribute('data-palette', choice ?? '')
+    await expect(palette.locator(`[data-palette="${choice}"]`)).toHaveAttribute('aria-checked', 'true')
+})
+
+test('op gsm: het menu opent en sluit met de knop, het kruisje en een tik ernaast; het merk gaat naar de start', async ({
+    page,
+    isMobile
+}) => {
+    test.skip(!isMobile, 'op een groot scherm staat de zijbalk altijd open')
+    await dutch(page)
+    await page.goto('/projectx-cli')
+    const nav = page.locator('.docs-nav')
+    await page.getByTestId('nav-toggle').click()
+    await expect(nav).toHaveAttribute('data-open', '')
+    await page.getByTestId('nav-close').click()
+    await expect(nav).not.toHaveAttribute('data-open', '')
+
+    await page.getByTestId('nav-toggle').click()
+    await expect(page.getByTestId('nav-scrim')).toBeAttached()
+    const size = page.viewportSize()!
+    await page.mouse.click(size.width - 8, size.height / 2)
+    await expect(nav).not.toHaveAttribute('data-open', '')
+    await expect(page.getByTestId('nav-scrim')).toHaveCount(0)
+
+    await page.getByTestId('nav-toggle').click()
+    await page.getByTestId('nav-brand').click()
+    await expect(page).toHaveURL(new RegExp(`^${BASE}/?$`))
+})
+
+test('op een groot scherm: het merk in de zijbalk gaat naar de start', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'op gsm getest via het menu')
+    await dutch(page)
+    await page.goto('/projectx-cli/backend')
+    await page.getByTestId('nav-brand').click()
+    await expect(page).toHaveURL(new RegExp(`^${BASE}/?$`))
 })

@@ -10,7 +10,8 @@
         "test:e2e": "playwright test",
         "test:e2e:update": "playwright test --update-snapshots",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "check:tests": "node scripts/check-tests.mjs"
     },
     "dependencies": {
         "next": "16.5.0",

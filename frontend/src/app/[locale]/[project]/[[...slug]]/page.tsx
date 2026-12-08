@@ -62,7 +62,7 @@ export default async function DocPage({ params }: { params: Params }) {
                     {(prev || next) && (
                         <nav className='docs-pager' aria-label={t('pager')}>
                             {prev && (
-                                <Link href={prev.href}>
+                                <Link href={prev.href} data-testid='docs-prev'>
                                     <span className='docs-pager-label'>
                                         <Icon name='arrowLeft' size={12} /> {t('prev')}
                                     </span>
@@ -70,7 +70,7 @@ export default async function DocPage({ params }: { params: Params }) {
                                 </Link>
                             )}
                             {next && (
-                                <Link href={next.href} className='docs-pager-next'>
+                                <Link href={next.href} className='docs-pager-next' data-testid='docs-next'>
                                     <span className='docs-pager-label'>
                                         {t('next')} <Icon name='arrowRight' size={12} />
                                     </span>
@@ -87,6 +87,7 @@ export default async function DocPage({ params }: { params: Params }) {
                             <a
                                 key={heading.id}
                                 href={`#${heading.id}`}
+                                data-testid='docs-toc-link'
                                 style={heading.depth === 3 ? { paddingLeft: 12 } : undefined}
                             >
                                 {heading.text}
