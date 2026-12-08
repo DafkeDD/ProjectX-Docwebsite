@@ -26,8 +26,7 @@ email, 2FA) you continue to the app.
 `davey@itworxs.be` is always a superadmin (more superadmins: `PASPORT_SUPERADMINS=a@b.be,c@d.be` in `backend/.env`).
 After signing in, a superadmin sees the **Manage apps** button. It opens the dashboard (`/admin`), with a sidebar on the
 left: **Overview** (the counts and the latest codes), **Apps** and **Link codes**. On a phone the sidebar sits behind
-the menu at the top left. Your name sits at the top right: its menu takes you back to Pasport, picks the language and
-signs you out. The hamburger button at the top left, or **Collapse** at the bottom of the sidebar, leaves only the icons; your browser remembers it. To link an app:
+the menu at the top left. Your name sits at the top right: its menu takes you back to Pasport, opens **Settings** (a window where you pick the language) and signs you out. The hamburger button at the top left, or **Collapse** at the bottom of the sidebar, leaves only the icons; your browser remembers it. To link an app:
 
 1. Optionally fill in the app's name and click **Create link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`)
    only once; **Copy** puts it on the clipboard. It is valid for 24 hours.
