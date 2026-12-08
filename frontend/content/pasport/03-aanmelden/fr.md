@@ -49,7 +49,7 @@ donne toujours la même réponse, même pour une adresse sans compte : ainsi per
 
 ## Votre compte
 
-Le tableau de bord contient **Compte** (aussi dans le menu en haut à droite) :
+Cliquez sur votre nom en haut à droite et choisissez **Compte**. Une fenêtre s'ouvre :
 
 - **Changer l'adresse e-mail** : indiquez la nouvelle adresse et votre mot de passe. La nouvelle adresse reçoit un lien
   pour la confirmer (valable 24 heures) ; ce n'est qu'ensuite que vous vous connectez avec elle. Votre ancienne adresse

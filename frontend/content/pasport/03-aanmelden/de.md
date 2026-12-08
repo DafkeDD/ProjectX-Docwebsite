@@ -49,7 +49,7 @@ Pasport gibt immer dieselbe Antwort, auch für eine Adresse ohne Konto: So kann 
 
 ## Ihr Konto
 
-Im Dashboard finden Sie **Konto** (auch im Menü oben rechts):
+Klicken Sie oben rechts auf Ihren Namen und wählen Sie **Konto**. Ein Fenster öffnet sich:
 
 - **E-Mail-Adresse ändern**: Geben Sie die neue Adresse und Ihr Passwort ein. Die neue Adresse erhält einen Link zur
   Bestätigung (24 Stunden gültig); erst danach melden Sie sich damit an. Ihre alte Adresse erhält eine Nachricht.

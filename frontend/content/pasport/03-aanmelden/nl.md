@@ -48,7 +48,7 @@ zonder account: zo kan niemand uitzoeken wie een account heeft.
 
 ## Je account
 
-In het dashboard staat **Account** (ook in het menu rechtsboven):
+Klik rechtsboven op je naam en kies **Account**. Er opent een venster:
 
 - **E-mailadres wijzigen**: geef het nieuwe adres en je wachtwoord. Het nieuwe adres krijgt een link om het te
   bevestigen (24 uur geldig); pas daarna meld je je ermee aan. Je oude adres krijgt een bericht.

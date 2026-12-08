@@ -49,7 +49,7 @@ address without an account: that way nobody can find out who has an account.
 
 ## Your account
 
-The dashboard has **Account** (also in the menu at the top right):
+Click your name at the top right and choose **Account**. A window opens:
 
 - **Change email address**: enter the new address and your password. The new address gets a link to confirm it (valid
   for 24 hours); only then do you sign in with it. Your old address gets a notice.
