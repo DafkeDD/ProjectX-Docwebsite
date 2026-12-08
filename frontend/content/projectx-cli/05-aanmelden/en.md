@@ -43,8 +43,7 @@ The CLI asks:
 
 1. **Adres van de OIDC-server (issuer)?** Default `http://localhost:4000`. The CLI checks whether the server answers,
    but carries on if it is not running right now.
-2. **Koppelcode van Pasport?** (the link code) Create it in Pasport: sign in as a superadmin, click **Manage apps** and
-   then **Create link code**. Paste the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) and the CLI links your app: Pasport hands
+2. **Koppelcode van Pasport?** (the link code) Create it in Pasport: sign in as a superadmin, click **Link codes** in the dashboard and then **Create link code**. Paste the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) and the CLI links your app: Pasport hands
    out the `client_id` and the secret, and the CLI writes them to `backend/.env`. After that the code no longer works. A
    wrong, used or expired code: the CLI asks again.
 3. If you leave the link code empty (or the server does not know link codes), the CLI asks for the **client_id** and the

@@ -43,7 +43,7 @@ De CLI vraagt:
 
 1. **Adres van de OIDC-server (issuer)?** Standaard `http://localhost:4000`. De CLI kijkt of de server antwoordt, maar
    gaat ook verder als hij nu niet draait.
-2. **Koppelcode van Pasport?** Maak de code in Pasport: meld je aan als superadmin en klik op **Apps beheren** en dan
+2. **Koppelcode van Pasport?** Maak de code in Pasport: meld je aan als superadmin en klik in het dashboard op **Koppelcodes** en dan
    **Koppelcode maken**. Plak de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`) en de CLI koppelt je app: Pasport geeft de
    `client_id` en het geheim, en de CLI zet ze in `backend/.env`. De code werkt daarna niet meer. Een foute, gebruikte
    of verlopen code: de CLI vraagt opnieuw.

@@ -43,7 +43,7 @@ Die CLI fragt:
 1. **Adres van de OIDC-server (issuer)?** Standard `http://localhost:4000`. Die CLI prüft, ob der Server antwortet,
    macht aber auch weiter, wenn er gerade nicht läuft.
 2. **Koppelcode van Pasport?** (der Verknüpfungscode) Erstellen Sie ihn in Pasport: Melden Sie sich als Superadmin an,
-   klicken Sie auf **Apps verwalten** und dann auf **Verknüpfungscode erstellen**. Fügen Sie den Code ein (z. B.
+   klicken Sie im Dashboard auf **Verknüpfungscodes** und dann auf **Verknüpfungscode erstellen**. Fügen Sie den Code ein (z. B.
    `PSP-ABCD-EFGH-JKMN-PQRS`), und die CLI verknüpft Ihre App: Pasport vergibt die `client_id` und das Geheimnis, und
    die CLI schreibt sie in `backend/.env`. Danach funktioniert der Code nicht mehr. Ein falscher, benutzter oder
    abgelaufener Code: Die CLI fragt erneut.
