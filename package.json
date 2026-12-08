@@ -1,0 +1,7 @@
+{
+    "name": "projectx-docwebsite",
+    "private": true,
+    "scripts": {
+        "test": "node scripts/test-all.mjs"
+    }
+}
