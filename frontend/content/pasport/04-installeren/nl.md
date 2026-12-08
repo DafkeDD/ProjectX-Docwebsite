@@ -58,6 +58,17 @@ Je krijgt een nieuw, willekeurig wachtwoord van 20 tekens. Je ziet het alleen nu
 Pasport bewaart alleen de hash. Daarna meld je je aan met je e-mail en dat wachtwoord. Pasport vraagt altijd ook een
 code uit je authenticator-app, of laat je 2FA de eerste keer instellen.
 
+Nog geen account, en kan je niet registreren met een eID (een eID hoort maar bij één account)? Maak dan een account
+zonder eID:
+
+```bash
+npm run user:create -- jij@voorbeeld.be --first Jan --last Janssens --practice "Mijn praktijk"
+```
+
+Het adres is meteen bevestigd en je bent beheerder van de praktijk (zonder `--practice` heet ze zoals het domein van je
+adres). Ook hier zie je het wachtwoord maar één keer, en de eerste keer stel je 2FA in. Aanmelden gaat met e-mail en
+wachtwoord, want er hangt geen eID aan het account.
+
 ## Mail
 
 Zonder `PASPORT_SMTP_HOST` verstuurt Pasport (alleen buiten productie) geen mails maar bewaart ze in de database. Je

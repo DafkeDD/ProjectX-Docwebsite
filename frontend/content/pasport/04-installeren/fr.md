@@ -57,8 +57,19 @@ npm run user:password -- vous@exemple.be
 
 Vous recevez un nouveau mot de passe aléatoire de 20 caractères. Vous ne le voyez qu'une fois : gardez-le dans votre
 gestionnaire de mots de passe. Pasport ne conserve que le hash. Ensuite, connectez-vous avec votre e-mail et ce mot de
-passe. Pasport demande toujours aussi un code de votre application d'authentification, ou vous fait configurer la 2FA
-la première fois.
+passe. Pasport demande toujours aussi un code de votre application d'authentification, ou vous fait configurer la 2FA la
+première fois.
+
+Pas encore de compte, et vous ne pouvez pas vous inscrire avec une eID (une eID n'appartient qu'à un seul compte) ?
+Créez un compte sans eID :
+
+```bash
+npm run user:create -- vous@exemple.be --first Jan --last Janssens --practice "Mon cabinet"
+```
+
+L'adresse est confirmée immédiatement et vous êtes administrateur du cabinet (sans `--practice`, il porte le nom du
+domaine de votre adresse). Ici aussi, vous ne voyez le mot de passe qu'une fois, et la première fois vous configurez la
+2FA. Vous vous connectez avec e-mail et mot de passe, car aucune eID n'est liée au compte.
 
 ## E-mail
 

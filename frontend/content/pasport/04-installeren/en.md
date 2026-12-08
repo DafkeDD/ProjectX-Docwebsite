@@ -58,6 +58,16 @@ You get a new, random password of 20 characters. You only see it now: keep it in
 stores the hash. Then you sign in with your email and that password. Pasport always also asks for a code from your
 authenticator app, or has you set up 2FA the first time.
 
+No account yet, and you cannot register with an eID (an eID belongs to one account only)? Create an account without eID:
+
+```bash
+npm run user:create -- you@example.com --first Jan --last Janssens --practice "My practice"
+```
+
+The address is confirmed right away and you are the admin of the practice (without `--practice` it is named after the
+domain of your address). Here too you see the password only once, and the first time you set up 2FA. You sign in with
+email and password, because no eID is linked to the account.
+
 ## Mail
 
 Without `PASPORT_SMTP_HOST` Pasport (outside production only) sends no emails but stores them in the database. You read
