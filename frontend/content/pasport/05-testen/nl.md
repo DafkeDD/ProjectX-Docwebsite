@@ -43,9 +43,9 @@ Playwright start alles zelf op eigen poorten, los van `npm run dev`:
 9. Afmelden, en de links tussen de schermen.
 10. Een andere app (de demo-app): aanmelden via Pasport en terug, meteen binnen als je al bij Pasport aangemeld bent,
     afmelden (ook bij Pasport), en registreren gebeurt bij Pasport.
-11. Het dashboard: koppelcodes maken, kopiëren en intrekken, apps ontkoppelen, gebruikers en tenants, het zoekveld (Ctrl
-    K), het belletje (ook zonder meldingen), instellingen, account (e-mail en wachtwoord met de 2FA-code) en wachtwoord
-    vergeten (ook als de server weigert).
+11. Het dashboard: koppelcodes maken, kopiëren en intrekken, apps ontkoppelen, gebruikers en tenants (ook blokkeren en
+    vrijgeven), het zoekveld (Ctrl K), het belletje (ook zonder meldingen), instellingen, account (e-mail en wachtwoord
+    met de 2FA-code) en wachtwoord vergeten (ook als de server weigert).
 12. Het uitzicht: een schermafdruk van de startpagina, aanmelden, wachtwoord vergeten en het dashboard, in licht en
     donker, op desktop en gsm (`e2e/visual.spec.ts`). Verandert het uitzicht met opzet, keur de nieuwe afdrukken dan
     goed met `npm run test:e2e:update`.

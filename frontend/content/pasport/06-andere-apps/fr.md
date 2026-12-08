@@ -29,9 +29,13 @@ Si vous cliquez sur **S'inscrire** dans l'app, vous arrivez sur l'écran d'inscr
 gauche. **Aperçu** montre vos données ; un superadmin y voit aussi les chiffres et les derniers codes, et dispose en
 plus de **Apps**, **Codes de liaison**, **Utilisateurs** (tous les comptes, avec eID, 2FA et la dernière connexion) et
 **Tenants** (les organisations avec leurs administrateurs et membres ; cliquez sur un tenant pour voir ses membres). Sur
-un smartphone, la barre latérale se trouve derrière le menu en haut à gauche. Le **champ de recherche** en haut (ou
-Ctrl K, ⌘K sur un Mac) trouve chaque page et, pour un superadmin, aussi les utilisateurs, les tenants et les apps. En haut à droite, une **cloche** affiche vos notifications (le nombre indique ce que vous n’avez pas encore lu)
-: un message de bienvenue, une connexion avec un code de récupération et, pour un superadmin, chaque app qui se lie.
+la page d'un tenant, un superadmin peut le **bloquer** (après confirmation) puis le **débloquer**. Quiconque
+n'appartient qu'à des tenants bloqués ne peut plus se connecter (par mot de passe ou eID) et est aussitôt déconnecté
+partout ; les apps ne reçoivent plus un tenant bloqué dans le scope `organizations`. Les superadmins ne sont jamais
+exclus. Sur un smartphone, la barre latérale se trouve derrière le menu en haut à gauche. Le **champ de recherche** en
+haut (ou Ctrl K, ⌘K sur un Mac) trouve chaque page et, pour un superadmin, aussi les utilisateurs, les tenants et les
+apps. En haut à droite, une **cloche** affiche vos notifications (le nombre indique ce que vous n’avez pas encore lu) :
+un message de bienvenue, une connexion avec un code de récupération et, pour un superadmin, chaque app qui se lie.
 Cliquer sur une notification ouvre la page correspondante ; **Tout marquer comme lu** remet le nombre à zéro. Votre nom
 est juste à côté : son menu ouvre les **Paramètres** (une seule fenêtre avec Apparence, clair, sombre ou comme votre
 système, et Langue) et vous déconnecte. Le bouton hamburger en haut à gauche ne garde que les icônes ; votre navigateur

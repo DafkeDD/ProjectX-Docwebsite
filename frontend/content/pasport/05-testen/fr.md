@@ -44,8 +44,9 @@ Playwright démarre tout lui-même sur ses propres ports, séparés de `npm run 
 10. Une autre app (l'app de démonstration) : connexion via Pasport et retour, accès direct si vous êtes déjà connecté
     chez Pasport, déconnexion (aussi chez Pasport), et l'inscription se fait chez Pasport.
 11. Le tableau de bord : créer, copier et révoquer des codes de liaison, délier des apps, les utilisateurs et les
-    tenants, le champ de recherche (Ctrl K), la cloche (aussi sans notifications), les paramètres, le compte (e-mail et
-    mot de passe avec le code 2FA) et le mot de passe oublié (aussi quand le serveur refuse).
+    tenants (y compris bloquer et débloquer), le champ de recherche (Ctrl K), la cloche (aussi sans notifications), les
+    paramètres, le compte (e-mail et mot de passe avec le code 2FA) et le mot de passe oublié (aussi quand le serveur
+    refuse).
 12. L'apparence : une capture d'écran de la page d'accueil, de la connexion, du mot de passe oublié et du tableau de
     bord, en clair et en sombre, sur ordinateur et sur téléphone (`e2e/visual.spec.ts`). Si l'apparence change
     volontairement, approuvez les nouvelles captures avec `npm run test:e2e:update`.
