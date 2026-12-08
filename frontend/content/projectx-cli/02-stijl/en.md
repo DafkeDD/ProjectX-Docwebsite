@@ -26,3 +26,21 @@ The CLI changes the default style in the files it created and formats them with 
 
 > The browser shows the new style right away. A choice on the page only counts as long as the style from the CLI stays
 > the same: a new project on the same port also starts with the style you picked in the CLI.
+
+## The same design in every app
+
+If you choose ProjectX UI with Next.js, the ProjectX design is mandatory: every app looks the same, like Pasport. To
+make that happen, the CLI adds to your project:
+
+- `frontend/DESIGN.md`: the design guide with the rules. Only components and icons from ProjectX UI, colours only from
+  the tokens (`var(--accent)`, `bg-accent`, `text-text-2`), no font of your own, light and dark, desktop and phone, and
+  every text in the four languages;
+- the skill `projectx-design`: Claude reads the guide before every change to the screen;
+- `npm run check:design` in `./frontend`: fails on another component library or icon set, a fixed colour (hex, rgb,
+  hsl), a Tailwind colour such as `bg-blue-500` or `text-white`, a font of your own, or a text that is not in all four
+  languages. Every error says what to do instead;
+- a Stop hook for Claude Code in `.claude/settings.json`: as long as `check:design` fails, Claude does not stop but
+  fixes it first.
+
+A new app passes right away: the CLI runs `check:design` after the installation. If something really cannot be done
+any other way (e.g. a brand colour in a logo), put `design-ok: <why>` in a comment on the same line.
