@@ -62,6 +62,15 @@ Sur la même page, vous révoquez un code pas encore utilisé et vous déliez un
 ses jetons expirent. Un code faux donne `401 invalid_link_code` ; après 10 codes faux en 15 minutes, Pasport refuse un
 moment (`429`).
 
+## Créer des tenants et inviter des personnes
+
+Un superadmin crée un tenant avec **Nouveau tenant** sous Tenants. Sur la page d'un tenant, vous invitez quelqu'un avec
+son adresse e-mail et un rôle (utilisateur ou administrateur) : Pasport envoie un e-mail avec un lien (valable 7 jours,
+une seule fois). Qui a déjà un compte se connecte et clique sur **Accepter l'invitation**. Qui n'en a pas en crée un
+avec son eID, sans cabinet propre, et devient membre aussitôt (l'e-mail a déjà confirmé l'adresse). Les invitations
+ouvertes figurent sous le formulaire ; **Révoquer** rend le lien invalide. Un administrateur de tenant (pas superadmin)
+voit aussi **Tenants**, avec seulement ses propres tenants, et y invite ses collègues.
+
 ## Ajouter une app en ligne de commande
 
 Une app ne peut se connecter que si Pasport la connaît :

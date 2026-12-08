@@ -59,6 +59,15 @@ On the same page you revoke a code that has not been used yet, and you unlink an
 tokens expire. A wrong code gives `401 invalid_link_code`; after 10 wrong codes in 15 minutes Pasport refuses for a
 while (`429`).
 
+## Creating tenants and inviting people
+
+A superadmin creates a tenant with **New tenant** under Tenants. On a tenant's page you invite someone with their email
+address and a role (user or admin): Pasport sends an email with a link (valid for 7 days, works once). Anyone who
+already has an account signs in and clicks **Accept invitation**. Anyone without one creates it with their eID, without
+a practice of their own, and is a member right away (the email already confirmed the address). Open invitations are
+listed below the form; **Revoke** makes the link invalid. An admin of a tenant (not a superadmin) also sees **Tenants**,
+with only their own tenants, and invites their colleagues there.
+
 ## Adding an app from the command line
 
 An app can only sign in if Pasport knows it:

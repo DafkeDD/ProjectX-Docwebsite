@@ -43,9 +43,10 @@ Playwright starts everything itself on ports of its own, separate from `npm run 
 9. Signing out, and the links between the screens.
 10. Another app (the demo app): signing in through Pasport and back, straight in when you are already signed in at
     Pasport, signing out (also at Pasport), and registering happens at Pasport.
-11. The dashboard: creating, copying and revoking link codes, unlinking apps, users and tenants (including blocking and
-    unblocking), the search field (Ctrl K), the bell (also without notifications), settings, account (email and password
-    with the 2FA code) and forgot password (also when the server refuses).
+11. The dashboard: creating, copying and revoking link codes, unlinking apps, users and tenants (including creating,
+    inviting, blocking and unblocking, and the invitation page), the search field (Ctrl K), the bell (also without
+    notifications), settings, account (email and password with the 2FA code) and forgot password (also when the server
+    refuses).
 12. The look: a screenshot of the start page, sign-in, forgot password and the dashboard, in light and dark, on desktop
     and phone (`e2e/visual.spec.ts`). If the look changes on purpose, approve the new screenshots with
     `npm run test:e2e:update`.

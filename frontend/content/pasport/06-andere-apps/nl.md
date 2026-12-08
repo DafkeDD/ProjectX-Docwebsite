@@ -59,6 +59,15 @@ Op dezelfde pagina trek je een code in die nog niet gebruikt is, en ontkoppel je
 aanmelden en zijn tokens vervallen. Een foute code geeft `401 invalid_link_code`; na 10 foute codes in 15 minuten
 weigert Pasport even (`429`).
 
+## Tenants aanmaken en mensen uitnodigen
+
+Een superadmin maakt een tenant met **Nieuwe tenant** bij Tenants. Op de pagina van een tenant nodig je iemand uit met
+zijn e-mailadres en een rol (gebruiker of beheerder): Pasport stuurt een mail met een link (7 dagen geldig, één keer).
+Wie al een account heeft, meldt aan en klikt **Uitnodiging aanvaarden**. Wie nog geen heeft, maakt er een met zijn eID,
+zonder eigen praktijk, en is meteen lid (de mail bevestigde het adres al). De open uitnodigingen staan onder het
+formulier; **Intrekken** maakt de link ongeldig. Een beheerder van een tenant (geen superadmin) ziet ook **Tenants**,
+met alleen zijn eigen tenants, en nodigt daar zijn collega's uit.
+
 ## Een app toevoegen met de opdrachtregel
 
 Een app mag alleen aanmelden als Pasport hem kent:

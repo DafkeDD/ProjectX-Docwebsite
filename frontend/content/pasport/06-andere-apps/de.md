@@ -63,6 +63,16 @@ Auf derselben Seite widerrufen Sie einen noch nicht benutzten Code und trennen e
 anmelden, und ihre Tokens verfallen. Ein falscher Code ergibt `401 invalid_link_code`; nach 10 falschen Codes in 15
 Minuten verweigert Pasport eine Weile (`429`).
 
+## Mandanten erstellen und Personen einladen
+
+Ein Superadmin erstellt einen Mandanten mit **Neuer Mandant** unter Mandanten. Auf der Seite eines Mandanten laden Sie
+jemanden mit seiner E-Mail-Adresse und einer Rolle (Benutzer oder Administrator) ein: Pasport sendet eine E-Mail mit
+einem Link (7 Tage gültig, funktioniert einmal). Wer schon ein Konto hat, meldet sich an und klickt auf **Einladung
+annehmen**. Wer noch keins hat, erstellt es mit seiner eID, ohne eigene Praxis, und ist sofort Mitglied (die E-Mail hat
+die Adresse bereits bestätigt). Offene Einladungen stehen unter dem Formular; **Widerrufen** macht den Link ungültig.
+Ein Administrator eines Mandanten (kein Superadmin) sieht ebenfalls **Mandanten**, nur mit seinen eigenen Mandanten, und
+lädt dort seine Kollegen ein.
+
 ## Eine App über die Befehlszeile hinzufügen
 
 Eine App kann sich nur anmelden, wenn Pasport sie kennt:

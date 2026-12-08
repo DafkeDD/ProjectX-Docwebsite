@@ -44,8 +44,9 @@ Playwright startet alles selbst auf eigenen Ports, getrennt von `npm run dev`:
 10. Eine andere App (die Demo-App): Anmeldung über Pasport und zurück, direkt drin, wenn Sie bei Pasport schon
     angemeldet sind, Abmelden (auch bei Pasport), und Registrieren geschieht bei Pasport.
 11. Das Dashboard: Kopplungscodes erstellen, kopieren und widerrufen, Apps entkoppeln, Benutzer und Tenants (auch
-    sperren und freigeben), das Suchfeld (Strg K), die Glocke (auch ohne Meldungen), Einstellungen, Konto (E-Mail und
-    Passwort mit dem 2FA-Code) und Passwort vergessen (auch wenn der Server ablehnt).
+    erstellen, einladen, sperren und freigeben, und die Einladungsseite), das Suchfeld (Strg K), die Glocke (auch ohne
+    Meldungen), Einstellungen, Konto (E-Mail und Passwort mit dem 2FA-Code) und Passwort vergessen (auch wenn der Server
+    ablehnt).
 12. Das Aussehen: ein Screenshot der Startseite, der Anmeldung, von Passwort vergessen und dem Dashboard, hell und
     dunkel, auf Computer und Handy (`e2e/visual.spec.ts`). Ändert sich das Aussehen mit Absicht, genehmigen Sie die
     neuen Screenshots mit `npm run test:e2e:update`.
