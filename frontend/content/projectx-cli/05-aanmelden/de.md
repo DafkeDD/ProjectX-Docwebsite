@@ -43,10 +43,10 @@ Die CLI fragt:
 1. **Adres van de OIDC-server (issuer)?** Standard `http://localhost:4000`. Die CLI prüft, ob der Server antwortet,
    macht aber auch weiter, wenn er gerade nicht läuft.
 2. **Koppelcode van Pasport?** (der Verknüpfungscode) Erstellen Sie ihn in Pasport: Melden Sie sich als Superadmin an,
-   klicken Sie im Dashboard auf **Verknüpfungscodes** und dann auf **Verknüpfungscode erstellen**. Fügen Sie den Code ein (z. B.
-   `PSP-ABCD-EFGH-JKMN-PQRS`), und die CLI verknüpft Ihre App: Pasport vergibt die `client_id` und das Geheimnis, und
-   die CLI schreibt sie in `backend/.env`. Danach funktioniert der Code nicht mehr. Ein falscher, benutzter oder
-   abgelaufener Code: Die CLI fragt erneut.
+   klicken Sie im Dashboard auf **Verknüpfungscodes** und dann auf **Verknüpfungscode erstellen**. Fügen Sie den Code
+   ein (z. B. `PSP-ABCD-EFGH-JKMN-PQRS`), und die CLI verknüpft Ihre App: Pasport vergibt die `client_id` und das
+   Geheimnis, und die CLI schreibt sie in `backend/.env`. Danach funktioniert der Code nicht mehr. Ein falscher,
+   benutzter oder abgelaufener Code: Die CLI fragt erneut.
 3. Lassen Sie den Code leer (oder kennt der Server keine Verknüpfungscodes), fragt die CLI wie bisher nach der
    **client_id** und dem **client_secret**. Das Geheimnis darf leer bleiben: Tragen Sie es später selbst in
    `backend/.env` ein. Registrieren Sie Ihre App dann selbst bei Pasport (in `pasport/backend`):
@@ -79,4 +79,6 @@ OIDC_AFTER_LOGIN=http://localhost:3000/
 ```
 
 Die Sitzungen liegen im Speicher des Backends: Nach einem Neustart melden Sie sich erneut an, und das geht sofort, denn
-Pasport merkt sich Sie 8 Stunden lang. Ein Test prüft, dass `/api/auth/me` ohne Anmeldung 401 liefert.
+Pasport merkt sich Sie 8 Stunden lang. Jede Route hat einen Test, mit einem nachgebildeten OIDC-Server: login und
+register leiten mit PKCE weiter, callback lehnt eine unbekannte Anmeldung ab, logout löscht die Sitzung und
+`/api/auth/me` liefert ohne Anmeldung 401.

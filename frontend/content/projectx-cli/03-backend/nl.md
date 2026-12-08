@@ -22,8 +22,10 @@ Altijd de nieuwste versie, in TypeScript, met:
   je site in `FRONTEND_URL` (meerdere met komma's).
 - **`GET /api/health`**, dat `{ "status": "ok" }` antwoordt, met tests
 - **Prettier** met dezelfde instellingen als de frontend
+- **Elk endpoint een test**, verplicht: `npm run check:api` (zie [Testen](#testen))
 
-Op het einde controleert de CLI de backend: build, lint, de tests en `npm run dev` met een antwoord op `/api/health`.
+Op het einde controleert de CLI de backend: `check:api`, build, lint, de tests en `npm run dev` met een antwoord op
+`/api/health`.
 
 ## Gekoppeld aan de frontend
 
@@ -63,7 +65,22 @@ Open [http://localhost:3001/api/health](http://localhost:3001/api/health) om te 
 
 ## Testen
 
+Elk endpoint heeft een test. Dat is geen keuze maar een regel, in elke backend van de CLI (Express en NestJS). In
+`./backend` krijg je:
+
+- `TESTS.md`: de regels. Elke route (methode en pad) wordt in een test aangeroepen met Supertest, en de test kijkt de
+  status, de inhoud en de database na, ook de foutgevallen (401, 403, 400, 404);
+- de skill `projectx-api-tests`: Claude leest de regels vóór elke wijziging aan de API;
+- `npm run check:api`: zoekt alle routes (NestJS-controllers, Express-routers) en faalt als er een in geen enkele test
+  aangeroepen wordt. Bij elke fout staan het bestand, de regel en de route;
+- een Stop-hook voor Claude Code in `.claude/settings.json`: zolang `check:api` faalt, stopt Claude niet maar schrijft
+  hij eerst de test.
+
+Een nieuwe backend slaagt meteen: de CLI voert `check:api` uit tijdens de installatie. Kan een route echt niet getest
+worden, zet dan `test-ok: <waarom>` in een commentaar op de regel van de route.
+
 ```bash
+npm run check:api    # heeft elk endpoint een test?
 npm test             # de tests
 npm run test:e2e     # alleen bij NestJS: de e2e-tests
 ```

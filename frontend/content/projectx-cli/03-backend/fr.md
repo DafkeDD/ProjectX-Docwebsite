@@ -22,8 +22,10 @@ Toujours la dernière version, en TypeScript, avec :
   adresses de votre site dans `FRONTEND_URL` (plusieurs, séparées par des virgules).
 - **`GET /api/health`**, qui répond `{ "status": "ok" }`, avec des tests
 - **Prettier** avec les mêmes réglages que le frontend
+- **Un test pour chaque endpoint**, obligatoire : `npm run check:api` (voir [Tester](#tester))
 
-À la fin, le CLI vérifie le backend : build, lint, les tests et `npm run dev` avec une réponse sur `/api/health`.
+À la fin, le CLI vérifie le backend : `check:api`, build, lint, les tests et `npm run dev` avec une réponse sur
+`/api/health`.
 
 ## Relié au frontend
 
@@ -63,7 +65,22 @@ Ouvrez [http://localhost:3001/api/health](http://localhost:3001/api/health) pour
 
 ## Tester
 
+Chaque endpoint a un test. Ce n'est pas un choix mais une règle, dans chaque backend du CLI (Express et NestJS). Dans
+`./backend`, vous recevez :
+
+- `TESTS.md` : les règles. Chaque route (méthode et chemin) est appelée dans un test avec Supertest, et le test vérifie
+  le statut, le contenu et la base de données, y compris les cas d'erreur (401, 403, 400, 404) ;
+- le skill `projectx-api-tests` : Claude lit les règles avant chaque modification de l'API ;
+- `npm run check:api` : trouve toutes les routes (contrôleurs NestJS, routeurs Express) et échoue si l'une d'elles n'est
+  appelée dans aucun test. Chaque erreur indique le fichier, la ligne et la route ;
+- un Stop hook pour Claude Code dans `.claude/settings.json` : tant que `check:api` échoue, Claude ne s'arrête pas et
+  écrit d'abord le test.
+
+Un nouveau backend réussit tout de suite : le CLI exécute `check:api` pendant l'installation. Si une route ne peut
+vraiment pas être testée, mettez `test-ok: <pourquoi>` dans un commentaire sur la ligne de la route.
+
 ```bash
+npm run check:api    # chaque endpoint a-t-il un test ?
 npm test             # les tests
 npm run test:e2e     # NestJS uniquement : les tests e2e
 ```

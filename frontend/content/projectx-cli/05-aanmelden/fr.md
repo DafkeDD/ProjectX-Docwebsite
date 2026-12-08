@@ -45,9 +45,10 @@ La CLI demande :
 1. **Adres van de OIDC-server (issuer)?** Par défaut `http://localhost:4000`. La CLI vérifie si le serveur répond, mais
    continue même s'il ne tourne pas maintenant.
 2. **Koppelcode van Pasport?** (le code de liaison) Créez-le dans Pasport : connectez-vous en tant que superadmin,
-   cliquez sur **Codes de liaison** dans le tableau de bord, puis sur **Créer un code de liaison**. Collez le code (par ex.
-   `PSP-ABCD-EFGH-JKMN-PQRS`) et la CLI lie votre app : Pasport fournit le `client_id` et le secret, et la CLI les écrit
-   dans `backend/.env`. Ensuite, le code ne fonctionne plus. Un code faux, déjà utilisé ou expiré : la CLI redemande.
+   cliquez sur **Codes de liaison** dans le tableau de bord, puis sur **Créer un code de liaison**. Collez le code (par
+   ex. `PSP-ABCD-EFGH-JKMN-PQRS`) et la CLI lie votre app : Pasport fournit le `client_id` et le secret, et la CLI les
+   écrit dans `backend/.env`. Ensuite, le code ne fonctionne plus. Un code faux, déjà utilisé ou expiré : la CLI
+   redemande.
 3. Si vous laissez le code vide (ou si le serveur ne connaît pas les codes de liaison), la CLI demande comme avant le
    **client_id** et le **client_secret**. Le secret peut rester vide : remplissez-le plus tard dans `backend/.env`.
    Enregistrez alors vous-même votre app chez Pasport (dans `pasport/backend`) :
@@ -80,4 +81,6 @@ OIDC_AFTER_LOGIN=http://localhost:3000/
 ```
 
 Les sessions sont en mémoire dans le backend : après un redémarrage, vous vous reconnectez, instantanément, car Pasport
-se souvient de vous pendant 8 heures. Un test vérifie que `/api/auth/me` renvoie 401 sans connexion.
+se souvient de vous pendant 8 heures. Chaque route a un test, avec un serveur OIDC simulé : login et register redirigent
+avec PKCE, callback refuse une connexion inconnue, logout efface la session et `/api/auth/me` renvoie 401 sans
+connexion.

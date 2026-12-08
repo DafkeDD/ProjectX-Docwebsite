@@ -43,10 +43,10 @@ De CLI vraagt:
 
 1. **Adres van de OIDC-server (issuer)?** Standaard `http://localhost:4000`. De CLI kijkt of de server antwoordt, maar
    gaat ook verder als hij nu niet draait.
-2. **Koppelcode van Pasport?** Maak de code in Pasport: meld je aan als superadmin en klik in het dashboard op **Koppelcodes** en dan
-   **Koppelcode maken**. Plak de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`) en de CLI koppelt je app: Pasport geeft de
-   `client_id` en het geheim, en de CLI zet ze in `backend/.env`. De code werkt daarna niet meer. Een foute, gebruikte
-   of verlopen code: de CLI vraagt opnieuw.
+2. **Koppelcode van Pasport?** Maak de code in Pasport: meld je aan als superadmin en klik in het dashboard op
+   **Koppelcodes** en dan **Koppelcode maken**. Plak de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`) en de CLI koppelt je app:
+   Pasport geeft de `client_id` en het geheim, en de CLI zet ze in `backend/.env`. De code werkt daarna niet meer. Een
+   foute, gebruikte of verlopen code: de CLI vraagt opnieuw.
 3. Laat je de koppelcode leeg (of kent de server geen koppelcodes), dan vraagt de CLI zoals vroeger de **client_id** en
    het **client_secret**. Het geheim mag leeg blijven: vul het later zelf in `backend/.env` in. Registreer je app dan
    zelf bij Pasport (in `pasport/backend`):
@@ -79,4 +79,5 @@ OIDC_AFTER_LOGIN=http://localhost:3000/
 ```
 
 De sessies staan in het geheugen van de backend: na een herstart meld je opnieuw aan, en dat gaat meteen, want Pasport
-onthoudt je 8 uur. Een test controleert dat `/api/auth/me` zonder aanmelding 401 geeft.
+onthoudt je 8 uur. Elke route heeft een test, met een nagebootste OIDC-server: login en register sturen door met PKCE,
+callback weigert een onbekende aanmelding, logout wist de sessie en `/api/auth/me` geeft zonder aanmelding 401.

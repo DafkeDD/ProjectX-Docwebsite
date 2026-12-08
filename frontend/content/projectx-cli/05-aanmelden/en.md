@@ -43,9 +43,10 @@ The CLI asks:
 
 1. **Adres van de OIDC-server (issuer)?** Default `http://localhost:4000`. The CLI checks whether the server answers,
    but carries on if it is not running right now.
-2. **Koppelcode van Pasport?** (the link code) Create it in Pasport: sign in as a superadmin, click **Link codes** in the dashboard and then **Create link code**. Paste the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) and the CLI links your app: Pasport hands
-   out the `client_id` and the secret, and the CLI writes them to `backend/.env`. After that the code no longer works. A
-   wrong, used or expired code: the CLI asks again.
+2. **Koppelcode van Pasport?** (the link code) Create it in Pasport: sign in as a superadmin, click **Link codes** in
+   the dashboard and then **Create link code**. Paste the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) and the CLI links your
+   app: Pasport hands out the `client_id` and the secret, and the CLI writes them to `backend/.env`. After that the code
+   no longer works. A wrong, used or expired code: the CLI asks again.
 3. If you leave the link code empty (or the server does not know link codes), the CLI asks for the **client_id** and the
    **client_secret** as before. The secret may stay empty: fill it in `backend/.env` yourself later. Then register your
    app with Pasport yourself (in `pasport/backend`):
@@ -78,4 +79,5 @@ OIDC_AFTER_LOGIN=http://localhost:3000/
 ```
 
 Sessions live in the backend's memory: after a restart you sign in again, which is instant because Pasport remembers you
-for 8 hours. A test checks that `/api/auth/me` returns 401 without sign-in.
+for 8 hours. Every route has a test, with a simulated OIDC server: login and register redirect with PKCE, callback
+refuses an unknown sign-in, logout clears the session and `/api/auth/me` returns 401 without sign-in.
