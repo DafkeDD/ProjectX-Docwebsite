@@ -34,6 +34,8 @@ hetzelfde uit, zoals Pasport. Elke pagina staat in dezelfde schil (`frontend/src
 
 - links een **zijbalk** met de pagina's uit `src/lib/nav.ts`; de **hamburgerknop** klapt ze in tot alleen de iconen (de
   browser onthoudt het), op een gsm is het een menu;
+- boven het **zoekveld** (ook met Ctrl K of ⌘K): het vindt elke pagina uit `src/lib/nav.ts`, en eigen resultaten
+  zet je erbij in `src/components/app/search-field.tsx`;
 - boven het **belletje** met de meldingen (koppel je eigen meldingen in `src/lib/notifications.ts`);
 - rechts het **account**: met een backend die aanmelden kent je naam, e-mail en Afmelden, en altijd **Instellingen**
   met Weergave (licht, donker of systeem), Stijl en Taal in één venster.

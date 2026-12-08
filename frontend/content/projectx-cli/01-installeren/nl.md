@@ -41,7 +41,7 @@ je nu wilt pushen.
 Zonder dat je erom vraagt:
 
 - **ProjectX UI** (bij Next.js, altijd): alle componenten in `src/components/ui`, en elke pagina in dezelfde schil
-  als Pasport: links een zijbalk (in te klappen met de hamburgerknop), boven het belletje met de meldingen en rechts het
+  als Pasport: links een zijbalk (in te klappen met de hamburgerknop), boven het zoekveld (Ctrl K) en het belletje met de meldingen en rechts het
   account met **Instellingen** (licht/donker, de stijl en de taal). Zie [Hetzelfde design in elke app](/projectx-cli/stijl)
 - **Een startpagina**: bij HTML één kaart in het midden van het scherm, waar je de taal, de stijl en licht/donker
   wisselt

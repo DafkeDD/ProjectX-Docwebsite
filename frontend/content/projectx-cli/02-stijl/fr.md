@@ -36,6 +36,8 @@ ressemble, comme Pasport. Chaque page se trouve dans le même cadre (`frontend/s
 
 - à gauche une **barre latérale** avec les pages de `src/lib/nav.ts` ; le **bouton hamburger** la replie pour ne
   garder que les icônes (le navigateur s'en souvient), sur un smartphone c'est un menu ;
+- en haut le **champ de recherche** (aussi avec Ctrl K ou ⌘K) : il trouve chaque page de `src/lib/nav.ts`, et vous
+  ajoutez vos propres résultats dans `src/components/app/search-field.tsx` ;
 - en haut la **cloche** des notifications (branchez vos propres notifications dans `src/lib/notifications.ts`) ;
 - à droite le **compte** : avec un backend qui gère la connexion votre nom, votre e-mail et Se déconnecter, et toujours
   les **Paramètres** avec Apparence (clair, sombre ou système), Style et Langue dans une seule fenêtre.

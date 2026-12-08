@@ -41,7 +41,7 @@ fragt sie am Ende, ob du jetzt pushen willst.
 Ohne Frage:
 
 - **ProjectX UI** (bei Next.js, immer): alle Komponenten in `src/components/ui`, und jede Seite im selben Rahmen wie
-  Pasport: links eine Seitenleiste (mit dem Hamburger-Knopf einklappbar), oben die Glocke mit den Benachrichtigungen und
+  Pasport: links eine Seitenleiste (mit dem Hamburger-Knopf einklappbar), oben das Suchfeld (Strg K) und die Glocke mit den Benachrichtigungen und
   rechts das Konto mit den **Einstellungen** (hell/dunkel, Stil und Sprache). Siehe
   [Dasselbe Design in jeder App](/projectx-cli/stijl)
 - **Eine Startseite**: bei HTML eine Karte in der Mitte des Bildschirms, auf der du Sprache, Stil und hell/dunkel

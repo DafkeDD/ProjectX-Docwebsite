@@ -41,7 +41,7 @@ la fin si vous voulez pousser maintenant.
 Sans question :
 
 - **ProjectX UI** (avec Next.js, toujours) : tous les composants dans `src/components/ui`, et chaque page dans le même
-  cadre que Pasport : une barre latérale à gauche (repliable avec le bouton hamburger), la cloche des notifications en
+  cadre que Pasport : une barre latérale à gauche (repliable avec le bouton hamburger), le champ de recherche (Ctrl K) et la cloche des notifications en
   haut et le compte à droite avec les **Paramètres** (clair/sombre, le style et la langue). Voir
   [Le même design dans chaque app](/projectx-cli/stijl)
 - **Une page d'accueil** : avec HTML une carte au centre de l'écran, où vous changez la langue, le style et

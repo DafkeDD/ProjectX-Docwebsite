@@ -41,7 +41,7 @@ you want to push now.
 Without asking:
 
 - **ProjectX UI** (with Next.js, always): all components in `src/components/ui`, and every page in the same shell as
-  Pasport: a sidebar on the left (collapsible with the hamburger button), the bell with notifications at the top and
+  Pasport: a sidebar on the left (collapsible with the hamburger button), the search field (Ctrl K) and the bell with notifications at the top and
   the account on the right with **Settings** (light/dark, the style and the language). See
   [The same design in every app](/projectx-cli/stijl)
 - **A start page**: with HTML one card in the middle of the screen, where you switch the language, the style and
