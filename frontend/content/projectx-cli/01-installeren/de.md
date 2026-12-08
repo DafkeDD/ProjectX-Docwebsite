@@ -41,8 +41,8 @@ fragt sie am Ende, ob du jetzt pushen willst.
 Ohne Frage:
 
 - **ProjectX UI** (bei Next.js, immer): alle Komponenten in `src/components/ui`, und jede Seite im selben Rahmen wie
-  Pasport: links eine Seitenleiste (mit dem Hamburger-Knopf einklappbar), oben das Suchfeld (Strg K) und die Glocke mit den Benachrichtigungen und
-  rechts das Konto mit den **Einstellungen** (hell/dunkel, Stil und Sprache). Siehe
+  Pasport: links eine Seitenleiste (mit dem Hamburger-Knopf einklappbar), oben das Suchfeld (Strg K) und die Glocke mit
+  den Benachrichtigungen und rechts das Konto mit den **Einstellungen** (hell/dunkel, Stil und Sprache). Siehe
   [Dasselbe Design in jeder App](/projectx-cli/stijl)
 - **Eine Startseite**: bei HTML eine Karte in der Mitte des Bildschirms, auf der du Sprache, Stil und hell/dunkel
   wechselst
@@ -51,14 +51,13 @@ Ohne Frage:
 - **Prettier** mit festen Einstellungen, und **Playwright**, das jede Sprache auf Computer und Handy testet
 
 Am Ende testet die CLI deine neue App selbst: `npm run dev` muss ohne Fehler starten und der Playwright-Test muss
-bestehen.
-Danach räumt sie auf: Next.js lässt bei diesem Test einen leeren Ordner `cache` zurück, der wieder verschwindet (ein
-Ordner mit Inhalt bleibt immer).
+bestehen. Danach räumt sie auf: Next.js lässt bei diesem Test einen leeren Ordner `cache` zurück, der wieder
+verschwindet (ein Ordner mit Inhalt bleibt immer).
 
 ## Jeder Knopf hat einen Test
 
-Das ist keine Wahl, sondern eine Regel, in jedem Projekt der CLI (Next.js und HTML): Alles, was du in der App
-anklicken oder ausfüllen kannst, hat einen Playwright-Test. In `./frontend` bekommst du:
+Das ist keine Wahl, sondern eine Regel, in jedem Projekt der CLI (Next.js und HTML): Alles, was du in der App anklicken
+oder ausfüllen kannst, hat einen Playwright-Test. In `./frontend` bekommst du:
 
 - `TESTS.md`: die Regeln. Jeder Knopf, Link, jedes Feld, jede Auswahl und jeder Menüpunkt bekommt eine `data-testid`,
   und ein Test in `e2e/` klickt ihn an oder füllt ihn aus und prüft, was passiert, auch die Fehlerfälle, auf Computer

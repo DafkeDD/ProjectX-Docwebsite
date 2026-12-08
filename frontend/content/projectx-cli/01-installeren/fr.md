@@ -41,31 +41,28 @@ la fin si vous voulez pousser maintenant.
 Sans question :
 
 - **ProjectX UI** (avec Next.js, toujours) : tous les composants dans `src/components/ui`, et chaque page dans le même
-  cadre que Pasport : une barre latérale à gauche (repliable avec le bouton hamburger), le champ de recherche (Ctrl K) et la cloche des notifications en
-  haut et le compte à droite avec les **Paramètres** (clair/sombre, le style et la langue). Voir
-  [Le même design dans chaque app](/projectx-cli/stijl)
-- **Une page d'accueil** : avec HTML une carte au centre de l'écran, où vous changez la langue, le style et
-  clair/sombre
+  cadre que Pasport : une barre latérale à gauche (repliable avec le bouton hamburger), le champ de recherche (Ctrl K)
+  et la cloche des notifications en haut et le compte à droite avec les **Paramètres** (clair/sombre, le style et la
+  langue). Voir [Le même design dans chaque app](/projectx-cli/stijl)
+- **Une page d'accueil** : avec HTML une carte au centre de l'écran, où vous changez la langue, le style et clair/sombre
 - **Clair et sombre** : suit votre système par défaut, le bouton retient votre choix
 - **Quatre langues** : NL, FR, EN et DE (avec next-intl pour Next.js)
 - **Prettier** avec des réglages fixes, et **Playwright**, qui teste chaque langue sur ordinateur et smartphone
 
 À la fin, le CLI teste lui-même votre nouvelle application : `npm run dev` doit démarrer sans erreurs et le test
-Playwright doit réussir.
-Ensuite il fait le ménage : Next.js laisse un dossier `cache` vide pendant ce test, qui est supprimé (un dossier qui
-contient quelque chose reste toujours).
+Playwright doit réussir. Ensuite il fait le ménage : Next.js laisse un dossier `cache` vide pendant ce test, qui est
+supprimé (un dossier qui contient quelque chose reste toujours).
 
 ## Chaque bouton a un test
 
 Ce n'est pas un choix mais une règle, dans chaque projet du CLI (Next.js et HTML) : tout ce que vous pouvez cliquer ou
 remplir dans l'application a un test Playwright. Dans `./frontend` vous recevez :
 
-- `TESTS.md` : les règles. Chaque bouton, lien, champ, choix et élément de menu reçoit un `data-testid`, et un test
-  dans `e2e/` le clique ou le remplit et vérifie ce qui se passe, y compris les cas d'erreur, sur ordinateur et
-  smartphone ;
+- `TESTS.md` : les règles. Chaque bouton, lien, champ, choix et élément de menu reçoit un `data-testid`, et un test dans
+  `e2e/` le clique ou le remplit et vérifie ce qui se passe, y compris les cas d'erreur, sur ordinateur et smartphone ;
 - la skill `projectx-tests` : Claude lit les règles avant chaque modification de l'écran ;
-- `npm run check:tests` : échoue quand quelque chose n'a pas de `data-testid`, ou quand un `data-testid` ne se
-  trouve dans aucun test. Chaque erreur indique le fichier et la ligne ;
+- `npm run check:tests` : échoue quand quelque chose n'a pas de `data-testid`, ou quand un `data-testid` ne se trouve
+  dans aucun test. Chaque erreur indique le fichier et la ligne ;
 - un hook Stop pour Claude Code dans `.claude/settings.json` : tant que `check:tests` échoue, Claude ne s'arrête pas
   mais écrit d'abord le test.
 

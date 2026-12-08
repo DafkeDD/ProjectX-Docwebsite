@@ -41,8 +41,8 @@ you want to push now.
 Without asking:
 
 - **ProjectX UI** (with Next.js, always): all components in `src/components/ui`, and every page in the same shell as
-  Pasport: a sidebar on the left (collapsible with the hamburger button), the search field (Ctrl K) and the bell with notifications at the top and
-  the account on the right with **Settings** (light/dark, the style and the language). See
+  Pasport: a sidebar on the left (collapsible with the hamburger button), the search field (Ctrl K) and the bell with
+  notifications at the top and the account on the right with **Settings** (light/dark, the style and the language). See
   [The same design in every app](/projectx-cli/stijl)
 - **A start page**: with HTML one card in the middle of the screen, where you switch the language, the style and
   light/dark
@@ -51,25 +51,25 @@ Without asking:
 - **Prettier** with fixed settings, and **Playwright**, which tests every language on computer and phone
 
 At the end the CLI tests your new app itself: `npm run dev` must start without errors and the Playwright test must pass.
-Afterwards it cleans up: Next.js leaves an empty `cache` folder behind during that test, which is removed again (a folder
-with contents always stays).
+Afterwards it cleans up: Next.js leaves an empty `cache` folder behind during that test, which is removed again (a
+folder with contents always stays).
 
 ## Every button has a test
 
-This is not a choice but a rule, in every project of the CLI (Next.js and HTML): everything you can click or fill in
-in the app has a Playwright test. In `./frontend` you get:
+This is not a choice but a rule, in every project of the CLI (Next.js and HTML): everything you can click or fill in in
+the app has a Playwright test. In `./frontend` you get:
 
 - `TESTS.md`: the rules. Every button, link, field, choice and menu item gets a `data-testid`, and a test in `e2e/`
   clicks it or fills it in and checks what happens, including the error cases, on desktop and phone;
 - the skill `projectx-tests`: Claude reads the rules before every change to the screen;
-- `npm run check:tests`: fails when something has no `data-testid`, or when a `data-testid` is in no test at all.
-  Every error shows the file and the line;
+- `npm run check:tests`: fails when something has no `data-testid`, or when a `data-testid` is in no test at all. Every
+  error shows the file and the line;
 - a Stop hook for Claude Code in `.claude/settings.json`: as long as `check:tests` fails, Claude does not stop but
   writes the test first.
 
 A new app passes right away: the CLI runs `check:tests` before the self-test. `check:tests` checks that a test exists;
-whether it passes, you see with `npm run test:e2e`. If something really cannot be tested, put
-`test-ok: <why>` in a comment in the element.
+whether it passes, you see with `npm run test:e2e`. If something really cannot be tested, put `test-ok: <why>` in a
+comment in the element.
 
 ```bash
 npm run check:tests
