@@ -5,6 +5,15 @@ description: Playwright test elke knop en elke functie van Pasport, ook zichtbaa
 
 ## Starten
 
+Alles in één keer, vanuit de hoofdmap (backend-tests, `check:api`, `check:tests` en alle Playwright-tests, met een
+overzicht op het einde):
+
+```bash
+npm test
+```
+
+Alleen de Playwright-tests:
+
 ```bash
 cd frontend
 npm run test:e2e        # onzichtbaar

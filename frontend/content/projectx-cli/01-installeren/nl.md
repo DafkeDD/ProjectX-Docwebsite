@@ -82,6 +82,18 @@ Wil je meekijken terwijl de tests lopen, start ze dan met een zichtbare browser:
 npx playwright test --headed --project=desktop
 ```
 
+## Alles testen in één keer
+
+In de hoofdmap van je project test één commando alles: eerst de backend (`check:api`, build en de tests), dan de
+frontend (`check:tests`, `check:design` en de Playwright-tests). Een fout stopt de rest niet; op het einde zie je per
+stap of hij slaagde, en het commando faalt als er iets rood is.
+
+```bash
+npm test               # alles
+npm test -- backend    # alleen de backend
+npm test -- frontend   # alleen de frontend
+```
+
 ## Starten
 
 Je app staat in de map `frontend`:

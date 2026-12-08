@@ -5,6 +5,15 @@ description: Playwright teste chaque bouton et chaque fonction de Pasport, aussi
 
 ## Lancer
 
+Tout en une fois, depuis le dossier racine (tests du backend, `check:api`, `check:tests` et tous les tests Playwright,
+avec un résumé à la fin) :
+
+```bash
+npm test
+```
+
+Seulement les tests Playwright :
+
 ```bash
 cd frontend
 npm run test:e2e        # invisible

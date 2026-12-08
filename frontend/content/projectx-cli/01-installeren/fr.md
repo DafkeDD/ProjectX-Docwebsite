@@ -81,6 +81,18 @@ Pour regarder pendant que les tests tournent, lancez-les avec un navigateur visi
 npx playwright test --headed --project=desktop
 ```
 
+## Tout tester en une fois
+
+Dans le dossier racine de votre projet, une seule commande teste tout : d'abord le backend (`check:api`, build et les
+tests), puis le frontend (`check:tests`, `check:design` et les tests Playwright). Un échec n'arrête pas le reste ; à la
+fin, vous voyez pour chaque étape si elle a réussi, et la commande échoue si quelque chose est rouge.
+
+```bash
+npm test               # tout
+npm test -- backend    # seulement le backend
+npm test -- frontend   # seulement le frontend
+```
+
 ## Démarrer
 
 Votre application se trouve dans le dossier `frontend` :

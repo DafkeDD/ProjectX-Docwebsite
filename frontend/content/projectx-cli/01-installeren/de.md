@@ -83,6 +83,18 @@ Willst du zuschauen, während die Tests laufen, starte sie mit einem sichtbaren 
 npx playwright test --headed --project=desktop
 ```
 
+## Alles auf einmal testen
+
+Im Hauptordner deines Projekts testet ein Befehl alles: zuerst das Backend (`check:api`, Build und die Tests), dann das
+Frontend (`check:tests`, `check:design` und die Playwright-Tests). Ein Fehler stoppt den Rest nicht; am Ende siehst du
+pro Schritt, ob er bestanden hat, und der Befehl schlägt fehl, wenn etwas rot ist.
+
+```bash
+npm test               # alles
+npm test -- backend    # nur das Backend
+npm test -- frontend   # nur das Frontend
+```
+
 ## Starten
 
 Deine App liegt im Ordner `frontend`:

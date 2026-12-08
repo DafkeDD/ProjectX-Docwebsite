@@ -5,6 +5,15 @@ description: Playwright testet jeden Knopf und jede Funktion von Pasport, auch s
 
 ## Starten
 
+Alles auf einmal, aus dem Hauptordner (Backend-Tests, `check:api`, `check:tests` und alle Playwright-Tests, mit einer
+Übersicht am Ende):
+
+```bash
+npm test
+```
+
+Nur die Playwright-Tests:
+
 ```bash
 cd frontend
 npm run test:e2e        # unsichtbar
