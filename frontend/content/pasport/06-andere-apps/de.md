@@ -28,7 +28,7 @@ Registrierung (eID, E-Mail bestätigen, 2FA) geht es weiter zur App.
 Nach der Anmeldung sieht ein Superadmin die Schaltfläche **Apps verwalten**. Sie öffnet das Dashboard (`/admin`) mit
 einer Seitenleiste links: **Übersicht** (die Zahlen und die letzten Codes), **Apps** und **Verknüpfungscodes**. Auf dem
 Smartphone liegt die Seitenleiste hinter dem Menü oben links. Oben rechts steht Ihr Name: Sein Menü führt zurück zu
-Pasport, öffnet die **Einstellungen** (ein Fenster, in dem Sie die Sprache wählen) und meldet Sie ab. Mit der Hamburger-Schaltfläche oben links oder **Einklappen** unten in der Seitenleiste bleiben nur die Symbole; Ihr Browser merkt sich das. So verbinden Sie eine App:
+Pasport, öffnet die **Einstellungen** (ein Fenster mit Bereichen: Darstellung, hell, dunkel oder wie Ihr System, und Sprache) und meldet Sie ab. Mit der Hamburger-Schaltfläche oben links oder **Einklappen** unten in der Seitenleiste bleiben nur die Symbole; Ihr Browser merkt sich das. So verbinden Sie eine App:
 
 1. Geben Sie optional den Namen der App ein und klicken Sie auf **Verknüpfungscode erstellen**. Sie sehen den Code (z.
    B. `PSP-ABCD-EFGH-JKMN-PQRS`) nur einmal; **Kopieren** legt ihn in die Zwischenablage. Er ist 24 Stunden gültig.
