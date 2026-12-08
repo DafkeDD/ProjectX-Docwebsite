@@ -34,6 +34,12 @@ Playwright starts everything itself on ports of its own, separate from `npm run 
 9. Signing out, and the links between the screens.
 10. Another app (the demo app): signing in through Pasport and back, straight in when you are already signed in at
     Pasport, signing out (also at Pasport), and registering happens at Pasport.
+11. The dashboard: creating, copying and revoking link codes, unlinking apps, users and tenants, the search field (Ctrl
+    K), the bell (also without notifications), settings, account (email and password with the 2FA code) and forgot
+    password (also when the server refuses).
+12. The look: a screenshot of the start page, sign-in, forgot password and the dashboard, in light and dark, on desktop
+    and phone (`e2e/visual.spec.ts`). If the look changes on purpose, approve the new screenshots with
+    `npm run test:e2e:update`.
 
 Playwright computes the 6-digit code itself from the key on the screen, just like an authenticator app.
 
@@ -55,4 +61,14 @@ The e2e tests talk to the API directly (Vitest and supertest) and also test the 
 once, a POST from another website is refused (`origin-not-allowed`) and no API response is ever cached. The test routes
 (`/api/dev/...`) only exist with `PASPORT_DEV_ROUTES=true` and never in production.
 
-The rule: every new button or feature, in every app, gets a Playwright test.
+## Required: everything has a test
+
+Every button and every endpoint has a test, and that is checked:
+
+```bash
+cd frontend && npm run check:tests   # everything you can click or fill in has a data-testid and a test
+cd backend && npm run check:api      # every API route is called in a test
+```
+
+The rules are in `frontend/TESTS.md` and `backend/TESTS.md`. A Stop hook for Claude Code (`.claude/settings.json`) does
+not let Claude stop as long as either one fails.

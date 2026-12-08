@@ -34,6 +34,12 @@ Playwright startet alles selbst auf eigenen Ports, getrennt von `npm run dev`:
 9. Abmelden, und die Links zwischen den Bildschirmen.
 10. Eine andere App (die Demo-App): Anmeldung über Pasport und zurück, direkt drin, wenn Sie bei Pasport schon
     angemeldet sind, Abmelden (auch bei Pasport), und Registrieren geschieht bei Pasport.
+11. Das Dashboard: Kopplungscodes erstellen, kopieren und widerrufen, Apps entkoppeln, Benutzer und Tenants, das
+    Suchfeld (Strg K), die Glocke (auch ohne Meldungen), Einstellungen, Konto (E-Mail und Passwort mit dem 2FA-Code) und
+    Passwort vergessen (auch wenn der Server ablehnt).
+12. Das Aussehen: ein Screenshot der Startseite, der Anmeldung, von Passwort vergessen und dem Dashboard, hell und
+    dunkel, auf Computer und Handy (`e2e/visual.spec.ts`). Ändert sich das Aussehen mit Absicht, genehmigen Sie die
+    neuen Screenshots mit `npm run test:e2e:update`.
 
 Playwright berechnet den 6-stelligen Code selbst aus dem Schlüssel auf dem Bildschirm, genau wie eine Authenticator-App.
 
@@ -56,4 +62,14 @@ funktioniert nur einmal, ein POST von einer anderen Website wird abgelehnt (`ori
 API wird zwischengespeichert. Die Testrouten (`/api/dev/...`) gibt es nur mit `PASPORT_DEV_ROUTES=true`, nie in
 Produktion.
 
-Die Regel: Jeder neue Knopf und jede neue Funktion, in jeder App, bekommt einen Playwright-Test.
+## Pflicht: alles hat einen Test
+
+Jeder Knopf und jeder Endpoint hat einen Test, und das wird geprüft:
+
+```bash
+cd frontend && npm run check:tests   # alles, was man anklicken oder ausfüllen kann, hat eine data-testid und einen Test
+cd backend && npm run check:api      # jede Route der API wird in einem Test aufgerufen
+```
+
+Die Regeln stehen in `frontend/TESTS.md` und `backend/TESTS.md`. Ein Stop-Hook für Claude Code (`.claude/settings.json`)
+lässt Claude nicht aufhören, solange eines von beiden fehlschlägt.
