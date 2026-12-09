@@ -38,8 +38,10 @@ die erbij hoort; **Alles gelezen** zet het getal op nul. Daarnaast staat je naam
 venster met Weergave, licht, donker of zoals je systeem, en Taal) en meldt je af. Met de hamburgerknop links bovenaan
 hou je alleen de iconen over; je browser onthoudt dat. Zo koppel je een app:
 
-1. Vul eventueel de naam van de app in en klik op **Koppelcode maken**. Je ziet de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`)
-   maar één keer; met **Kopiëren** zet je hem op het klembord. Hij is 24 uur geldig.
+1. Klik op **Nieuwe koppelcode** (bij Koppelcodes of Apps). Vul in de popup eventueel de naam van de app in en klik op
+   **Koppelcode maken**. Je ziet de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`) maar één keer, met het adres van de inlogserver
+   erbij; met **Kopiëren** zet je hem op het klembord. Hij is 24 uur geldig. **Nieuwe code maken** maakt er meteen nog
+   een, **Klaar** sluit de popup.
 2. Geef de code aan de app. De ProjectX CLI vraagt hem bij **Aansluiten op een OIDC-server**; een andere app stuurt hem
    zelf naar `POST /oidc/register`:
 
@@ -61,12 +63,15 @@ weigert Pasport even (`429`).
 
 ## Tenants aanmaken en mensen uitnodigen
 
-Een superadmin maakt een tenant met **Nieuwe tenant** bij Tenants. Op de pagina van een tenant nodig je iemand uit met
-zijn e-mailadres en een rol (gebruiker of beheerder): Pasport stuurt een mail met een link (7 dagen geldig, één keer).
-Wie al een account heeft, meldt aan en klikt **Uitnodiging aanvaarden**. Wie nog geen heeft, maakt er een met zijn eID,
-zonder eigen praktijk, en is meteen lid (de mail bevestigde het adres al). De open uitnodigingen staan onder het
-formulier; **Intrekken** maakt de link ongeldig. Een beheerder van een tenant (geen superadmin) ziet ook **Tenants**,
-met alleen zijn eigen tenants, en nodigt daar zijn collega's uit.
+Een superadmin maakt een tenant met **Nieuwe tenant** bij Tenants: een popup met de naam en daaronder wie je meteen
+uitnodigt. Zoek een bestaand account op naam of e-mailadres, of typ een nieuw adres, en kies per persoon **Gebruiker**
+of **Beheerder**; minstens één beheerder is nodig. Op de pagina van een tenant opent **Iemand uitnodigen** (naast
+Blokkeren) dezelfde lijst, zodat je meerdere mensen tegelijk uitnodigt. Pasport stuurt elk een mail met een link (7
+dagen geldig, één keer). Wie al een account heeft, meldt aan en klikt **Uitnodiging aanvaarden**. Wie nog geen heeft,
+maakt er een met zijn eID, zonder eigen praktijk, en is meteen lid (de mail bevestigde het adres al). De open
+uitnodigingen staan onder de leden; **Intrekken** maakt de link ongeldig. Een beheerder van een tenant (geen superadmin)
+ziet ook **Tenants**, met alleen zijn eigen tenants, en nodigt daar zijn collega's uit; hij typt hun e-mailadres, want
+de lijst met accounts ziet alleen een superadmin.
 
 ## Een app toevoegen met de opdrachtregel
 

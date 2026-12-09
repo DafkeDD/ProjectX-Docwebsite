@@ -41,8 +41,10 @@ lu** remet le nombre à zéro. Votre nom est juste à côté : son menu ouvre le
 Apparence, clair, sombre ou comme votre système, et Langue) et vous déconnecte. Le bouton hamburger en haut à gauche ne
 garde que les icônes ; votre navigateur s’en souvient. Pour lier une app :
 
-1. Indiquez éventuellement le nom de l'app et cliquez sur **Créer un code de liaison**. Vous ne voyez le code (par ex.
-   `PSP-ABCD-EFGH-JKMN-PQRS`) qu'une fois ; **Copier** le met dans le presse-papiers. Il est valable 24 heures.
+1. Cliquez sur **Nouveau code de liaison** (dans Codes de liaison ou Apps). Dans la fenêtre, indiquez éventuellement le
+   nom de l'app et cliquez sur **Créer un code de liaison**. Vous ne voyez le code (par ex. `PSP-ABCD-EFGH-JKMN-PQRS`)
+   qu'une fois, avec l'adresse du serveur de connexion ; **Copier** le met dans le presse-papiers. Il est valable 24
+   heures. **Créer un nouveau code** en crée tout de suite un autre, **Terminé** ferme la fenêtre.
 2. Donnez le code à l'app. La ProjectX CLI le demande sous **Se brancher sur un serveur OIDC** ; une autre app l'envoie
    elle-même à `POST /oidc/register` :
 
@@ -64,12 +66,16 @@ moment (`429`).
 
 ## Créer des tenants et inviter des personnes
 
-Un superadmin crée un tenant avec **Nouveau tenant** sous Tenants. Sur la page d'un tenant, vous invitez quelqu'un avec
-son adresse e-mail et un rôle (utilisateur ou administrateur) : Pasport envoie un e-mail avec un lien (valable 7 jours,
-une seule fois). Qui a déjà un compte se connecte et clique sur **Accepter l'invitation**. Qui n'en a pas en crée un
-avec son eID, sans cabinet propre, et devient membre aussitôt (l'e-mail a déjà confirmé l'adresse). Les invitations
-ouvertes figurent sous le formulaire ; **Révoquer** rend le lien invalide. Un administrateur de tenant (pas superadmin)
-voit aussi **Tenants**, avec seulement ses propres tenants, et y invite ses collègues.
+Un superadmin crée un tenant avec **Nouveau tenant** dans Tenants : une fenêtre avec le nom et, en dessous, les
+personnes que vous invitez tout de suite. Cherchez un compte existant par nom ou adresse e-mail, ou tapez une nouvelle
+adresse, et choisissez **Utilisateur** ou **Administrateur** pour chaque personne ; au moins un administrateur est
+nécessaire. Sur la page d'un tenant, **Inviter quelqu’un** (à côté de Bloquer) ouvre la même liste, pour inviter
+plusieurs personnes à la fois. Pasport envoie à chacune un e-mail avec un lien (valable 7 jours, une seule fois). Qui a
+déjà un compte se connecte et clique sur **Accepter l’invitation**. Qui n'en a pas en crée un avec son eID, sans
+pratique propre, et est membre tout de suite (l'e-mail a déjà confirmé l'adresse). Les invitations ouvertes figurent
+sous les membres ; **Révoquer** rend le lien invalide. Un administrateur de tenant (pas superadmin) voit aussi
+**Tenants**, avec uniquement ses propres tenants, et y invite ses collègues ; il tape leur adresse e-mail, car seul un
+superadmin voit la liste des comptes.
 
 ## Ajouter une app en ligne de commande
 

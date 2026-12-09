@@ -41,8 +41,10 @@ Daneben steht Ihr Name: Sein Menü öffnet die **Einstellungen** (ein Fenster mi
 System, und Sprache) und meldet Sie ab. Mit der Hamburger-Schaltfläche oben links bleiben nur die Symbole; Ihr Browser
 merkt sich das. So verbinden Sie eine App:
 
-1. Geben Sie optional den Namen der App ein und klicken Sie auf **Verknüpfungscode erstellen**. Sie sehen den Code (z.
-   B. `PSP-ABCD-EFGH-JKMN-PQRS`) nur einmal; **Kopieren** legt ihn in die Zwischenablage. Er ist 24 Stunden gültig.
+1. Klicken Sie auf **Neuer Verknüpfungscode** (bei Verknüpfungscodes oder Apps). Geben Sie im Fenster optional den Namen
+   der App ein und klicken Sie auf **Verknüpfungscode erstellen**. Sie sehen den Code (z. B. `PSP-ABCD-EFGH-JKMN-PQRS`)
+   nur einmal, zusammen mit der Adresse des Anmeldeservers; **Kopieren** legt ihn in die Zwischenablage. Er ist 24
+   Stunden gültig. **Neuen Code erstellen** erstellt sofort einen weiteren, **Fertig** schließt das Fenster.
 2. Geben Sie den Code der App. Die ProjectX CLI fragt ihn unter **Anschluss an einen OIDC-Server** ab; eine andere App
    sendet ihn selbst an `POST /oidc/register`:
 
@@ -65,13 +67,16 @@ Minuten verweigert Pasport eine Weile (`429`).
 
 ## Mandanten erstellen und Personen einladen
 
-Ein Superadmin erstellt einen Mandanten mit **Neuer Mandant** unter Mandanten. Auf der Seite eines Mandanten laden Sie
-jemanden mit seiner E-Mail-Adresse und einer Rolle (Benutzer oder Administrator) ein: Pasport sendet eine E-Mail mit
-einem Link (7 Tage gültig, funktioniert einmal). Wer schon ein Konto hat, meldet sich an und klickt auf **Einladung
-annehmen**. Wer noch keins hat, erstellt es mit seiner eID, ohne eigene Praxis, und ist sofort Mitglied (die E-Mail hat
-die Adresse bereits bestätigt). Offene Einladungen stehen unter dem Formular; **Widerrufen** macht den Link ungültig.
-Ein Administrator eines Mandanten (kein Superadmin) sieht ebenfalls **Mandanten**, nur mit seinen eigenen Mandanten, und
-lädt dort seine Kollegen ein.
+Ein Superadmin erstellt einen Mandanten mit **Neuer Mandant** bei Mandanten: ein Fenster mit dem Namen und darunter den
+Personen, die Sie gleich einladen. Suchen Sie ein bestehendes Konto nach Name oder E-Mail-Adresse oder geben Sie eine
+neue Adresse ein, und wählen Sie für jede Person **Benutzer** oder **Administrator**; mindestens ein Administrator ist
+erforderlich. Auf der Seite eines Mandanten öffnet **Jemanden einladen** (neben Sperren) dieselbe Liste, sodass Sie
+mehrere Personen gleichzeitig einladen. Pasport sendet jeder Person eine E-Mail mit einem Link (7 Tage gültig, einmal
+verwendbar). Wer bereits ein Konto hat, meldet sich an und klickt auf **Einladung annehmen**. Wer noch keines hat,
+erstellt eines mit seiner eID, ohne eigene Praxis, und ist sofort Mitglied (die E-Mail hat die Adresse bereits
+bestätigt). Die offenen Einladungen stehen unter den Mitgliedern; **Widerrufen** macht den Link ungültig. Ein
+Administrator eines Mandanten (kein Superadmin) sieht ebenfalls **Mandanten**, nur mit seinen eigenen Mandanten, und
+lädt dort seine Kollegen ein; er gibt deren E-Mail-Adresse ein, denn die Liste der Konten sieht nur ein Superadmin.
 
 ## Eine App über die Befehlszeile hinzufügen
 

@@ -38,8 +38,10 @@ recovery code, and for a superadmin every app that links itself. Clicking a noti
 Appearance, light, dark or follow your system, and Language) and signs you out. The hamburger button at the top left
 leaves only the icons; your browser remembers it. To link an app:
 
-1. Optionally fill in the app's name and click **Create link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`)
-   only once; **Copy** puts it on the clipboard. It is valid for 24 hours.
+1. Click **New link code** (on Link codes or Apps). In the popup, optionally fill in the app's name and click **Create
+   link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) only once, with the address of the sign-in server;
+   **Copy** puts it on the clipboard. It is valid for 24 hours. **Make a new code** makes another one right away,
+   **Done** closes the popup.
 2. Give the code to the app. The ProjectX CLI asks for it under **Connect to an OIDC server**; another app sends it to
    `POST /oidc/register` itself:
 
@@ -61,12 +63,15 @@ while (`429`).
 
 ## Creating tenants and inviting people
 
-A superadmin creates a tenant with **New tenant** under Tenants. On a tenant's page you invite someone with their email
-address and a role (user or admin): Pasport sends an email with a link (valid for 7 days, works once). Anyone who
-already has an account signs in and clicks **Accept invitation**. Anyone without one creates it with their eID, without
-a practice of their own, and is a member right away (the email already confirmed the address). Open invitations are
-listed below the form; **Revoke** makes the link invalid. An admin of a tenant (not a superadmin) also sees **Tenants**,
-with only their own tenants, and invites their colleagues there.
+A superadmin creates a tenant with **New tenant** on Tenants: a popup with the name and, below it, who you invite right
+away. Find an existing account by name or email address, or type a new address, and choose **User** or **Admin** for
+each person; at least one administrator is required. On a tenant's page, **Invite someone** (next to Block) opens the
+same list, so you can invite several people at once. Pasport sends each of them an email with a link (valid for 7 days,
+once). Anyone who already has an account signs in and clicks **Accept invitation**. Anyone without one creates one with
+their eID, without a practice of their own, and is a member right away (the email already confirmed the address). The
+open invitations are listed below the members; **Revoke** makes the link invalid. An administrator of a tenant (not a
+superadmin) also sees **Tenants**, with only their own tenants, and invites their colleagues there; they type the email
+address, because only a superadmin sees the list of accounts.
 
 ## Adding an app from the command line
 
