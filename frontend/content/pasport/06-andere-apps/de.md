@@ -34,12 +34,12 @@ gesperrten Mandanten gehört, kann sich nicht mehr anmelden (mit Passwort oder e
 Apps erhalten einen gesperrten Mandanten nicht mehr im Scope `organizations`. Superadmins werden nie ausgesperrt. Auf
 dem Smartphone liegt die Seitenleiste hinter dem Menü oben links. Das **Suchfeld** oben (oder Strg K, ⌘K auf einem Mac)
 findet jede Seite und für einen Superadmin auch Benutzer, Mandanten und Apps. Oben rechts zeigt eine **Glocke** Ihre
-Benachrichtigungen (die Zahl ist, was Sie noch nicht gelesen haben): eine Begrüßung, eine Anmeldung mit einem
-Wiederherstellungscode und für einen Superadmin jede App, die sich verknüpft. Ein Klick auf eine Benachrichtigung öffnet
-die zugehörige Seite; **Alle als gelesen markieren** setzt die Zahl auf null. Daneben steht Ihr Name: Sein Menü öffnet
-die **Einstellungen** (ein Fenster mit Darstellung, hell, dunkel oder wie Ihr System, und Sprache) und meldet Sie ab.
-Mit der Hamburger-Schaltfläche oben links bleiben nur die Symbole; Ihr Browser merkt sich das. So verbinden Sie eine
-App:
+Benachrichtigungen (sie läutet bei einer neuen Benachrichtigung) (die Zahl ist, was Sie noch nicht gelesen haben): eine
+Begrüßung, eine Anmeldung mit einem Wiederherstellungscode und für einen Superadmin jede App, die sich verknüpft. Ein
+Klick auf eine Benachrichtigung öffnet die zugehörige Seite; **Alle als gelesen markieren** setzt die Zahl auf null.
+Daneben steht Ihr Name: Sein Menü öffnet die **Einstellungen** (ein Fenster mit Darstellung, hell, dunkel oder wie Ihr
+System, und Sprache) und meldet Sie ab. Mit der Hamburger-Schaltfläche oben links bleiben nur die Symbole; Ihr Browser
+merkt sich das. So verbinden Sie eine App:
 
 1. Geben Sie optional den Namen der App ein und klicken Sie auf **Verknüpfungscode erstellen**. Sie sehen den Code (z.
    B. `PSP-ABCD-EFGH-JKMN-PQRS`) nur einmal; **Kopieren** legt ihn in die Zwischenablage. Er ist 24 Stunden gültig.

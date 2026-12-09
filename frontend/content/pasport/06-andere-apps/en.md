@@ -32,11 +32,11 @@ it again. Anyone who only belongs to blocked tenants can no longer sign in (with
 everywhere at once; apps no longer receive a blocked tenant in the `organizations` scope. Superadmins are never locked
 out. On a phone the sidebar sits behind the menu at the top left. The **search field** at the top (or Ctrl K, ⌘K on a
 Mac) finds every page, and for a superadmin also users, tenants and apps. At the top right a **bell** shows your
-notifications (the number is what you have not read yet): a welcome, signing in with a recovery code, and for a
-superadmin every app that links itself. Clicking a notification opens the page it belongs to; **Mark all as read** sets
-the number to zero. Your name sits next to it: its menu opens **Settings** (one window with Appearance, light, dark or
-follow your system, and Language) and signs you out. The hamburger button at the top left leaves only the icons; your
-browser remembers it. To link an app:
+notifications (it rings when a new one arrives) (the number is what you have not read yet): a welcome, signing in with a
+recovery code, and for a superadmin every app that links itself. Clicking a notification opens the page it belongs to;
+**Mark all as read** sets the number to zero. Your name sits next to it: its menu opens **Settings** (one window with
+Appearance, light, dark or follow your system, and Language) and signs you out. The hamburger button at the top left
+leaves only the icons; your browser remembers it. To link an app:
 
 1. Optionally fill in the app's name and click **Create link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`)
    only once; **Copy** puts it on the clipboard. It is valid for 24 hours.
