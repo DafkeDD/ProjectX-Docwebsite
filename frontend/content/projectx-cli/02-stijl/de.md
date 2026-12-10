@@ -33,13 +33,15 @@ Bei Next.js ist ProjectX UI verpflichtend (die CLI fragt nicht mehr), und damit 
 gleich aus, wie Pasport. Jede Seite steht im selben Rahmen (`frontend/src/components/app`):
 
 - links eine **Seitenleiste** mit den Seiten aus `src/lib/nav.ts`; der **Hamburger-Knopf** klappt sie auf die Symbole
-  ein (der Browser merkt es sich), auf dem Smartphone ist sie ein Menü;
+  ein (der Browser merkt es sich; der Name einer Seite erscheint dann in der Akzentfarbe), auf dem Smartphone ist sie ein Menü;
 - oben in der Mitte das **Suchfeld** (auch mit Strg K oder ⌘K): Es findet jede Seite aus `src/lib/nav.ts`, eigene Ergebnisse
   fügen Sie in `src/components/app/search-field.tsx` hinzu;
-- oben die **Glocke** mit den Benachrichtigungen (Ihre eigenen Benachrichtigungen verbinden Sie in
+- oben die kleine **Glocke** (die aus ProjectX UI, mit einem roten Punkt) mit den Benachrichtigungen (Ihre eigenen Benachrichtigungen verbinden Sie in
   `src/lib/notifications.ts`);
-- rechts das **Konto**: mit einem Backend, das die Anmeldung kennt, Ihr Name, Ihre E-Mail und Abmelden, und immer die
+- rechts das **Konto**: mit einem Backend, das die Anmeldung kennt, Ihr Name und Ihre E-Mail neben Ihrem Avatar, mit Abmelden im Menü, und immer die
   **Einstellungen** mit Darstellung (hell, dunkel oder System), Stil und Sprache in einem Fenster.
+
+Der Inhalt ist höchstens 1400 px breit.
 
 Eine neue Seite bekommt eine Zeile in `src/lib/nav.ts`, mit ihrem Namen in den vier Sprachen. Außerdem legt die CLI in
 Ihrem Projekt an:

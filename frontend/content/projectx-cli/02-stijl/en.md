@@ -33,12 +33,14 @@ With Next.js, ProjectX UI is mandatory (the CLI no longer asks), and so is the P
 same, like Pasport. Every page sits in the same shell (`frontend/src/components/app`):
 
 - a **sidebar** on the left with the pages from `src/lib/nav.ts`; the **hamburger button** collapses it to just the
-  icons (the browser remembers), on a phone it is a menu;
+  icons (the browser remembers; a page's name then appears in the accent colour), on a phone it is a menu;
 - the **search field** in the middle of the top bar (also with Ctrl K or ⌘K): it finds every page from `src/lib/nav.ts`, and you add
   your own results in `src/components/app/search-field.tsx`;
-- the **bell** with notifications at the top (connect your own notifications in `src/lib/notifications.ts`);
-- the **account** on the right: with a backend that knows sign-in your name, email and Sign out, and always
+- the small **bell** (the one from ProjectX UI, with a red dot) with notifications at the top (connect your own notifications in `src/lib/notifications.ts`);
+- the **account** on the right: with a backend that knows sign-in your name and email next to your avatar, with Sign out in the menu, and always
   **Settings** with Appearance (light, dark or system), Style and Language in one window.
+
+The content is at most 1400 px wide.
 
 A new page gets a line in `src/lib/nav.ts`, with its name in the four languages. The CLI also adds to your project:
 
