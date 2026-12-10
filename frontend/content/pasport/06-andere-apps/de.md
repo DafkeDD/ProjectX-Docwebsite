@@ -81,6 +81,38 @@ lädt dort seine Kollegen ein; er gibt deren E-Mail-Adresse ein, denn die Liste 
 Personen einladen oder einen Mandanten erstellen kann nur, wer seine eID bereits eingelesen hat. Eine E-Mail-Adresse
 kann in mehrere Mandanten eingeladen werden; eine neue Einladung ersetzt nur eine ältere für denselben Mandanten.
 
+## Lizenzen und Rabattcodes
+
+Jede App ist mandantenfähig: Jeder Mandant hat eine eigene Datenbank, pro App. Pasport hält fest, welcher Mandant welche
+App hat, wie viele Lizenzen und wie die Datenbank heißt.
+
+- **Einen Preis festlegen.** Unter **Apps** klickt ein Superadmin auf **Preis**: ein Preis pro Lizenz (z. B. `12,50`)
+  und eine kurze Beschreibung. Ohne Preis ist die App kostenlos und jeder darf sie nutzen, ohne Lizenz.
+- **Lizenzen erwerben.** Die Seite eines Mandanten zeigt **Lizenzen**: jede App mit einem Preis, wie viele Lizenzen der
+  Mandant hat, wie viele in Gebrauch sind und den Namen der Datenbank (`<app>_<mandant>`, z. B.
+  `notizen_praxis_de_linde`). Der Administrator des Mandanten klickt auf **Lizenzen erwerben** (oder **Anzahl ändern**),
+  wählt die Anzahl und gibt eventuell einen Rabattcode ein; Pasport zeigt sofort die Kosten (Anzahl x Preis pro Lizenz,
+  abzüglich Rabatt). Das kann nur, wer seine eID schon eingelesen hat. Bezahlen ist noch nicht eingebaut.
+- **Wer Zugang hat.** Jedes Mitglied des Mandanten erhält die App automatisch, mit seiner Rolle im Mandanten als
+  App-Rolle (`admin` oder `user`), solange es Lizenzen gibt: die ersten Mitglieder zuerst. Wer keine Lizenz hat (und
+  kein Superadmin ist), erhält bei der Anmeldung `access_denied`.
+- **Sperren.** Ein Superadmin klickt bei einer Lizenz auf **Sperren** (nach Bestätigung). Dann kann sich niemand aus
+  diesem Mandanten mehr bei der App anmelden, und ein Refresh-Token ergibt `invalid_grant`. **Freigeben** macht das
+  rückgängig.
+- **Rabattcodes.** Unter **Rabattcodes** erstellt ein Superadmin einen Code: einen eigenen oder einen, den Pasport wählt
+  (z. B. `K7QM-2XPA`), einen Prozentsatz, für eine App oder alle Apps, eventuell ein Maximum und ein Enddatum. Ein
+  Mandant nutzt einen Code einmal. Mit dem Schalter deaktivieren oder aktivieren Sie einen Code.
+
+Die App erhält die Mandanten des Benutzers in der Claim `tenants`, im ID-Token und im Access-Token:
+
+```json
+"tenants": [
+    { "id": "…", "name": "Praxis De Linde", "role": "admin", "database": "notizen_praxis_de_linde" }
+]
+```
+
+Die App öffnet dann die Datenbank des Mandanten (und legt sie an, wenn es sie noch nicht gibt).
+
 ## Eine App über die Befehlszeile hinzufügen
 
 Eine App kann sich nur anmelden, wenn Pasport sie kennt:

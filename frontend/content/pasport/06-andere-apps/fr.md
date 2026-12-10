@@ -78,7 +78,39 @@ sous les membres ; **Révoquer** rend le lien invalide. Un administrateur de ten
 superadmin voit la liste des comptes.
 
 Seul quelqu’un qui a déjà lu son eID peut inviter des personnes ou créer un tenant. Une même adresse e-mail peut être
-invitée dans plusieurs tenants ; une nouvelle invitation ne remplace qu’une invitation plus ancienne pour le même tenant.
+invitée dans plusieurs tenants ; une nouvelle invitation ne remplace qu’une invitation plus ancienne pour le même
+tenant.
+
+## Licences et codes de réduction
+
+Chaque app est multitenant : chaque tenant a sa propre base de données, par app. Pasport garde la trace de quel tenant a
+quelle app, combien de licences et le nom de la base de données.
+
+- **Fixer un prix.** Dans **Apps**, un superadmin clique sur **Prix** : un prix par licence (p. ex. `12,50`) et une
+  courte description. Sans prix, l'app est gratuite et tout le monde peut l'utiliser, sans licence.
+- **Prendre des licences.** La page d'un tenant affiche **Licences** : chaque app avec un prix, le nombre de licences du
+  tenant, combien sont utilisées et le nom de la base de données (`<app>_<tenant>`, p. ex. `notes_cabinet_de_linde`).
+  L'administrateur du tenant clique sur **Prendre des licences** (ou **Modifier le nombre**), choisit le nombre et
+  saisit éventuellement un code de réduction ; Pasport affiche tout de suite le coût (nombre x prix par licence, moins
+  la réduction). Seul quelqu'un qui a déjà lu son eID peut le faire. Le paiement n'est pas encore prévu.
+- **Qui a accès.** Chaque membre du tenant reçoit l'app automatiquement, avec son rôle dans le tenant comme rôle dans
+  l'app (`admin` ou `user`), tant qu'il y a des licences : les premiers membres d'abord. Sans licence (et sans être
+  superadmin), la connexion donne `access_denied`.
+- **Bloquer.** Un superadmin clique sur **Bloquer** pour une licence (après confirmation). Plus personne de ce tenant ne
+  peut alors se connecter à cette app, et un refresh token donne `invalid_grant`. **Débloquer** annule cela.
+- **Codes de réduction.** Dans **Codes de réduction**, un superadmin crée un code : le sien ou un code choisi par
+  Pasport (p. ex. `K7QM-2XPA`), un pourcentage, pour une app ou toutes, éventuellement un maximum et une date de fin. Un
+  tenant utilise un code une seule fois. L'interrupteur désactive ou réactive un code.
+
+L'app reçoit les tenants de l'utilisateur dans la claim `tenants`, dans le jeton d'identité et le jeton d'accès :
+
+```json
+"tenants": [
+    { "id": "…", "name": "Cabinet De Linde", "role": "admin", "database": "notes_cabinet_de_linde" }
+]
+```
+
+L'app ouvre alors la base de données du tenant (et la crée si elle n'existe pas encore).
 
 ## Ajouter une app en ligne de commande
 

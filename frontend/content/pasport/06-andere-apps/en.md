@@ -76,6 +76,37 @@ address, because only a superadmin sees the list of accounts.
 Only someone who has already read their eID can invite people or create a tenant. One email address can be invited to
 several tenants; a new invitation only replaces an older one for the same tenant.
 
+## Licences and discount codes
+
+Every app is multitenant: each tenant has its own database, per app. Pasport keeps track of which tenant has which app,
+how many licences and what the database is called.
+
+- **Setting a price.** Under **Apps** a superadmin clicks **Price**: a price per seat (e.g. `12.50`) and a short
+  description. Without a price the app is free and anyone may use it, without a licence.
+- **Getting licences.** A tenant's page has **Licences**: every app with a price, how many licences the tenant has, how
+  many are in use and the name of the database (`<app>_<tenant>`, e.g. `notes_practice_de_linde`). The tenant's admin
+  clicks **Get licences** (or **Change number**), chooses the number and optionally enters a discount code; Pasport
+  shows the cost right away (number x price per seat, minus the discount). Only someone who has read their eID can do
+  this. Payment is not included yet.
+- **Who gets in.** Every member of the tenant gets the app automatically, with their tenant role as app role (`admin` or
+  `user`), while there are licences: first members first. Anyone without a licence (who is not a superadmin) gets
+  `access_denied` when signing in.
+- **Blocking.** A superadmin clicks **Block** on a licence (after confirming). Then nobody in that tenant can sign in to
+  that app, and a refresh token gives `invalid_grant`. **Unblock** undoes it.
+- **Discount codes.** Under **Discount codes** a superadmin creates a code: your own or one Pasport picks (e.g.
+  `K7QM-2XPA`), a percentage, for one app or all apps, optionally a maximum and an end date. A tenant uses a code once.
+  The switch turns a code off or back on.
+
+The app receives the user's tenants in the `tenants` claim, in the ID token and the access token:
+
+```json
+"tenants": [
+    { "id": "…", "name": "Practice De Linde", "role": "admin", "database": "notes_practice_de_linde" }
+]
+```
+
+The app then opens the tenant's database (and creates it if it does not exist yet).
+
 ## Adding an app from the command line
 
 An app can only sign in if Pasport knows it:
