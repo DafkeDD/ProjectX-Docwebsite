@@ -73,6 +73,9 @@ uitnodigingen staan onder de leden; **Intrekken** maakt de link ongeldig. Een be
 ziet ook **Tenants**, met alleen zijn eigen tenants, en nodigt daar zijn collega's uit; hij typt hun e-mailadres, want
 de lijst met accounts ziet alleen een superadmin.
 
+Uitnodigen en een tenant aanmaken kan alleen wie zijn eID al ingelezen heeft. Eén e-mailadres kan in meerdere
+tenants uitgenodigd worden; een nieuwe uitnodiging vervangt alleen een oudere voor dezelfde tenant.
+
 ## Een app toevoegen met de opdrachtregel
 
 Een app mag alleen aanmelden als Pasport hem kent:

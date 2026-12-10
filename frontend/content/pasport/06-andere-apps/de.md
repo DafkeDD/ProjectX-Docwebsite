@@ -78,6 +78,9 @@ bestätigt). Die offenen Einladungen stehen unter den Mitgliedern; **Widerrufen*
 Administrator eines Mandanten (kein Superadmin) sieht ebenfalls **Mandanten**, nur mit seinen eigenen Mandanten, und
 lädt dort seine Kollegen ein; er gibt deren E-Mail-Adresse ein, denn die Liste der Konten sieht nur ein Superadmin.
 
+Personen einladen oder einen Mandanten erstellen kann nur, wer seine eID bereits eingelesen hat. Eine E-Mail-Adresse
+kann in mehrere Mandanten eingeladen werden; eine neue Einladung ersetzt nur eine ältere für denselben Mandanten.
+
 ## Eine App über die Befehlszeile hinzufügen
 
 Eine App kann sich nur anmelden, wenn Pasport sie kennt:

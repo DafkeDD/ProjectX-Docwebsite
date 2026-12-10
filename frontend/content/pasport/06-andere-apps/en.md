@@ -73,6 +73,9 @@ open invitations are listed below the members; **Revoke** makes the link invalid
 superadmin) also sees **Tenants**, with only their own tenants, and invites their colleagues there; they type the email
 address, because only a superadmin sees the list of accounts.
 
+Only someone who has already read their eID can invite people or create a tenant. One email address can be invited to
+several tenants; a new invitation only replaces an older one for the same tenant.
+
 ## Adding an app from the command line
 
 An app can only sign in if Pasport knows it:

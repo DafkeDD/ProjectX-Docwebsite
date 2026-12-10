@@ -77,6 +77,9 @@ sous les membres ; **Révoquer** rend le lien invalide. Un administrateur de ten
 **Tenants**, avec uniquement ses propres tenants, et y invite ses collègues ; il tape leur adresse e-mail, car seul un
 superadmin voit la liste des comptes.
 
+Seul quelqu’un qui a déjà lu son eID peut inviter des personnes ou créer un tenant. Une même adresse e-mail peut être
+invitée dans plusieurs tenants ; une nouvelle invitation ne remplace qu’une invitation plus ancienne pour le même tenant.
+
 ## Ajouter une app en ligne de commande
 
 Une app ne peut se connecter que si Pasport la connaît :
