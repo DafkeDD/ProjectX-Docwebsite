@@ -98,3 +98,6 @@ along the practices in which you may use the app, each with the name of its data
   the app, or first shows the screen to request a demo. If you are signed in without a practice anyway (e.g. as
   superadmin), the backend answers `403 no-license`, except for `/api/auth` and `/api/health`.
 - `npm run db:migrate` updates the regular database and those of all practices.
+- **A demo** (from Pasport): the Next.js app shows at the top how many days of demo are left, with a **Buy a licence**
+  button to the Pasport store. After the demo you can still sign in and view everything, but the backend answers
+  `403 demo-ended` to anything that adds or changes data, and the app says to buy a licence.

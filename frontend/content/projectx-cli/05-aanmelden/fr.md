@@ -103,3 +103,7 @@ connexion, Pasport transmet les cabinets dans lesquels vous pouvez utiliser l'ap
   pas entrer dans l'application, ou affiche d'abord l'écran pour demander une démo. Si vous êtes quand même connecté
   sans cabinet (p. ex. en superadmin), le backend répond `403 no-license`, sauf pour `/api/auth` et `/api/health`.
 - `npm run db:migrate` met à jour la base habituelle et celles de tous les cabinets.
+- **Une démo** (de Pasport) : l'application Next.js affiche en haut le nombre de jours de démo restants, avec un bouton
+  **Acheter une licence** vers la boutique de Pasport. Après la démo, vous pouvez encore vous connecter et tout
+  consulter, mais le backend répond `403 demo-ended` à tout ce qui ajoute ou modifie, et l'application invite à acheter
+  une licence.

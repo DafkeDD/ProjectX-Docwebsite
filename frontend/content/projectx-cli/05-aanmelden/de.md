@@ -100,3 +100,7 @@ Wählen Sie eine Datenbank und die Anmeldung, dann erhält jede Praxis (Tenant) 
   App, oder zeigt zuerst den Bildschirm, um eine Demo anzufordern. Sind Sie trotzdem ohne Praxis angemeldet (z. B. als
   Superadmin), antwortet das Backend mit `403 no-license`, außer für `/api/auth` und `/api/health`.
 - `npm run db:migrate` aktualisiert die normale Datenbank und die aller Praxen.
+- **Eine Demo** (von Pasport): Die Next.js-App zeigt oben, wie viele Tage die Demo noch läuft, mit einer Schaltfläche
+  **Lizenz kaufen** zum Shop von Pasport. Nach der Demo können Sie sich noch anmelden und alles ansehen, aber das
+  Backend antwortet mit `403 demo-ended` auf alles, was etwas hinzufügt oder ändert, und die App bittet Sie, eine Lizenz
+  zu kaufen.

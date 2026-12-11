@@ -98,3 +98,6 @@ aanmelden de praktijken mee waarin je de app mag gebruiken, elk met de naam van 
   niet binnen, of toont het eerst het scherm om een demo aan te vragen. Ben je toch aangemeld zonder praktijk (bv. als
   superadmin), dan geeft de backend `403 no-license`, behalve voor `/api/auth` en `/api/health`.
 - `npm run db:migrate` werkt de gewone database én die van alle praktijken bij.
+- **Een demo** (van Pasport): de Next.js-app toont bovenaan hoeveel dagen de demo nog loopt, met een knop **Licentie
+  kopen** naar de winkel van Pasport. Na de demo kun je nog aanmelden en alles bekijken, maar geeft de backend
+  `403 demo-ended` op alles wat iets toevoegt of wijzigt, en zegt de app dat je een licentie moet kopen.
