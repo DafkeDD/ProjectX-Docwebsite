@@ -81,3 +81,17 @@ OIDC_AFTER_LOGIN=http://localhost:3000/
 De sessies staan in het geheugen van de backend: na een herstart meld je opnieuw aan, en dat gaat meteen, want Pasport
 onthoudt je 8 uur. Elke route heeft een test, met een nagebootste OIDC-server: login en register sturen door met PKCE,
 callback weigert een onbekende aanmelding, logout wist de sessie en `/api/auth/me` geeft zonder aanmelding 401.
+
+## Eén database per praktijk
+
+Kies je een database én aanmelden, dan krijgt elke praktijk (tenant) een eigen database. Pasport geeft bij het
+aanmelden de praktijken mee waarin je de app mag gebruiken, elk met de naam van haar database (bv. `kidicare_janssens`).
+
+- De eerste keer dat iemand van een praktijk de app gebruikt, maakt de backend haar database aan en voert hij de
+  migraties uit. Daarvoor mag de gebruiker van de app (`<naam>_app`) databases aanmaken, maar geen beheerder worden.
+- Tijdens een aanvraag werkt `db` vanzelf met de database van de praktijk van de aangemelde gebruiker. Je code blijft
+  dus gewoon `db.query(...)`.
+- Zit je in meer praktijken, dan werk je in de eerste. Wisselen kan met `POST /api/auth/tenant/:id`, en
+  `/api/auth/me` toont de huidige praktijk.
+- Zonder aanmelding (en in de tests) is het de gewone database uit `DATABASE_URL`, de naam die je in de wizard koos.
+- `npm run db:migrate` werkt de gewone database én die van alle praktijken bij.

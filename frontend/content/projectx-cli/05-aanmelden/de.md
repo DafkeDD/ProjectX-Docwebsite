@@ -82,3 +82,18 @@ Die Sitzungen liegen im Speicher des Backends: Nach einem Neustart melden Sie si
 Pasport merkt sich Sie 8 Stunden lang. Jede Route hat einen Test, mit einem nachgebildeten OIDC-Server: login und
 register leiten mit PKCE weiter, callback lehnt eine unbekannte Anmeldung ab, logout löscht die Sitzung und
 `/api/auth/me` liefert ohne Anmeldung 401.
+
+## Eine Datenbank pro Praxis
+
+Wählen Sie eine Datenbank und die Anmeldung, dann erhält jede Praxis (Tenant) eine eigene Datenbank. Bei der Anmeldung
+übergibt Pasport die Praxen, in denen Sie die App nutzen dürfen, jeweils mit dem Namen ihrer Datenbank
+(z. B. `kidicare_janssens`).
+
+- Wenn jemand aus einer Praxis die App zum ersten Mal nutzt, erstellt das Backend deren Datenbank und führt die
+  Migrationen aus. Dafür darf der Benutzer der App (`<name>_app`) Datenbanken anlegen, wird aber nie Administrator.
+- Während einer Anfrage arbeitet `db` automatisch mit der Datenbank der Praxis des angemeldeten Benutzers. Ihr Code
+  bleibt also einfach `db.query(...)`.
+- Gehören Sie zu mehreren Praxen, arbeiten Sie in der ersten. Wechseln Sie mit `POST /api/auth/tenant/:id`;
+  `/api/auth/me` zeigt die aktuelle Praxis.
+- Ohne Anmeldung (und in den Tests) ist es die normale Datenbank aus `DATABASE_URL`, der Name aus dem Assistenten.
+- `npm run db:migrate` aktualisiert die normale Datenbank und die aller Praxen.

@@ -84,3 +84,19 @@ Les sessions sont en mémoire dans le backend : après un redémarrage, vous vou
 se souvient de vous pendant 8 heures. Chaque route a un test, avec un serveur OIDC simulé : login et register redirigent
 avec PKCE, callback refuse une connexion inconnue, logout efface la session et `/api/auth/me` renvoie 401 sans
 connexion.
+
+## Une base de données par cabinet
+
+Si vous choisissez une base de données et la connexion, chaque cabinet (tenant) reçoit sa propre base de données. À la
+connexion, Pasport transmet les cabinets dans lesquels vous pouvez utiliser l'application, chacun avec le nom de sa base
+(p. ex. `kidicare_janssens`).
+
+- La première fois que quelqu'un d'un cabinet utilise l'application, le backend crée sa base et exécute les
+  migrations. Pour cela, l'utilisateur de l'application (`<nom>_app`) peut créer des bases, sans jamais devenir
+  administrateur.
+- Pendant une requête, `db` utilise automatiquement la base du cabinet de l'utilisateur connecté. Votre code reste
+  simplement `db.query(...)`.
+- Si vous faites partie de plusieurs cabinets, vous travaillez dans le premier. Changez avec
+  `POST /api/auth/tenant/:id` ; `/api/auth/me` montre le cabinet actuel.
+- Sans connexion (et dans les tests), c'est la base habituelle de `DATABASE_URL`, le nom choisi dans l'assistant.
+- `npm run db:migrate` met à jour la base habituelle et celles de tous les cabinets.

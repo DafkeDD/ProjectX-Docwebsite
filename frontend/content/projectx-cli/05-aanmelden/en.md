@@ -81,3 +81,17 @@ OIDC_AFTER_LOGIN=http://localhost:3000/
 Sessions live in the backend's memory: after a restart you sign in again, which is instant because Pasport remembers you
 for 8 hours. Every route has a test, with a simulated OIDC server: login and register redirect with PKCE, callback
 refuses an unknown sign-in, logout clears the session and `/api/auth/me` returns 401 without sign-in.
+
+## One database per practice
+
+If you choose a database and sign-in, every practice (tenant) gets its own database. When you sign in, Pasport passes
+along the practices in which you may use the app, each with the name of its database (e.g. `kidicare_janssens`).
+
+- The first time someone from a practice uses the app, the backend creates its database and runs the migrations. For
+  that, the app's user (`<name>_app`) may create databases, but never becomes an administrator.
+- During a request, `db` automatically uses the database of the signed-in user's practice. Your code simply stays
+  `db.query(...)`.
+- If you belong to several practices, you work in the first one. Switch with `POST /api/auth/tenant/:id`;
+  `/api/auth/me` shows the current practice.
+- Without sign-in (and in the tests) it is the regular database from `DATABASE_URL`, the name you chose in the wizard.
+- `npm run db:migrate` updates the regular database and those of all practices.
