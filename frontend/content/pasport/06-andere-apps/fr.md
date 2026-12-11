@@ -118,7 +118,7 @@ quelle app, combien de licences et le nom de la base de données.
   chaque app avec un prix, sous forme de carte avec sa description et le prix par licence (avec plusieurs tenants : un
   onglet par tenant). **Acheter des licences** (ou **Modifier le nombre**) ouvre une fenêtre : le nombre et
   éventuellement un code de réduction ; Pasport affiche tout de suite le coût (nombre x prix par licence, moins la
-  réduction). La page du tenant affiche **Licences** : combien il y en a, combien sont utilisées, la réduction et
+  réduction). La page du tenant affiche **Licences**, uniquement les apps pour lesquelles le tenant a des licences (aucune : un bouton vers Acheter des apps) : combien il y en a, combien sont utilisées, la réduction et
   (derrière l'icône en forme d'œil) le nom de la base de données (`<app>_<tenant>`, p. ex. `notities_praktijk_de_linde`).
   Seul quelqu'un qui a lu son eID peut acheter. Le paiement n'est pas encore prévu.
 - **Qui a accès.** Chaque membre du tenant reçoit l'app automatiquement, avec son rôle dans le tenant comme rôle dans

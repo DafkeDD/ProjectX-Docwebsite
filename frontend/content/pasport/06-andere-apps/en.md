@@ -108,7 +108,7 @@ how many licences and what the database is called.
 - **Buying apps.** An admin who may buy licences sees **Buy apps** in the menu: every app with a price, as a card with
   its description and price per seat (with more than one tenant: a tab per tenant). **Buy licences** (or **Change
   number**) opens a dialog: the number and optionally a discount code; Pasport shows the cost right away (number x price
-  per seat, minus the discount). The tenant's page has **Licences**: how many there are, how many are in use, the
+  per seat, minus the discount). The tenant's page has **Licences**, with only the apps the tenant has licences for (none yet: a button to Buy apps): how many there are, how many are in use, the
   discount and (behind the eye icon) the database name (`<app>_<tenant>`, e.g. `notities_praktijk_de_linde`). Only
   someone who has read their eID can buy. Payment is not built in yet.
 - **Who gets in.** Every member of the tenant gets the app automatically, with their tenant role as app role (`admin` or

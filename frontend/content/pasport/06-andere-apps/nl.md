@@ -110,7 +110,7 @@ licenties en hoe de database heet.
 - **Apps kopen.** Een beheerder die licenties mag kopen, ziet in het menu **Apps kopen**: elke app met een prijs, als
   kaart met de beschrijving en de prijs per stuk (met meer dan één tenant: een tabblad per tenant). **Licenties kopen**
   (of **Aantal wijzigen**) opent een venster: het aantal en eventueel een kortingscode; Pasport toont meteen wat het
-  kost (aantal x prijs per stuk, min de korting). Op de pagina van de tenant staat **Licenties**: hoeveel er zijn,
+  kost (aantal x prijs per stuk, min de korting). Op de pagina van de tenant staat **Licenties**, met alleen de apps waarvoor de tenant licenties heeft (nog geen: een knop naar Apps kopen): hoeveel er zijn,
   hoeveel in gebruik, de korting en (achter het oogje) de naam van de database (`<app>_<tenant>`, bv.
   `notities_praktijk_de_linde`). Kopen kan alleen wie zijn eID al ingelezen heeft. Betalen zit er nog niet in.
 - **Wie mag erin.** Elk lid van de tenant krijgt de app vanzelf, met zijn rol in de tenant als app-rol (`admin` of

@@ -116,7 +116,7 @@ App hat, wie viele Lizenzen und wie die Datenbank heißt.
 - **Apps kaufen.** Ein Administrator, der Lizenzen kaufen darf, sieht im Menü **Apps kaufen**: jede App mit einem
   Preis, als Karte mit Beschreibung und Preis pro Lizenz (bei mehreren Mandanten: ein Tab pro Mandant). **Lizenzen
   kaufen** (oder **Anzahl ändern**) öffnet ein Fenster: die Anzahl und optional ein Rabattcode; Pasport zeigt sofort die
-  Kosten (Anzahl x Preis pro Lizenz, abzüglich Rabatt). Die Seite des Mandanten zeigt **Lizenzen**: wie viele es gibt,
+  Kosten (Anzahl x Preis pro Lizenz, abzüglich Rabatt). Die Seite des Mandanten zeigt **Lizenzen**, nur mit den Apps, für die der Mandant Lizenzen hat (noch keine: eine Schaltfläche zu Apps kaufen): wie viele es gibt,
   wie viele genutzt werden, den Rabatt und (hinter dem Augensymbol) den Namen der Datenbank (`<app>_<tenant>`, z. B.
   `notities_praktijk_de_linde`). Kaufen kann nur, wer seine eID bereits eingelesen hat. Bezahlen ist noch nicht
   eingebaut.
