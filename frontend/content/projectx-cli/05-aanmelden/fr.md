@@ -99,4 +99,7 @@ connexion, Pasport transmet les cabinets dans lesquels vous pouvez utiliser l'ap
 - Si vous faites partie de plusieurs cabinets, vous travaillez dans le premier. Changez avec
   `POST /api/auth/tenant/:id` ; `/api/auth/me` montre le cabinet actuel.
 - Sans connexion (et dans les tests), c'est la base habituelle de `DATABASE_URL`, le nom choisi dans l'assistant.
+- Pasport ne transmet que les cabinets avec une licence (ou une démo en cours). Sans licence, Pasport ne vous laisse
+  pas entrer dans l'application, ou affiche d'abord l'écran pour demander une démo. Si vous êtes quand même connecté
+  sans cabinet (p. ex. en superadmin), le backend répond `403 no-license`, sauf pour `/api/auth` et `/api/health`.
 - `npm run db:migrate` met à jour la base habituelle et celles de tous les cabinets.

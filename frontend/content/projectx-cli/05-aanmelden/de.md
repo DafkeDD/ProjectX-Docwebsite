@@ -96,4 +96,7 @@ Wählen Sie eine Datenbank und die Anmeldung, dann erhält jede Praxis (Tenant) 
 - Gehören Sie zu mehreren Praxen, arbeiten Sie in der ersten. Wechseln Sie mit `POST /api/auth/tenant/:id`;
   `/api/auth/me` zeigt die aktuelle Praxis.
 - Ohne Anmeldung (und in den Tests) ist es die normale Datenbank aus `DATABASE_URL`, der Name aus dem Assistenten.
+- Pasport übergibt nur Praxen mit einer Lizenz (oder einer laufenden Demo). Ohne Lizenz lässt Pasport Sie nicht in die
+  App, oder zeigt zuerst den Bildschirm, um eine Demo anzufordern. Sind Sie trotzdem ohne Praxis angemeldet (z. B. als
+  Superadmin), antwortet das Backend mit `403 no-license`, außer für `/api/auth` und `/api/health`.
 - `npm run db:migrate` aktualisiert die normale Datenbank und die aller Praxen.

@@ -94,4 +94,7 @@ aanmelden de praktijken mee waarin je de app mag gebruiken, elk met de naam van 
 - Zit je in meer praktijken, dan werk je in de eerste. Wisselen kan met `POST /api/auth/tenant/:id`, en
   `/api/auth/me` toont de huidige praktijk.
 - Zonder aanmelding (en in de tests) is het de gewone database uit `DATABASE_URL`, de naam die je in de wizard koos.
+- Pasport geeft alleen praktijken mee met een licentie (of een lopende demo). Zonder licentie laat Pasport je de app
+  niet binnen, of toont het eerst het scherm om een demo aan te vragen. Ben je toch aangemeld zonder praktijk (bv. als
+  superadmin), dan geeft de backend `403 no-license`, behalve voor `/api/auth` en `/api/health`.
 - `npm run db:migrate` werkt de gewone database én die van alle praktijken bij.

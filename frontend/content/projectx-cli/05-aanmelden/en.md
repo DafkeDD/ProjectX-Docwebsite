@@ -94,4 +94,7 @@ along the practices in which you may use the app, each with the name of its data
 - If you belong to several practices, you work in the first one. Switch with `POST /api/auth/tenant/:id`;
   `/api/auth/me` shows the current practice.
 - Without sign-in (and in the tests) it is the regular database from `DATABASE_URL`, the name you chose in the wizard.
+- Pasport only passes practices with a licence (or a running demo). Without a licence Pasport does not let you into
+  the app, or first shows the screen to request a demo. If you are signed in without a practice anyway (e.g. as
+  superadmin), the backend answers `403 no-license`, except for `/api/auth` and `/api/health`.
 - `npm run db:migrate` updates the regular database and those of all practices.
