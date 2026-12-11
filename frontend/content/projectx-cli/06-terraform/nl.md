@@ -1,16 +1,19 @@
 ---
-title: Terraform (Docker)
-description: Laat de CLI een Terraform-script maken voor Docker, Google Cloud of AWS, met je frontend, backend en database.
+title: Terraform
+description: Laat de CLI een Terraform-script maken voor Docker, Google Cloud, AWS of Azure, met je frontend, backend en database.
 ---
 
 ## De vraag
 
 Na de vragen over de backend, de database en het aanmelden vraagt de CLI:
 
-> Wil je een Terraform-script (Docker) aanmaken?
+> Waar wil je deployen (Terraform)?
 
-- **Ja**: de CLI maakt een map `terraform/` in je project
-- **Nee**: geen Terraform
+- **Docker**: op je pc of een eigen server (zie hieronder)
+- **Google Cloud**, **AWS** of **Azure**: in de cloud (zie verderop)
+- **Niet**: geen Terraform (dat kan later nog met `projectx terraform`)
+
+Bij elk doel maakt de CLI een map `terraform/` in je project.
 
 ## Een skelet dat zichzelf aanvult
 
@@ -66,6 +69,7 @@ Wil je niet (meer) naar Docker, maar naar de cloud? Voer in de projectmap uit:
 ```bash
 projectx terraform google
 projectx terraform aws
+projectx terraform azure
 projectx terraform docker
 ```
 
@@ -79,6 +83,7 @@ onderaan staan en komen terug als je terugwisselt.
 | `docker` | containers op je pc of een server | PostgreSQL in een container | lokaal |
 | `google` | Cloud Run | Cloud SQL (PostgreSQL) | Artifact Registry |
 | `aws` | App Runner | RDS (PostgreSQL), niet publiek | ECR |
+| `azure` | Container Apps | PostgreSQL Flexible Server | Container Registry |
 
 De images worden altijd met Docker op je pc gebouwd en daarna naar de cloud gepusht. Elke dienst krijgt een
 https-adres van de cloud.
@@ -88,6 +93,8 @@ https-adres van de cloud.
 - **AWS**: meld je één keer aan met `aws configure` (of `aws sso login`). Met een backend kent App Runner het adres van
   de frontend pas na de eerste `terraform apply`: zet dat adres als `frontend_url` in `terraform.tfvars` en voer
   `terraform apply` nog eens uit.
+- **Azure**: meld je één keer aan met `az login` en vul in `terraform.tfvars` het id van je abonnement in
+  (`azure_subscription`, zie `az account show`).
 
 Staat er nog iets uitgerold met het oude doel (`terraform.tfstate`), dan vraagt de CLI eerst of je wilt omzetten. Wat
 daar draait, ruim je best eerst op met `terraform destroy`. Na het omzetten voer je opnieuw `terraform init` uit.

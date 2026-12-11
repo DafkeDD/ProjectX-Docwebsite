@@ -1,16 +1,19 @@
 ---
-title: Terraform (Docker)
-description: Let the CLI create a Terraform script for Docker, Google Cloud or AWS, with your frontend, backend and database.
+title: Terraform
+description: Let the CLI create a Terraform script for Docker, Google Cloud, AWS or Azure, with your frontend, backend and database.
 ---
 
 ## The question
 
 After the questions about the backend, the database and sign-in, the CLI asks:
 
-> Wil je een Terraform-script (Docker) aanmaken?
+> Waar wil je deployen (Terraform)? (Where do you want to deploy?)
 
-- **Yes** (Ja): the CLI creates a `terraform/` folder in your project
-- **No** (Nee): no Terraform
+- **Docker**: on your PC or your own server (see below)
+- **Google Cloud**, **AWS** or **Azure**: in the cloud (see further down)
+- **Niet** (no): no Terraform (you can still add it later with `projectx terraform`)
+
+For each target the CLI creates a `terraform/` folder in your project.
 
 ## A skeleton that fills itself in
 
@@ -66,6 +69,7 @@ Want to deploy to the cloud instead of Docker? Run this in the project folder:
 ```bash
 projectx terraform google
 projectx terraform aws
+projectx terraform azure
 projectx terraform docker
 ```
 
@@ -79,6 +83,7 @@ and come back when you switch back.
 | `docker` | containers on your PC or a server | PostgreSQL in a container | local |
 | `google` | Cloud Run | Cloud SQL (PostgreSQL) | Artifact Registry |
 | `aws` | App Runner | RDS (PostgreSQL), not public | ECR |
+| `azure` | Container Apps | PostgreSQL Flexible Server | Container Registry |
 
 The images are always built with Docker on your PC and then pushed to the cloud. Each service gets an https address
 from the cloud.
@@ -88,6 +93,8 @@ from the cloud.
 - **AWS**: sign in once with `aws configure` (or `aws sso login`). With a backend, App Runner only knows the frontend
   address after the first `terraform apply`: set that address as `frontend_url` in `terraform.tfvars` and run
   `terraform apply` again.
+- **Azure**: sign in once with `az login` and fill in your subscription id in `terraform.tfvars`
+  (`azure_subscription`, see `az account show`).
 
 If something is still deployed with the old target (`terraform.tfstate`), the CLI first asks whether you want to switch.
 Best clean that up first with `terraform destroy`. After switching, run `terraform init` again.

@@ -1,16 +1,19 @@
 ---
-title: Terraform (Docker)
-description: Laissez le CLI créer un script Terraform pour Docker, Google Cloud ou AWS, avec votre frontend, votre backend et votre base de données.
+title: Terraform
+description: Laissez le CLI créer un script Terraform pour Docker, Google Cloud, AWS ou Azure, avec votre frontend, votre backend et votre base de données.
 ---
 
 ## La question
 
 Après les questions sur le backend, la base de données et la connexion, le CLI demande :
 
-> Wil je een Terraform-script (Docker) aanmaken?
+> Waar wil je deployen (Terraform)? (Où voulez-vous déployer ?)
 
-- **Oui** (Ja) : le CLI crée un dossier `terraform/` dans votre projet
-- **Non** (Nee) : pas de Terraform
+- **Docker** : sur votre PC ou votre propre serveur (voir ci-dessous)
+- **Google Cloud**, **AWS** ou **Azure** : dans le cloud (voir plus bas)
+- **Niet** (non) : pas de Terraform (vous pouvez l'ajouter plus tard avec `projectx terraform`)
+
+Pour chaque cible, le CLI crée un dossier `terraform/` dans votre projet.
 
 ## Un squelette qui se complète tout seul
 
@@ -66,6 +69,7 @@ Vous voulez déployer dans le cloud plutôt que dans Docker ? Lancez ceci dans l
 ```bash
 projectx terraform google
 projectx terraform aws
+projectx terraform azure
 projectx terraform docker
 ```
 
@@ -79,6 +83,7 @@ n'utilise pas restent en bas en commentaire et reviennent quand vous revenez.
 | `docker` | conteneurs sur votre PC ou un serveur | PostgreSQL dans un conteneur | en local |
 | `google` | Cloud Run | Cloud SQL (PostgreSQL) | Artifact Registry |
 | `aws` | App Runner | RDS (PostgreSQL), non public | ECR |
+| `azure` | Container Apps | PostgreSQL Flexible Server | Container Registry |
 
 Les images sont toujours construites avec Docker sur votre PC, puis poussées vers le cloud. Chaque service reçoit une
 adresse https du cloud.
@@ -88,6 +93,8 @@ adresse https du cloud.
 - **AWS** : connectez-vous une fois avec `aws configure` (ou `aws sso login`). Avec un backend, App Runner ne connaît
   l'adresse du frontend qu'après le premier `terraform apply` : mettez cette adresse dans `frontend_url` dans
   `terraform.tfvars` et relancez `terraform apply`.
+- **Azure** : connectez-vous une fois avec `az login` et indiquez l'id de votre abonnement dans `terraform.tfvars`
+  (`azure_subscription`, voir `az account show`).
 
 Si quelque chose est encore déployé avec l'ancienne cible (`terraform.tfstate`), le CLI demande d'abord si vous voulez
 changer. Nettoyez-le de préférence d'abord avec `terraform destroy`. Après le changement, relancez `terraform init`.

@@ -31,7 +31,7 @@ Le CLI vous pose ces questions :
 4. **Backend** : NestJS, Node.js avec Express ou pas de backend (voir [Backend](/projectx-cli/backend))
 5. **Base de données** : avec un backend PostgreSQL ou aucune, dans Docker ou en local, et le nom de la base de données
    (voir [Base de données](/projectx-cli/database))
-6. **Terraform** : un script qui place tout dans des conteneurs Docker, ou non (voir [Terraform](/projectx-cli/terraform))
+6. **Terraform** : où vous voulez déployer (Docker, Google Cloud, AWS ou Azure), ou non (voir [Terraform](/projectx-cli/terraform))
 7. **Push** : vers GitHub ou non, et pour GitHub le nom du dépôt (voir [Pousser vers GitHub](/projectx-cli/github))
 
 Le CLI installe ensuite tout en une fois, avec une seule barre de progression. Si vous avez choisi GitHub, il demande à
