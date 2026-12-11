@@ -103,14 +103,14 @@ they are in with which role. Every action asks for confirmation first:
 Every app is multitenant: each tenant has its own database, per app. Pasport keeps track of which tenant has which app,
 how many licences and what the database is called.
 
-- **Setting a price.** Under **Apps** a superadmin clicks **Price**: a price per seat (e.g. `12.50`) and a short
+- **Setting a price.** Under **Apps** a superadmin clicks **Price**: a price per licence per month, excl. VAT (e.g. `12.50`) and a short
   description. Without a price the app is free and anyone may use it, without a licence.
 - **Buying apps.** An admin who may buy licences sees **Buy apps** in the menu: every app with a price, as a card with
   its description and price per seat (with more than one tenant: a tab per tenant). **Buy licences** (or **Change
-  number**) opens a dialog: the number and optionally a discount code; Pasport shows the cost right away (number x price
-  per seat, minus the discount). The tenant's page has **Licences**, with only the apps the tenant has licences for (none yet: a button to Buy apps): how many there are, how many are in use, the
+  number**) opens a dialog: the number and optionally a discount code; monthly or yearly, and Pasport shows the cost right away: the
+  amount excl. VAT, the VAT (21%), the total, and until when the licence then runs. The tenant's page has **Licences**, with only the apps the tenant has licences for (none yet: a button to Buy apps): how many there are, how many are in use, the
   discount and (behind the eye icon) the database name (`<app>_<tenant>`, e.g. `notities_praktijk_de_linde`). Only
-  someone who has read their eID can buy. Payment is not built in yet.
+  someone who has read their eID can buy. Paying goes through the payment page (see [Billing](#billing)).
 - **Who gets in.** Every member of the tenant gets the app automatically, with their tenant role as app role (`admin` or
   `user`), while there are licences: first members first. Anyone without a licence (who is not a superadmin) gets
   `access_denied` when signing in.
@@ -129,6 +129,36 @@ The app receives the user's tenants in the `tenants` claim, in the ID token and 
 ```
 
 The app then opens the tenant's database (and creates it if it does not exist yet).
+
+## Billing
+
+The menu has **Billing**, for a tenant admin (and a superadmin). Per tenant:
+
+- **Invoice details.** The name, the company number (required, checked), the VAT number (optional: a practice that
+  only provides exempt care isn't VAT registered), the address and the email address for invoices. A VAT number is
+  checked with VIES (the European list of VAT numbers). Pasport also looks up whether the practice is on Peppol. You
+  can only buy once these details are filled in; only an admin who may buy licences can change them.
+- **My licences.** Every app with the number of licences, monthly or yearly, and the end date (or the demo). **Renew
+  or change** opens the buy dialog.
+- **Invoices.** Every invoice with its number (`2026-0001`, per year without gaps), the amount (and excl. VAT), how it
+  was sent, and the invoice as a **pdf** and as **UBL** (for accounting software).
+
+**Buying.** All prices are excl. VAT. You buy for a month or a year: a new licence runs from now, renewing adds a
+period to the end date, extra licences cost the price per day until the end date, and fewer licences take effect right
+away at no cost (no refund). **Pay** opens the payment page (Bancontact, with a QR code). If it costs nothing (price 0
+or a 100% discount), it's paid straight away. After payment Pasport applies the licence and creates the invoice.
+
+**Sending the invoice.** If the practice is on Peppol, the invoice goes via Peppol to its accounting software (UBL,
+Peppol BIS Billing 3.0), with the pdf also by email. Otherwise by email, with the pdf and the UBL file.
+
+**My company (seller).** A superadmin fills in their own company details under **Billing** › **My company**: name,
+company number, VAT number (required, checked with VIES), address, email and bank account (IBAN). Without them nobody
+can buy. All invoices are listed below.
+
+> **Not real yet.** Payment is simulated: the payment page has a **Pay (test)** button and nothing is charged. In
+> production you can only buy what costs nothing until a payment provider (e.g. Mollie) is connected. Sending via
+> Peppol is also simulated until a Peppol Access Point is chosen: the lookup does work for real, and the UBL is really
+> created. Since 1 January 2026 e-invoices via Peppol are mandatory between Belgian businesses.
 
 ## A demo
 

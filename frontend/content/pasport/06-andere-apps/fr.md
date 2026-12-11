@@ -112,15 +112,15 @@ confirmation :
 Chaque app est multitenant : chaque tenant a sa propre base de données, par app. Pasport garde la trace de quel tenant a
 quelle app, combien de licences et le nom de la base de données.
 
-- **Fixer un prix.** Dans **Apps**, un superadmin clique sur **Prix** : un prix par licence (p. ex. `12,50`) et une
+- **Fixer un prix.** Dans **Apps**, un superadmin clique sur **Prix** : un prix par licence par mois, HTVA (p. ex. `12,50`) et une
   courte description. Sans prix, l'app est gratuite et tout le monde peut l'utiliser, sans licence.
 - **Acheter des apps.** Un administrateur autorisé à acheter des licences voit **Acheter des apps** dans le menu :
   chaque app avec un prix, sous forme de carte avec sa description et le prix par licence (avec plusieurs tenants : un
   onglet par tenant). **Acheter des licences** (ou **Modifier le nombre**) ouvre une fenêtre : le nombre et
-  éventuellement un code de réduction ; Pasport affiche tout de suite le coût (nombre x prix par licence, moins la
-  réduction). La page du tenant affiche **Licences**, uniquement les apps pour lesquelles le tenant a des licences (aucune : un bouton vers Acheter des apps) : combien il y en a, combien sont utilisées, la réduction et
+  éventuellement un code de réduction ; mensuel ou annuel, et Pasport affiche tout de suite le coût : le
+  montant HTVA, la TVA (21 %), le total, et jusqu'à quand la licence court alors. La page du tenant affiche **Licences**, uniquement les apps pour lesquelles le tenant a des licences (aucune : un bouton vers Acheter des apps) : combien il y en a, combien sont utilisées, la réduction et
   (derrière l'icône en forme d'œil) le nom de la base de données (`<app>_<tenant>`, p. ex. `notities_praktijk_de_linde`).
-  Seul quelqu'un qui a lu son eID peut acheter. Le paiement n'est pas encore prévu.
+  Seul quelqu'un qui a lu son eID peut acheter. Le paiement passe par la page de paiement (voir [Facturation](#facturation)).
 - **Qui a accès.** Chaque membre du tenant reçoit l'app automatiquement, avec son rôle dans le tenant comme rôle dans
   l'app (`admin` ou `user`), tant qu'il y a des licences : les premiers membres d'abord. Sans licence (et sans être
   superadmin), la connexion donne `access_denied`.
@@ -140,6 +140,39 @@ L'app reçoit les tenants de l'utilisateur dans la claim `tenants`, dans le jeto
 ```
 
 L'app ouvre alors la base de données du tenant (et la crée si elle n'existe pas encore).
+
+## Facturation
+
+Le menu contient **Facturation**, pour un administrateur de tenant (et un superadmin). Pour chaque tenant :
+
+- **Données de facturation.** Le nom, le numéro d'entreprise (obligatoire, vérifié), le numéro de TVA (facultatif : un
+  cabinet qui ne fournit que des soins exonérés n'est pas assujetti à la TVA), l'adresse et l'adresse e-mail pour les
+  factures. Un numéro de TVA est vérifié auprès de VIES (la liste européenne des numéros de TVA). Pasport vérifie aussi
+  si le cabinet est sur Peppol. L'achat n'est possible qu'une fois ces données remplies ; seul un administrateur
+  autorisé à acheter des licences peut les modifier.
+- **Mes licences.** Chaque app avec le nombre de licences, mensuel ou annuel, et la date de fin (ou la démo).
+  **Prolonger ou modifier** ouvre la fenêtre d'achat.
+- **Factures.** Chaque facture avec son numéro (`2026-0001`, par année sans trous), le montant (et HTVA), comment elle a
+  été envoyée, et la facture en **pdf** et en **UBL** (pour un logiciel comptable).
+
+**Acheter.** Tous les prix sont HTVA. On achète pour un mois ou un an : une nouvelle licence court à partir de
+maintenant, une prolongation ajoute une période à la date de fin, des licences supplémentaires coûtent le prix par jour
+jusqu'à la date de fin, et moins de licences s'applique immédiatement et sans frais (pas de remboursement). **Payer**
+ouvre la page de paiement (Bancontact, avec un code QR). Si cela ne coûte rien (prix 0 ou réduction de 100 %), c'est
+payé tout de suite. Après le paiement, Pasport applique la licence et établit la facture.
+
+**Envoyer la facture.** Si le cabinet est sur Peppol, la facture passe par Peppol vers son logiciel comptable (UBL,
+Peppol BIS Billing 3.0), avec le pdf aussi par e-mail. Sinon par e-mail, avec le pdf et le fichier UBL.
+
+**Mon entreprise (vendeur).** Un superadmin remplit les données de sa propre entreprise dans **Facturation** › **Mon
+entreprise** : nom, numéro d'entreprise, numéro de TVA (obligatoire, vérifié auprès de VIES), adresse, e-mail et numéro
+de compte (IBAN). Sans elles, personne ne peut acheter. Toutes les factures sont listées en dessous.
+
+> **Pas encore réel.** Le paiement est simulé : la page de paiement a un bouton **Payer (test)** et rien n'est facturé.
+> En production, on ne peut acheter que ce qui ne coûte rien tant qu'aucun prestataire de paiement (p. ex. Mollie)
+> n'est connecté. L'envoi via Peppol est aussi simulé tant qu'aucun Peppol Access Point n'est choisi : la recherche
+> fonctionne réellement, et l'UBL est réellement créé. Depuis le 1er janvier 2026, les factures électroniques via
+> Peppol sont obligatoires entre entreprises belges.
 
 ## Une démo
 

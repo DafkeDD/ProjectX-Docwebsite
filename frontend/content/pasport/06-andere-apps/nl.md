@@ -105,14 +105,14 @@ in welke tenants hij zit met welke rol. Elke actie vraagt eerst een bevestiging:
 Elke app is multitenant: per tenant een eigen database, per app. Pasport houdt bij welke tenant welke app heeft, hoeveel
 licenties en hoe de database heet.
 
-- **Een prijs geven.** Bij **Apps** klikt een superadmin op **Prijs**: een prijs per stuk (bv. `12,50`) en een korte
+- **Een prijs geven.** Bij **Apps** klikt een superadmin op **Prijs**: een prijs per licentie per maand, excl. btw (bv. `12,50`) en een korte
   beschrijving. Zonder prijs is de app gratis en mag iedereen erin, zonder licentie.
 - **Apps kopen.** Een beheerder die licenties mag kopen, ziet in het menu **Apps kopen**: elke app met een prijs, als
   kaart met de beschrijving en de prijs per stuk (met meer dan één tenant: een tabblad per tenant). **Licenties kopen**
-  (of **Aantal wijzigen**) opent een venster: het aantal en eventueel een kortingscode; Pasport toont meteen wat het
-  kost (aantal x prijs per stuk, min de korting). Op de pagina van de tenant staat **Licenties**, met alleen de apps waarvoor de tenant licenties heeft (nog geen: een knop naar Apps kopen): hoeveel er zijn,
+  (of **Aantal wijzigen**) opent een venster: het aantal en eventueel een kortingscode; per maand of per jaar, en Pasport toont meteen wat het kost: het
+  bedrag excl. btw, de btw (21%), het totaal, en tot wanneer de licentie dan loopt. Op de pagina van de tenant staat **Licenties**, met alleen de apps waarvoor de tenant licenties heeft (nog geen: een knop naar Apps kopen): hoeveel er zijn,
   hoeveel in gebruik, de korting en (achter het oogje) de naam van de database (`<app>_<tenant>`, bv.
-  `notities_praktijk_de_linde`). Kopen kan alleen wie zijn eID al ingelezen heeft. Betalen zit er nog niet in.
+  `notities_praktijk_de_linde`). Kopen kan alleen wie zijn eID al ingelezen heeft. Betalen gaat via de betaalpagina (zie [Facturatie](#facturatie)).
 - **Wie mag erin.** Elk lid van de tenant krijgt de app vanzelf, met zijn rol in de tenant als app-rol (`admin` of
   `user`), zolang er licenties zijn: de eerste leden eerst. Wie geen licentie heeft (en geen superadmin is), krijgt bij
   het aanmelden `access_denied`.
@@ -132,6 +132,37 @@ De app krijgt de tenants van de gebruiker mee in de claim `tenants`, in het ID-t
 ```
 
 De app opent dan de database van de tenant (en maakt hem aan als hij nog niet bestaat).
+
+## Facturatie
+
+In het menu staat **Facturatie**, voor een beheerder van een tenant (en een superadmin). Per tenant:
+
+- **Gegevens voor de factuur.** De naam, het ondernemingsnummer (verplicht, nagekeken), het btw-nummer (optioneel: een
+  praktijk met alleen vrijgestelde zorg is niet btw-plichtig), het adres en het e-mailadres voor facturen. Een
+  btw-nummer wordt nagekeken bij VIES (de Europese lijst van btw-nummers). Pasport kijkt ook of de praktijk op Peppol
+  staat. Kopen kan pas als deze gegevens er zijn; alleen een beheerder die licenties mag kopen, kan ze wijzigen.
+- **Mijn licenties.** Elke app met het aantal, per maand of per jaar, en de einddatum (of de demo). **Verlengen of
+  wijzigen** opent het koopvenster.
+- **Facturen.** Elke factuur met haar nummer (`2026-0001`, per jaar zonder gaten), het bedrag (en excl. btw), hoe ze
+  verstuurd is, en de factuur als **pdf** en als **UBL** (voor een boekhoudprogramma).
+
+**Kopen.** Alle prijzen zijn excl. btw. Kopen kan voor een maand of een jaar: een nieuwe licentie loopt vanaf nu,
+verlengen telt een periode bij de einddatum, extra licenties kosten de prijs per dag tot de einddatum, en minder
+licenties gaat meteen en gratis (zonder terugbetaling). **Betalen** opent de betaalpagina (Bancontact, met een
+QR-code). Kost het niets (prijs 0 of 100% korting), dan is het meteen betaald. Na de betaling past Pasport de licentie
+toe en maakt de factuur.
+
+**De factuur versturen.** Staat de praktijk op Peppol, dan gaat de factuur via Peppol naar haar boekhoudprogramma (UBL,
+Peppol BIS Billing 3.0), met de pdf ook per mail. Anders per mail, met de pdf en het UBL-bestand.
+
+**Mijn bedrijf (verkoper).** Een superadmin vult bij **Facturatie** › **Mijn bedrijf** zijn eigen bedrijfsgegevens in:
+naam, ondernemingsnummer, btw-nummer (verplicht, nagekeken bij VIES), adres, e-mail en rekeningnummer (IBAN). Zonder
+kan niemand kopen. Daaronder staan alle facturen.
+
+> **Nog niet echt.** De betaling is nagebootst: de betaalpagina heeft een knop **Betalen (test)** en er wordt niets
+> aangerekend. In productie kan je zo alleen kopen wat niets kost, tot er een betaalprovider (bv. Mollie) gekoppeld is.
+> Ook het versturen via Peppol is nagebootst tot er een Peppol Access Point gekozen is: het opzoeken werkt wel echt,
+> en de UBL wordt echt gemaakt. Sinds 1 januari 2026 zijn e-facturen via Peppol verplicht tussen Belgische bedrijven.
 
 ## Een demo
 

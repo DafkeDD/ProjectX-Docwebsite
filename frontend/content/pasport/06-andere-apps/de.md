@@ -111,15 +111,15 @@ Sitzungen offen sind und in welchen Mandanten er mit welcher Rolle ist. Jede Akt
 Jede App ist mandantenfähig: Jeder Mandant hat eine eigene Datenbank, pro App. Pasport hält fest, welcher Mandant welche
 App hat, wie viele Lizenzen und wie die Datenbank heißt.
 
-- **Einen Preis festlegen.** Unter **Apps** klickt ein Superadmin auf **Preis**: ein Preis pro Lizenz (z. B. `12,50`)
+- **Einen Preis festlegen.** Unter **Apps** klickt ein Superadmin auf **Preis**: ein Preis pro Lizenz pro Monat, exkl. MwSt. (z. B. `12,50`)
   und eine kurze Beschreibung. Ohne Preis ist die App kostenlos und jeder darf sie nutzen, ohne Lizenz.
 - **Apps kaufen.** Ein Administrator, der Lizenzen kaufen darf, sieht im Menü **Apps kaufen**: jede App mit einem
   Preis, als Karte mit Beschreibung und Preis pro Lizenz (bei mehreren Mandanten: ein Tab pro Mandant). **Lizenzen
-  kaufen** (oder **Anzahl ändern**) öffnet ein Fenster: die Anzahl und optional ein Rabattcode; Pasport zeigt sofort die
-  Kosten (Anzahl x Preis pro Lizenz, abzüglich Rabatt). Die Seite des Mandanten zeigt **Lizenzen**, nur mit den Apps, für die der Mandant Lizenzen hat (noch keine: eine Schaltfläche zu Apps kaufen): wie viele es gibt,
+  kaufen** (oder **Anzahl ändern**) öffnet ein Fenster: die Anzahl und optional ein Rabattcode; monatlich oder jährlich, und Pasport zeigt
+  sofort die Kosten: den Betrag exkl. MwSt., die MwSt. (21 %), den Gesamtbetrag und bis wann die Lizenz dann läuft. Die Seite des Mandanten zeigt **Lizenzen**, nur mit den Apps, für die der Mandant Lizenzen hat (noch keine: eine Schaltfläche zu Apps kaufen): wie viele es gibt,
   wie viele genutzt werden, den Rabatt und (hinter dem Augensymbol) den Namen der Datenbank (`<app>_<tenant>`, z. B.
-  `notities_praktijk_de_linde`). Kaufen kann nur, wer seine eID bereits eingelesen hat. Bezahlen ist noch nicht
-  eingebaut.
+  `notities_praktijk_de_linde`). Kaufen kann nur, wer seine eID bereits eingelesen hat. Bezahlt wird über die
+  Zahlungsseite (siehe [Abrechnung](#abrechnung)).
 - **Wer Zugang hat.** Jedes Mitglied des Mandanten erhält die App automatisch, mit seiner Rolle im Mandanten als
   App-Rolle (`admin` oder `user`), solange es Lizenzen gibt: die ersten Mitglieder zuerst. Wer keine Lizenz hat (und
   kein Superadmin ist), erhält bei der Anmeldung `access_denied`.
@@ -140,6 +140,39 @@ Die App erhält die Mandanten des Benutzers in der Claim `tenants`, im ID-Token 
 ```
 
 Die App öffnet dann die Datenbank des Mandanten (und legt sie an, wenn es sie noch nicht gibt).
+
+## Abrechnung
+
+Im Menü steht **Abrechnung**, für einen Administrator eines Mandanten (und einen Superadmin). Pro Mandant:
+
+- **Rechnungsdaten.** Der Name, die Unternehmensnummer (Pflicht, geprüft), die USt-IdNr. (optional: Eine Praxis, die
+  nur befreite Pflegeleistungen erbringt, ist nicht mehrwertsteuerpflichtig), die Adresse und die E-Mail-Adresse für
+  Rechnungen. Eine USt-IdNr. wird bei VIES geprüft (dem europäischen Verzeichnis der USt-IdNrn.). Pasport prüft auch, ob
+  die Praxis auf Peppol ist. Kaufen ist erst möglich, wenn diese Daten ausgefüllt sind; nur ein Administrator, der
+  Lizenzen kaufen darf, kann sie ändern.
+- **Meine Lizenzen.** Jede App mit der Anzahl, monatlich oder jährlich, und dem Enddatum (oder der Demo).
+  **Verlängern oder ändern** öffnet das Kauffenster.
+- **Rechnungen.** Jede Rechnung mit ihrer Nummer (`2026-0001`, pro Jahr lückenlos), dem Betrag (auch exkl. MwSt.),
+  wie sie versendet wurde, und die Rechnung als **PDF** und als **UBL** (für eine Buchhaltungssoftware).
+
+**Kaufen.** Alle Preise sind exkl. MwSt. Sie kaufen für einen Monat oder ein Jahr: Eine neue Lizenz läuft ab jetzt,
+Verlängern fügt dem Enddatum einen Zeitraum hinzu, zusätzliche Lizenzen kosten den Preis pro Tag bis zum Enddatum, und
+weniger Lizenzen gelten sofort und kostenlos (keine Erstattung). **Bezahlen** öffnet die Zahlungsseite (Bancontact, mit
+einem QR-Code). Kostet es nichts (Preis 0 oder 100 % Rabatt), ist es sofort bezahlt. Nach der Zahlung wendet Pasport die
+Lizenz an und erstellt die Rechnung.
+
+**Die Rechnung versenden.** Ist die Praxis auf Peppol, geht die Rechnung über Peppol an ihre Buchhaltungssoftware (UBL,
+Peppol BIS Billing 3.0), mit dem PDF auch per E-Mail. Sonst per E-Mail, mit dem PDF und der UBL-Datei.
+
+**Mein Unternehmen (Verkäufer).** Ein Superadmin füllt unter **Abrechnung** › **Mein Unternehmen** die Daten seines
+eigenen Unternehmens aus: Name, Unternehmensnummer, USt-IdNr. (Pflicht, bei VIES geprüft), Adresse, E-Mail und
+Kontonummer (IBAN). Ohne sie kann niemand kaufen. Darunter stehen alle Rechnungen.
+
+> **Noch nicht echt.** Die Zahlung ist simuliert: Die Zahlungsseite hat eine Schaltfläche **Bezahlen (Test)**, und es
+> wird nichts berechnet. In Produktion können Sie so nur kaufen, was nichts kostet, bis ein Zahlungsanbieter (z. B.
+> Mollie) verbunden ist. Auch das Versenden über Peppol ist simuliert, bis ein Peppol Access Point gewählt ist: Die
+> Abfrage funktioniert wirklich, und die UBL wird wirklich erstellt. Seit dem 1. Januar 2026 sind E-Rechnungen über
+> Peppol zwischen belgischen Unternehmen Pflicht.
 
 ## Eine Demo
 
