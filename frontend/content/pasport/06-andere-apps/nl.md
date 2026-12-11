@@ -40,7 +40,7 @@ hou je alleen de iconen over; je browser onthoudt dat. Zo koppel je een app:
 
 1. Klik op **Nieuwe koppelcode** (bij Koppelcodes of Apps). Vul in de popup eventueel de naam van de app in en klik op
    **Koppelcode maken**. Je ziet de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`) maar één keer, met het adres van de inlogserver
-   erbij; met **Kopiëren** zet je hem op het klembord. Hij is 24 uur geldig. **Nieuwe code maken** maakt er meteen nog
+   erbij; met het kopieericoon zet je hem op het klembord. Hij is 24 uur geldig. **Nieuwe code maken** maakt er meteen nog
    een, **Klaar** sluit de popup.
 2. Geef de code aan de app. De ProjectX CLI vraagt hem bij **Aansluiten op een OIDC-server**; een andere app stuurt hem
    zelf naar `POST /oidc/register`:
@@ -76,6 +76,30 @@ de lijst met accounts ziet alleen een superadmin.
 Uitnodigen en een tenant aanmaken kan alleen wie zijn eID al ingelezen heeft. Eén e-mailadres kan in meerdere tenants
 uitgenodigd worden; een nieuwe uitnodiging vervangt alleen een oudere voor dezelfde tenant.
 
+## Leden, rollen en wie licenties mag kopen
+
+Op de pagina van een tenant beheert een beheerder zijn leden. Bij elk lid kiest hij de rol, **Beheerder** of
+**Gebruiker**, en met de schakelaar **Mag kopen** of een beheerder licenties mag kopen. Alleen een beheerder die het mag,
+ziet **Apps kopen** en de knoppen om licenties te kopen; de backend weigert het voor iedereen anders (`403 not-buyer`).
+De eerste beheerder van een tenant mag het meteen; wie later beheerder wordt, mag het pas als een beheerder het aanzet.
+Wie gebruiker wordt, mag niet meer kopen. Een tenant houdt altijd minstens één beheerder (`409 last-admin`) en minstens
+één beheerder die mag kopen (`409 last-buyer`). Een superadmin mag altijd kopen. Onder de naam rechtsboven staat
+**Superadmin**, **Beheerder** of **Gebruiker**.
+
+## Gebruikers beheren (superadmin)
+
+Bij **Gebruikers** klikt een superadmin op een naam. De pagina van die gebruiker toont of de eID ingelezen is (en
+wanneer), of 2FA aan staat, of het e-mailadres bevestigd is, wanneer hij laatst aanmeldde, hoeveel sessies open staan, en
+in welke tenants hij zit met welke rol. Elke actie vraagt eerst een bevestiging:
+
+- **Wachtwoord resetten:** een mail met een link om een nieuw wachtwoord te kiezen (1 uur geldig), zoals bij Wachtwoord
+  vergeten.
+- **2FA resetten:** voor wie zijn authenticator-app kwijt is. De 2FA vervalt, hij wordt overal afgemeld en stelt 2FA
+  opnieuw in bij het volgende aanmelden.
+- **Blokkeren:** hij kan niet meer aanmelden in Pasport en de apps (met wachtwoord of eID: `403 account-blocked`) en
+  wordt meteen overal afgemeld. In de lijst staat **Geblokkeerd** bij zijn naam. **Vrijgeven** zet het terug. Een
+  superadmin kan je niet blokkeren.
+
 ## Licenties en kortingscodes
 
 Elke app is multitenant: per tenant een eigen database, per app. Pasport houdt bij welke tenant welke app heeft, hoeveel
@@ -83,19 +107,21 @@ licenties en hoe de database heet.
 
 - **Een prijs geven.** Bij **Apps** klikt een superadmin op **Prijs**: een prijs per stuk (bv. `12,50`) en een korte
   beschrijving. Zonder prijs is de app gratis en mag iedereen erin, zonder licentie.
-- **Licenties nemen.** Op de pagina van een tenant staat **Licenties**: elke app met een prijs, hoeveel licenties de
-  tenant heeft, hoeveel er in gebruik zijn en de naam van de database (`<app>_<tenant>`, bv.
-  `notities_praktijk_de_linde`). De beheerder van de tenant klikt **Licenties nemen** (of **Aantal wijzigen**), kiest
-  het aantal en vult eventueel een kortingscode in; Pasport toont meteen wat het kost (aantal x prijs per stuk, min de
-  korting). Dit kan alleen wie zijn eID al ingelezen heeft. Betalen zit er nog niet in.
+- **Apps kopen.** Een beheerder die licenties mag kopen, ziet in het menu **Apps kopen**: elke app met een prijs, als
+  kaart met de beschrijving en de prijs per stuk (met meer dan één tenant: een tabblad per tenant). **Licenties kopen**
+  (of **Aantal wijzigen**) opent een venster: het aantal en eventueel een kortingscode; Pasport toont meteen wat het
+  kost (aantal x prijs per stuk, min de korting). Op de pagina van de tenant staat **Licenties**: hoeveel er zijn,
+  hoeveel in gebruik, de korting en (achter het oogje) de naam van de database (`<app>_<tenant>`, bv.
+  `notities_praktijk_de_linde`). Kopen kan alleen wie zijn eID al ingelezen heeft. Betalen zit er nog niet in.
 - **Wie mag erin.** Elk lid van de tenant krijgt de app vanzelf, met zijn rol in de tenant als app-rol (`admin` of
   `user`), zolang er licenties zijn: de eerste leden eerst. Wie geen licentie heeft (en geen superadmin is), krijgt bij
   het aanmelden `access_denied`.
 - **Blokkeren.** Een superadmin klikt bij een licentie op **Blokkeren** (na bevestigen). Dan kan niemand van die tenant
   nog aanmelden in die app, en een refresh token geeft `invalid_grant`. **Vrijgeven** zet het terug.
 - **Kortingscodes.** Bij **Kortingscodes** maakt een superadmin een code: een eigen code of een die Pasport kiest (bv.
-  `K7QM-2XPA`), een percentage, voor één app of alle apps, eventueel een maximum en een einddatum. Een tenant gebruikt
-  een code één keer. Met de schakelaar zet je een code uit of weer aan.
+  `K7QM-2XPA`), een percentage (**Gratis** zet het op 100%), voor één app of alle apps (ook een app die nog gratis is),
+  eventueel een maximum en een einddatum. Een tenant gebruikt een code één keer. Met de schakelaar zet je een code uit of
+  weer aan.
 
 De app krijgt de tenants van de gebruiker mee in de claim `tenants`, in het ID-token en in het access token:
 

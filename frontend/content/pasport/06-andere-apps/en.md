@@ -40,7 +40,7 @@ leaves only the icons; your browser remembers it. To link an app:
 
 1. Click **New link code** (on Link codes or Apps). In the popup, optionally fill in the app's name and click **Create
    link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) only once, with the address of the sign-in server;
-   **Copy** puts it on the clipboard. It is valid for 24 hours. **Make a new code** makes another one right away,
+   the copy icon puts it on the clipboard. It is valid for 24 hours. **Make a new code** makes another one right away,
    **Done** closes the popup.
 2. Give the code to the app. The ProjectX CLI asks for it under **Connect to an OIDC server**; another app sends it to
    `POST /oidc/register` itself:
@@ -76,6 +76,28 @@ address, because only a superadmin sees the list of accounts.
 Only someone who has already read their eID can invite people or create a tenant. One email address can be invited to
 several tenants; a new invitation only replaces an older one for the same tenant.
 
+## Members, roles and who may buy licences
+
+On a tenant's page an admin manages the members. For each member they choose the role, **Admin** or **User**, and with
+the **Can buy** switch whether an admin may buy licences. Only an admin who may buy sees **Buy apps** and the buttons to
+buy licences; the backend refuses everyone else (`403 not-buyer`). The first admin of a tenant may buy right away;
+someone who becomes admin later may only buy once an admin turns it on. Someone who becomes a user may no longer buy. A
+tenant always keeps at least one admin (`409 last-admin`) and at least one admin who may buy (`409 last-buyer`). A
+superadmin may always buy. Under the name at the top right it says **Superadmin**, **Admin** or **User**.
+
+## Managing users (superadmin)
+
+Under **Users** a superadmin clicks a name. That user's page shows whether the eID has been read (and when), whether 2FA
+is on, whether the email address is confirmed, when they last signed in, how many sessions are open, and which tenants
+they are in with which role. Every action asks for confirmation first:
+
+- **Reset password:** an email with a link to choose a new password (valid for 1 hour), as with Forgot password.
+- **Reset 2FA:** for someone who lost their authenticator app. 2FA is removed, they are signed out everywhere and set up
+  2FA again at the next sign-in.
+- **Block:** they can no longer sign in to Pasport or the apps (with password or eID: `403 account-blocked`) and are
+  signed out everywhere right away. The list shows **Blocked** next to their name. **Unblock** reverses it. A superadmin
+  cannot be blocked.
+
 ## Licences and discount codes
 
 Every app is multitenant: each tenant has its own database, per app. Pasport keeps track of which tenant has which app,
@@ -83,19 +105,20 @@ how many licences and what the database is called.
 
 - **Setting a price.** Under **Apps** a superadmin clicks **Price**: a price per seat (e.g. `12.50`) and a short
   description. Without a price the app is free and anyone may use it, without a licence.
-- **Getting licences.** A tenant's page has **Licences**: every app with a price, how many licences the tenant has, how
-  many are in use and the name of the database (`<app>_<tenant>`, e.g. `notes_practice_de_linde`). The tenant's admin
-  clicks **Get licences** (or **Change number**), chooses the number and optionally enters a discount code; Pasport
-  shows the cost right away (number x price per seat, minus the discount). Only someone who has read their eID can do
-  this. Payment is not included yet.
+- **Buying apps.** An admin who may buy licences sees **Buy apps** in the menu: every app with a price, as a card with
+  its description and price per seat (with more than one tenant: a tab per tenant). **Buy licences** (or **Change
+  number**) opens a dialog: the number and optionally a discount code; Pasport shows the cost right away (number x price
+  per seat, minus the discount). The tenant's page has **Licences**: how many there are, how many are in use, the
+  discount and (behind the eye icon) the database name (`<app>_<tenant>`, e.g. `notities_praktijk_de_linde`). Only
+  someone who has read their eID can buy. Payment is not built in yet.
 - **Who gets in.** Every member of the tenant gets the app automatically, with their tenant role as app role (`admin` or
   `user`), while there are licences: first members first. Anyone without a licence (who is not a superadmin) gets
   `access_denied` when signing in.
 - **Blocking.** A superadmin clicks **Block** on a licence (after confirming). Then nobody in that tenant can sign in to
   that app, and a refresh token gives `invalid_grant`. **Unblock** undoes it.
 - **Discount codes.** Under **Discount codes** a superadmin creates a code: your own or one Pasport picks (e.g.
-  `K7QM-2XPA`), a percentage, for one app or all apps, optionally a maximum and an end date. A tenant uses a code once.
-  The switch turns a code off or back on.
+  `K7QM-2XPA`), a percentage (**Free** sets it to 100%), for one app or all apps (also an app that is still free),
+  optionally a maximum and an end date. A tenant uses a code once. The switch turns a code off or on again.
 
 The app receives the user's tenants in the `tenants` claim, in the ID token and the access token:
 

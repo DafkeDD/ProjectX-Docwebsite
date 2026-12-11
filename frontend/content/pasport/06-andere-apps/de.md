@@ -43,7 +43,7 @@ merkt sich das. So verbinden Sie eine App:
 
 1. Klicken Sie auf **Neuer Verknüpfungscode** (bei Verknüpfungscodes oder Apps). Geben Sie im Fenster optional den Namen
    der App ein und klicken Sie auf **Verknüpfungscode erstellen**. Sie sehen den Code (z. B. `PSP-ABCD-EFGH-JKMN-PQRS`)
-   nur einmal, zusammen mit der Adresse des Anmeldeservers; **Kopieren** legt ihn in die Zwischenablage. Er ist 24
+   nur einmal, zusammen mit der Adresse des Anmeldeservers; das Kopiersymbol legt ihn in die Zwischenablage. Er ist 24
    Stunden gültig. **Neuen Code erstellen** erstellt sofort einen weiteren, **Fertig** schließt das Fenster.
 2. Geben Sie den Code der App. Die ProjectX CLI fragt ihn unter **Anschluss an einen OIDC-Server** ab; eine andere App
    sendet ihn selbst an `POST /oidc/register`:
@@ -81,6 +81,31 @@ lädt dort seine Kollegen ein; er gibt deren E-Mail-Adresse ein, denn die Liste 
 Personen einladen oder einen Mandanten erstellen kann nur, wer seine eID bereits eingelesen hat. Eine E-Mail-Adresse
 kann in mehrere Mandanten eingeladen werden; eine neue Einladung ersetzt nur eine ältere für denselben Mandanten.
 
+## Mitglieder, Rollen und wer Lizenzen kaufen darf
+
+Auf der Seite eines Mandanten verwaltet ein Administrator die Mitglieder. Für jedes Mitglied wählt er die Rolle,
+**Administrator** oder **Benutzer**, und mit dem Schalter **Darf kaufen**, ob ein Administrator Lizenzen kaufen darf. Nur
+ein Administrator, der es darf, sieht **Apps kaufen** und die Schaltflächen zum Kaufen; das Backend lehnt alle anderen ab
+(`403 not-buyer`). Der erste Administrator eines Mandanten darf sofort kaufen; wer später Administrator wird, darf es
+erst, wenn ein Administrator es einschaltet. Wer Benutzer wird, darf nicht mehr kaufen. Ein Mandant behält immer
+mindestens einen Administrator (`409 last-admin`) und mindestens einen Administrator, der kaufen darf
+(`409 last-buyer`). Ein Superadmin darf immer kaufen. Unter dem Namen oben rechts steht **Superadmin**,
+**Administrator** oder **Benutzer**.
+
+## Benutzer verwalten (Superadmin)
+
+Unter **Benutzer** klickt ein Superadmin auf einen Namen. Die Seite dieses Benutzers zeigt, ob die eID eingelesen ist
+(und wann), ob 2FA aktiv ist, ob die E-Mail-Adresse bestätigt ist, wann er sich zuletzt angemeldet hat, wie viele
+Sitzungen offen sind und in welchen Mandanten er mit welcher Rolle ist. Jede Aktion fragt zuerst nach einer Bestätigung:
+
+- **Passwort zurücksetzen:** eine E-Mail mit einem Link zum Wählen eines neuen Passworts (1 Stunde gültig), wie bei
+  Passwort vergessen.
+- **2FA zurücksetzen:** für jemanden, der seine Authenticator-App verloren hat. Die 2FA wird entfernt, er wird überall
+  abgemeldet und richtet die 2FA bei der nächsten Anmeldung neu ein.
+- **Sperren:** er kann sich nicht mehr bei Pasport und den Apps anmelden (mit Passwort oder eID: `403 account-blocked`)
+  und wird sofort überall abgemeldet. In der Liste steht **Gesperrt** neben seinem Namen. **Freigeben** macht es
+  rückgängig. Ein Superadmin kann nicht gesperrt werden.
+
 ## Lizenzen und Rabattcodes
 
 Jede App ist mandantenfähig: Jeder Mandant hat eine eigene Datenbank, pro App. Pasport hält fest, welcher Mandant welche
@@ -88,11 +113,13 @@ App hat, wie viele Lizenzen und wie die Datenbank heißt.
 
 - **Einen Preis festlegen.** Unter **Apps** klickt ein Superadmin auf **Preis**: ein Preis pro Lizenz (z. B. `12,50`)
   und eine kurze Beschreibung. Ohne Preis ist die App kostenlos und jeder darf sie nutzen, ohne Lizenz.
-- **Lizenzen erwerben.** Die Seite eines Mandanten zeigt **Lizenzen**: jede App mit einem Preis, wie viele Lizenzen der
-  Mandant hat, wie viele in Gebrauch sind und den Namen der Datenbank (`<app>_<mandant>`, z. B.
-  `notizen_praxis_de_linde`). Der Administrator des Mandanten klickt auf **Lizenzen erwerben** (oder **Anzahl ändern**),
-  wählt die Anzahl und gibt eventuell einen Rabattcode ein; Pasport zeigt sofort die Kosten (Anzahl x Preis pro Lizenz,
-  abzüglich Rabatt). Das kann nur, wer seine eID schon eingelesen hat. Bezahlen ist noch nicht eingebaut.
+- **Apps kaufen.** Ein Administrator, der Lizenzen kaufen darf, sieht im Menü **Apps kaufen**: jede App mit einem
+  Preis, als Karte mit Beschreibung und Preis pro Lizenz (bei mehreren Mandanten: ein Tab pro Mandant). **Lizenzen
+  kaufen** (oder **Anzahl ändern**) öffnet ein Fenster: die Anzahl und optional ein Rabattcode; Pasport zeigt sofort die
+  Kosten (Anzahl x Preis pro Lizenz, abzüglich Rabatt). Die Seite des Mandanten zeigt **Lizenzen**: wie viele es gibt,
+  wie viele genutzt werden, den Rabatt und (hinter dem Augensymbol) den Namen der Datenbank (`<app>_<tenant>`, z. B.
+  `notities_praktijk_de_linde`). Kaufen kann nur, wer seine eID bereits eingelesen hat. Bezahlen ist noch nicht
+  eingebaut.
 - **Wer Zugang hat.** Jedes Mitglied des Mandanten erhält die App automatisch, mit seiner Rolle im Mandanten als
   App-Rolle (`admin` oder `user`), solange es Lizenzen gibt: die ersten Mitglieder zuerst. Wer keine Lizenz hat (und
   kein Superadmin ist), erhält bei der Anmeldung `access_denied`.
@@ -100,8 +127,9 @@ App hat, wie viele Lizenzen und wie die Datenbank heißt.
   diesem Mandanten mehr bei der App anmelden, und ein Refresh-Token ergibt `invalid_grant`. **Freigeben** macht das
   rückgängig.
 - **Rabattcodes.** Unter **Rabattcodes** erstellt ein Superadmin einen Code: einen eigenen oder einen, den Pasport wählt
-  (z. B. `K7QM-2XPA`), einen Prozentsatz, für eine App oder alle Apps, eventuell ein Maximum und ein Enddatum. Ein
-  Mandant nutzt einen Code einmal. Mit dem Schalter deaktivieren oder aktivieren Sie einen Code.
+  (z. B. `K7QM-2XPA`), einen Prozentsatz (**Kostenlos** setzt ihn auf 100 %), für eine App oder alle Apps (auch eine App,
+  die noch kostenlos ist), optional ein Maximum und ein Enddatum. Ein Mandant verwendet einen Code einmal. Mit dem
+  Schalter deaktivieren oder aktivieren Sie einen Code.
 
 Die App erhält die Mandanten des Benutzers in der Claim `tenants`, im ID-Token und im Access-Token:
 

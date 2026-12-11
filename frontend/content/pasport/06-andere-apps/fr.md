@@ -43,7 +43,7 @@ garde que les icônes ; votre navigateur s’en souvient. Pour lier une app :
 
 1. Cliquez sur **Nouveau code de liaison** (dans Codes de liaison ou Apps). Dans la fenêtre, indiquez éventuellement le
    nom de l'app et cliquez sur **Créer un code de liaison**. Vous ne voyez le code (par ex. `PSP-ABCD-EFGH-JKMN-PQRS`)
-   qu'une fois, avec l'adresse du serveur de connexion ; **Copier** le met dans le presse-papiers. Il est valable 24
+   qu'une fois, avec l'adresse du serveur de connexion ; l'icône de copie le met dans le presse-papiers. Il est valable 24
    heures. **Créer un nouveau code** en crée tout de suite un autre, **Terminé** ferme la fenêtre.
 2. Donnez le code à l'app. La ProjectX CLI le demande sous **Se brancher sur un serveur OIDC** ; une autre app l'envoie
    elle-même à `POST /oidc/register` :
@@ -81,6 +81,32 @@ Seul quelqu’un qui a déjà lu son eID peut inviter des personnes ou créer un
 invitée dans plusieurs tenants ; une nouvelle invitation ne remplace qu’une invitation plus ancienne pour le même
 tenant.
 
+## Membres, rôles et qui peut acheter des licences
+
+Sur la page d'un tenant, un administrateur gère les membres. Pour chaque membre, il choisit le rôle, **Administrateur**
+ou **Utilisateur**, et avec l'interrupteur **Peut acheter** si un administrateur peut acheter des licences. Seul un
+administrateur autorisé voit **Acheter des apps** et les boutons pour acheter des licences ; le backend refuse tous les
+autres (`403 not-buyer`). Le premier administrateur d'un tenant peut acheter tout de suite ; celui qui devient
+administrateur plus tard ne le peut qu'une fois qu'un administrateur l'active. Celui qui devient utilisateur ne peut plus
+acheter. Un tenant garde toujours au moins un administrateur (`409 last-admin`) et au moins un administrateur qui peut
+acheter (`409 last-buyer`). Un superadmin peut toujours acheter. Sous le nom en haut à droite figure **Superadmin**,
+**Administrateur** ou **Utilisateur**.
+
+## Gérer les utilisateurs (superadmin)
+
+Dans **Utilisateurs**, un superadmin clique sur un nom. La page de cet utilisateur indique si l'eID a été lue (et quand),
+si la 2FA est activée, si l'adresse e-mail est confirmée, quand il s'est connecté pour la dernière fois, combien de
+sessions sont ouvertes, et dans quels tenants il se trouve avec quel rôle. Chaque action demande d'abord une
+confirmation :
+
+- **Réinitialiser le mot de passe :** un e-mail avec un lien pour choisir un nouveau mot de passe (valable 1 heure),
+  comme pour Mot de passe oublié.
+- **Réinitialiser la 2FA :** pour qui a perdu son application d'authentification. La 2FA est supprimée, il est
+  déconnecté partout et configure à nouveau la 2FA à la prochaine connexion.
+- **Bloquer :** il ne peut plus se connecter à Pasport ni aux apps (avec mot de passe ou eID : `403 account-blocked`) et
+  il est déconnecté partout immédiatement. La liste affiche **Bloqué** à côté de son nom. **Débloquer** annule le
+  blocage. Un superadmin ne peut pas être bloqué.
+
 ## Licences et codes de réduction
 
 Chaque app est multitenant : chaque tenant a sa propre base de données, par app. Pasport garde la trace de quel tenant a
@@ -88,19 +114,22 @@ quelle app, combien de licences et le nom de la base de données.
 
 - **Fixer un prix.** Dans **Apps**, un superadmin clique sur **Prix** : un prix par licence (p. ex. `12,50`) et une
   courte description. Sans prix, l'app est gratuite et tout le monde peut l'utiliser, sans licence.
-- **Prendre des licences.** La page d'un tenant affiche **Licences** : chaque app avec un prix, le nombre de licences du
-  tenant, combien sont utilisées et le nom de la base de données (`<app>_<tenant>`, p. ex. `notes_cabinet_de_linde`).
-  L'administrateur du tenant clique sur **Prendre des licences** (ou **Modifier le nombre**), choisit le nombre et
-  saisit éventuellement un code de réduction ; Pasport affiche tout de suite le coût (nombre x prix par licence, moins
-  la réduction). Seul quelqu'un qui a déjà lu son eID peut le faire. Le paiement n'est pas encore prévu.
+- **Acheter des apps.** Un administrateur autorisé à acheter des licences voit **Acheter des apps** dans le menu :
+  chaque app avec un prix, sous forme de carte avec sa description et le prix par licence (avec plusieurs tenants : un
+  onglet par tenant). **Acheter des licences** (ou **Modifier le nombre**) ouvre une fenêtre : le nombre et
+  éventuellement un code de réduction ; Pasport affiche tout de suite le coût (nombre x prix par licence, moins la
+  réduction). La page du tenant affiche **Licences** : combien il y en a, combien sont utilisées, la réduction et
+  (derrière l'icône en forme d'œil) le nom de la base de données (`<app>_<tenant>`, p. ex. `notities_praktijk_de_linde`).
+  Seul quelqu'un qui a lu son eID peut acheter. Le paiement n'est pas encore prévu.
 - **Qui a accès.** Chaque membre du tenant reçoit l'app automatiquement, avec son rôle dans le tenant comme rôle dans
   l'app (`admin` ou `user`), tant qu'il y a des licences : les premiers membres d'abord. Sans licence (et sans être
   superadmin), la connexion donne `access_denied`.
 - **Bloquer.** Un superadmin clique sur **Bloquer** pour une licence (après confirmation). Plus personne de ce tenant ne
   peut alors se connecter à cette app, et un refresh token donne `invalid_grant`. **Débloquer** annule cela.
 - **Codes de réduction.** Dans **Codes de réduction**, un superadmin crée un code : le sien ou un code choisi par
-  Pasport (p. ex. `K7QM-2XPA`), un pourcentage, pour une app ou toutes, éventuellement un maximum et une date de fin. Un
-  tenant utilise un code une seule fois. L'interrupteur désactive ou réactive un code.
+  Pasport (p. ex. `K7QM-2XPA`), un pourcentage (**Gratuit** le met à 100 %), pour une app ou toutes les apps (aussi une
+  app encore gratuite), éventuellement un maximum et une date de fin. Un tenant utilise un code une seule fois.
+  L'interrupteur désactive ou réactive un code.
 
 L'app reçoit les tenants de l'utilisateur dans la claim `tenants`, dans le jeton d'identité et le jeton d'accès :
 
