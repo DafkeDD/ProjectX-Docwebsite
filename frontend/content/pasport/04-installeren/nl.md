@@ -46,6 +46,33 @@ cd frontend && npm run dev       # de frontend op http://localhost:4000
 Met de virtuele kaart start je de frontend met `NEXT_PUBLIC_EID_BRIDGE_URL=http://127.0.0.1:47821`. De virtuele kaart is
 van Jan Pieter Specimen, met PIN 1234.
 
+## In Docker (Terraform)
+
+Lokaal starten blijft zoals hierboven. Wil je Pasport helemaal in containers draaien, op je pc of op een server, dan
+staat dat klaar in de map `terraform/`: PostgreSQL, de backend en de frontend in één Docker-netwerk.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # vul je mailserver in
+terraform init
+terraform apply
+```
+
+Pasport staat dan op [http://localhost:8090](http://localhost:8090), met een eigen database (los van die van
+`npm run dev`). Alleen de frontend is bereikbaar: hij stuurt `/api`, `/oidc` en `/.well-known` door naar de backend.
+
+- Het wachtwoord van de database en de sleutels (`TOTP_KEY`, `EID_HMAC_KEY`) maakt Terraform zelf aan. Ze staan in
+  `terraform.tfstate`, niet in git.
+- **Online op een server** (bv. een Linux-VPS): installeer Docker op de server
+  (`curl -fsSL https://get.docker.com | sh`), zet een A-record van je domein naar de server, en zet in
+  `terraform.tfvars` `docker_host = "ssh://jij@server"` en `domain = "pasport.voorbeeld.be"`. `terraform apply` op je pc
+  bouwt alles op de server, en Caddy zet er https op met een gratis certificaat van Let's Encrypt. Op de server hoeven
+  alleen poort 80 en 443 open.
+- In containers draait Pasport in productie: zonder mailserver start hij niet.
+- Alles weer weg: `terraform destroy` (ook de database).
+- Alleen de images, zonder Terraform: `docker build -f backend/Dockerfile .` en `docker build -f frontend/Dockerfile .`
+  vanuit de hoofdmap.
+
 ## Aanmelden zonder eID
 
 Heb je al een account, maar geen kaartlezer bij de hand? Maak dan een wachtwoord in de map `backend`:

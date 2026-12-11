@@ -47,6 +47,34 @@ cd frontend && npm run dev       # le frontend sur http://localhost:4000
 Avec la carte virtuelle, démarrez le frontend avec `NEXT_PUBLIC_EID_BRIDGE_URL=http://127.0.0.1:47821`. La carte
 virtuelle appartient à Jan Pieter Specimen, avec le PIN 1234.
 
+## Dans Docker (Terraform)
+
+Le démarrage en local reste comme ci-dessus. Pour faire tourner Pasport entièrement dans des conteneurs, sur votre PC
+ou sur un serveur, tout est prêt dans le dossier `terraform/` : PostgreSQL, le backend et le frontend dans un même
+réseau Docker.
+
+```bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars   # indiquez votre serveur de mail
+terraform init
+terraform apply
+```
+
+Pasport tourne alors sur [http://localhost:8090](http://localhost:8090), avec sa propre base de données (séparée de
+celle de `npm run dev`). Seul le frontend est accessible : il transmet `/api`, `/oidc` et `/.well-known` au backend.
+
+- Terraform crée lui-même le mot de passe de la base et les clés (`TOTP_KEY`, `EID_HMAC_KEY`). Ils sont stockés dans
+  `terraform.tfstate`, pas dans git.
+- **En ligne sur un serveur** (p. ex. un VPS Linux) : installez Docker sur le serveur
+  (`curl -fsSL https://get.docker.com | sh`), faites pointer un enregistrement A de votre domaine vers le serveur, et
+  mettez `docker_host = "ssh://vous@serveur"` et `domain = "pasport.exemple.be"` dans `terraform.tfvars`.
+  `terraform apply` sur votre PC construit tout sur le serveur, et Caddy ajoute le https avec un certificat gratuit de
+  Let's Encrypt. Seuls les ports 80 et 443 doivent être ouverts sur le serveur.
+- Dans des conteneurs, Pasport tourne en production : sans serveur de mail, il ne démarre pas.
+- Tout supprimer : `terraform destroy` (la base aussi).
+- Seulement les images, sans Terraform : `docker build -f backend/Dockerfile .` et `docker build -f frontend/Dockerfile .`
+  depuis le dossier racine.
+
 ## Se connecter sans eID
 
 Vous avez déjà un compte mais pas de lecteur de carte sous la main ? Créez un mot de passe dans le dossier `backend` :
