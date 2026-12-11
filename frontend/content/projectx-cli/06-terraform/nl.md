@@ -50,7 +50,8 @@ terraform init
 terraform apply
 ```
 
-De frontend draait dan op http://localhost:8080 en de backend op http://localhost:8081. Dat zijn andere poorten dan bij
+De frontend en de backend krijgen de eerste vrije poorten vanaf 8080 (bv. 8080 en 8081; draait er al iets op 8080,
+dan schuift de CLI op). Het einde van `terraform apply` toont de adressen. Dat zijn andere poorten dan bij
 `npm run dev` (3000 en 3001), zodat beide tegelijk kunnen draaien.
 
 - **Een server** in plaats van je pc: zet `docker_host = "ssh://gebruiker@server"` in `terraform.tfvars`.

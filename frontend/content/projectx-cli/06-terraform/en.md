@@ -50,7 +50,8 @@ terraform init
 terraform apply
 ```
 
-The frontend then runs on http://localhost:8080 and the backend on http://localhost:8081. Those are different ports from
+The frontend and the backend get the first free ports from 8080 (for example 8080 and 8081; if something already runs on
+8080, the CLI moves on). The end of `terraform apply` shows the addresses. Those are different ports from
 `npm run dev` (3000 and 3001), so both can run at the same time.
 
 - **A server** instead of your PC: set `docker_host = "ssh://user@server"` in `terraform.tfvars`.
