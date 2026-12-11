@@ -130,6 +130,22 @@ The app receives the user's tenants in the `tenants` claim, in the ID token and 
 
 The app then opens the tenant's database (and creates it if it does not exist yet).
 
+## A demo
+
+A superadmin sets under **Apps** › **Price** how many days a demo lasts (14 by default, 0 = no demo, at most 90).
+
+- **No licence when signing in.** When someone signs in to an app for which none of their tenants has a licence,
+  Pasport shows the **No licence** screen (instead of `access_denied` straight away). Per tenant it shows what's
+  possible: **Request a demo (14 days)** for an admin who may buy licences, or a note to ask an admin. There's also a
+  button to **Buy apps**, and **Back to the app** (the app then gets `access_denied`). With `prompt=none` the app gets
+  `access_denied` straight away, without a screen.
+- **The demo.** A demo is a temporary licence for the whole tenant, with its own database. After requesting it, you
+  go straight on to the app. A tenant gets one demo per app. **Buy apps** shows **X days of demo left**.
+- **After the demo.** Members can still sign in, but only to read: the token has `"readOnly": true` for the tenant
+  (and during the demo `"demoEndsAt"` with the end date). An app made with ProjectX CLI then shows a message with
+  **Buy a licence** and refuses changes (`403 demo-ended`).
+- **Buying after the demo.** When the tenant buys licences, the same database stays: the demo data is kept.
+
 ## Adding an app from the command line
 
 An app can only sign in if Pasport knows it:

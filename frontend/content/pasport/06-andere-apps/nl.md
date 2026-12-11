@@ -133,6 +133,22 @@ De app krijgt de tenants van de gebruiker mee in de claim `tenants`, in het ID-t
 
 De app opent dan de database van de tenant (en maakt hem aan als hij nog niet bestaat).
 
+## Een demo
+
+Een superadmin zet bij **Apps** › **Prijs** hoeveel dagen een demo duurt (standaard 14, 0 = geen demo, hoogstens 90).
+
+- **Geen licentie bij het aanmelden.** Meldt iemand zich aan in een app waarvoor geen van zijn tenants een licentie
+  heeft, dan toont Pasport het scherm **Geen licentie** (in plaats van meteen `access_denied`). Per tenant staat er wat
+  kan: **Demo aanvragen (14 dagen)** voor een beheerder die licenties mag kopen, of de vraag aan een beheerder. Er is
+  ook een knop naar **Apps kopen**, en **Terug naar de app** (dan krijgt de app `access_denied`). Met `prompt=none`
+  krijgt de app meteen `access_denied`, zonder scherm.
+- **De demo.** Een demo is een tijdelijke licentie voor de hele tenant, met haar eigen database. Na het aanvragen gaat
+  het meteen verder naar de app. Een tenant krijgt één demo per app. In **Apps kopen** staat **Nog X dagen demo**.
+- **Na de demo.** Wie lid is, kan nog aanmelden, maar alleen om te lezen: in het token staat bij de tenant
+  `"readOnly": true` (en tijdens de demo `"demoEndsAt"` met de einddatum). Een app van ProjectX CLI toont dan een
+  melding met **Licentie kopen** en weigert wijzigingen (`403 demo-ended`).
+- **Kopen na de demo.** Koopt de tenant licenties, dan blijft dezelfde database: de gegevens van de demo blijven.
+
 ## Een app toevoegen met de opdrachtregel
 
 Een app mag alleen aanmelden als Pasport hem kent:

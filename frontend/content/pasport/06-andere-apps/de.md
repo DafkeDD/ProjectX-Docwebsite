@@ -141,6 +141,23 @@ Die App erhält die Mandanten des Benutzers in der Claim `tenants`, im ID-Token 
 
 Die App öffnet dann die Datenbank des Mandanten (und legt sie an, wenn es sie noch nicht gibt).
 
+## Eine Demo
+
+Ein Superadmin legt unter **Apps** › **Preis** fest, wie viele Tage eine Demo dauert (standardmäßig 14, 0 = keine Demo, höchstens 90).
+
+- **Keine Lizenz bei der Anmeldung.** Meldet sich jemand bei einer App an, für die keiner seiner Tenants eine Lizenz
+  hat, zeigt Pasport den Bildschirm **Keine Lizenz** (statt sofort `access_denied`). Pro Tenant steht dort, was möglich
+  ist: **Demo anfordern (14 Tage)** für einen Administrator, der Lizenzen kaufen darf, oder der Hinweis, einen
+  Administrator zu fragen. Es gibt auch eine Schaltfläche zu **Apps kaufen** und **Zurück zur App** (die App erhält
+  dann `access_denied`). Mit `prompt=none` erhält die App sofort `access_denied`, ohne Bildschirm.
+- **Die Demo.** Eine Demo ist eine befristete Lizenz für den ganzen Tenant, mit einer eigenen Datenbank. Nach der
+  Anforderung geht es direkt weiter zur App. Ein Tenant erhält eine Demo pro App. **Apps kaufen** zeigt **Noch X Tage
+  Demo**.
+- **Nach der Demo.** Mitglieder können sich noch anmelden, aber nur zum Lesen: Im Token steht beim Tenant
+  `"readOnly": true` (und während der Demo `"demoEndsAt"` mit dem Enddatum). Eine App aus ProjectX CLI zeigt dann einen
+  Hinweis mit **Lizenz kaufen** und lehnt Änderungen ab (`403 demo-ended`).
+- **Kaufen nach der Demo.** Kauft der Tenant Lizenzen, bleibt dieselbe Datenbank: Die Daten der Demo bleiben erhalten.
+
 ## Eine App über die Befehlszeile hinzufügen
 
 Eine App kann sich nur anmelden, wenn Pasport sie kennt:

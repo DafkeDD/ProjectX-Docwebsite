@@ -141,6 +141,24 @@ L'app reçoit les tenants de l'utilisateur dans la claim `tenants`, dans le jeto
 
 L'app ouvre alors la base de données du tenant (et la crée si elle n'existe pas encore).
 
+## Une démo
+
+Un superadmin règle sous **Apps** › **Prix** combien de jours dure une démo (14 par défaut, 0 = pas de démo, 90 au maximum).
+
+- **Pas de licence à la connexion.** Quand quelqu'un se connecte à une app pour laquelle aucun de ses tenants n'a de
+  licence, Pasport affiche l'écran **Pas de licence** (au lieu de `access_denied` directement). Pour chaque tenant, il
+  montre ce qui est possible : **Demander une démo (14 jours)** pour un administrateur autorisé à acheter, ou la
+  demande à un administrateur. Il y a aussi un bouton vers **Acheter des apps**, et **Retour à l'app** (l'app reçoit
+  alors `access_denied`). Avec `prompt=none`, l'app reçoit `access_denied` directement, sans écran.
+- **La démo.** Une démo est une licence temporaire pour tout le tenant, avec sa propre base de données. Après la
+  demande, on continue directement vers l'app. Un tenant reçoit une démo par app. **Acheter des apps** affiche
+  **Encore X jours de démo**.
+- **Après la démo.** Les membres peuvent encore se connecter, mais seulement en lecture : le jeton contient
+  `"readOnly": true` pour le tenant (et pendant la démo `"demoEndsAt"` avec la date de fin). Une app de ProjectX CLI
+  affiche alors un message avec **Acheter une licence** et refuse les modifications (`403 demo-ended`).
+- **Acheter après la démo.** Si le tenant achète des licences, la même base de données reste : les données de la démo
+  sont conservées.
+
 ## Ajouter une app en ligne de commande
 
 Une app ne peut se connecter que si Pasport la connaît :
