@@ -5,7 +5,7 @@ description: Placez votre nouveau projet directement dans un dépôt privé sur 
 
 ## Les questions
 
-Après les questions sur le backend et la base de données, le CLI demande si vous voulez pousser le projet vers un dépôt
+Après les questions sur le backend, la base de données et Terraform, le CLI demande si vous voulez pousser le projet vers un dépôt
 :
 
 - **GitHub** : un nouveau dépôt privé sur votre propre compte

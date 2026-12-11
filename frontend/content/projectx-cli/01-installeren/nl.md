@@ -31,7 +31,8 @@ De CLI stelt je deze vragen:
 4. **Backend**: NestJS, Node.js met Express of geen backend (zie [Backend](/projectx-cli/backend))
 5. **Database**: met een backend PostgreSQL of geen, in Docker of lokaal, en de naam van de database (zie
    [Database](/projectx-cli/database))
-6. **Pushen**: naar GitHub of niet, en bij GitHub de naam van de repo (zie [Pushen naar GitHub](/projectx-cli/github))
+6. **Terraform**: een script dat alles in Docker-containers zet, of niet (zie [Terraform](/projectx-cli/terraform))
+7. **Pushen**: naar GitHub of niet, en bij GitHub de naam van de repo (zie [Pushen naar GitHub](/projectx-cli/github))
 
 Daarna installeert de CLI alles in één keer, met één voortgangsbalk. Koos je GitHub, dan vraagt hij op het einde nog of
 je nu wilt pushen.

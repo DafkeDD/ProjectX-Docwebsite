@@ -31,7 +31,8 @@ The CLI asks you these questions:
 4. **Backend**: NestJS, Node.js with Express or no backend (see [Backend](/projectx-cli/backend))
 5. **Database**: with a backend PostgreSQL or none, in Docker or local, and the name of the database (see
    [Database](/projectx-cli/database))
-6. **Push**: to GitHub or not, and for GitHub the name of the repo (see [Push to GitHub](/projectx-cli/github))
+6. **Terraform**: a script that puts everything in Docker containers, or not (see [Terraform](/projectx-cli/terraform))
+7. **Push**: to GitHub or not, and for GitHub the name of the repo (see [Push to GitHub](/projectx-cli/github))
 
 Then the CLI installs everything in one go, with a single progress bar. If you chose GitHub, it asks at the end whether
 you want to push now.
