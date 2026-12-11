@@ -9,9 +9,9 @@ Après les questions sur le backend, la base de données et la connexion, le CLI
 
 > Waar wil je deployen (Terraform)? (Où voulez-vous déployer ?)
 
-- **Docker** : sur votre PC ou votre propre serveur (voir ci-dessous)
+- **Docker (lokaal, in containers)** : sur votre PC ou votre propre serveur (voir ci-dessous)
 - **Google Cloud**, **AWS** ou **Azure** : dans le cloud (voir plus bas)
-- **Niet** (non) : pas de Terraform (vous pouvez l'ajouter plus tard avec `projectx terraform`)
+- **Geen Terraform (lokaal met npm run dev)** : votre projet tourne comme toujours avec `npm run dev`, sans dossier `terraform/` (vous pouvez l'ajouter plus tard avec `projectx terraform`)
 
 Pour chaque cible, le CLI crée un dossier `terraform/` dans votre projet.
 

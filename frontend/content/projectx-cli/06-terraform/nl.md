@@ -9,9 +9,9 @@ Na de vragen over de backend, de database en het aanmelden vraagt de CLI:
 
 > Waar wil je deployen (Terraform)?
 
-- **Docker**: op je pc of een eigen server (zie hieronder)
+- **Docker (lokaal, in containers)**: op je pc of een eigen server (zie hieronder)
 - **Google Cloud**, **AWS** of **Azure**: in de cloud (zie verderop)
-- **Niet**: geen Terraform (dat kan later nog met `projectx terraform`)
+- **Geen Terraform (lokaal met npm run dev)**: je project draait zoals altijd met `npm run dev`, zonder map `terraform/` (later kan het nog met `projectx terraform`)
 
 Bij elk doel maakt de CLI een map `terraform/` in je project.
 
