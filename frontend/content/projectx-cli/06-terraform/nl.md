@@ -1,6 +1,6 @@
 ---
 title: Terraform (Docker)
-description: Laat de CLI een Terraform-script maken dat je frontend, backend en database in Docker-containers zet.
+description: Laat de CLI een Terraform-script maken voor Docker, Google Cloud of AWS, met je frontend, backend en database.
 ---
 
 ## De vraag
@@ -58,3 +58,36 @@ dan schuift de CLI op). Het einde van `terraform apply` toont de adressen. Dat z
 - **Online**: zet `frontend_url` en `api_url` op de echte adressen.
 - **Na een wijziging in de code** bouwt `terraform apply` de images opnieuw.
 - **Alles weer weg**: `terraform destroy`. Let op: dan is ook het volume met de database weg.
+
+## Naar een andere plek: projectx terraform
+
+Wil je niet (meer) naar Docker, maar naar de cloud? Voer in de projectmap uit:
+
+```bash
+projectx terraform google
+projectx terraform aws
+projectx terraform docker
+```
+
+Zonder doel kies je uit een lijst (het huidige doel staat erbij). De CLI herkent zelf wat er in je project zit
+(frontend, backend, database) en schrijft `./terraform` opnieuw voor het nieuwe doel. Je project, je wachtwoorden en
+wat je al invulde in `terraform.tfvars` blijven. Waarden die het nieuwe doel niet kent, blijven als commentaar
+onderaan staan en komen terug als je terugwisselt.
+
+| Doel | Frontend en backend | Database | Images |
+| --- | --- | --- | --- |
+| `docker` | containers op je pc of een server | PostgreSQL in een container | lokaal |
+| `google` | Cloud Run | Cloud SQL (PostgreSQL) | Artifact Registry |
+| `aws` | App Runner | RDS (PostgreSQL), niet publiek | ECR |
+
+De images worden altijd met Docker op je pc gebouwd en daarna naar de cloud gepusht. Elke dienst krijgt een
+https-adres van de cloud.
+
+- **Google Cloud**: meld je één keer aan met `gcloud auth application-default login` en vul in `terraform.tfvars` het id
+  van je Google Cloud-project in (`gcp_project`).
+- **AWS**: meld je één keer aan met `aws configure` (of `aws sso login`). Met een backend kent App Runner het adres van
+  de frontend pas na de eerste `terraform apply`: zet dat adres als `frontend_url` in `terraform.tfvars` en voer
+  `terraform apply` nog eens uit.
+
+Staat er nog iets uitgerold met het oude doel (`terraform.tfstate`), dan vraagt de CLI eerst of je wilt omzetten. Wat
+daar draait, ruim je best eerst op met `terraform destroy`. Na het omzetten voer je opnieuw `terraform init` uit.

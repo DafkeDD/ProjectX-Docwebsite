@@ -1,6 +1,6 @@
 ---
 title: Terraform (Docker)
-description: Laissez le CLI créer un script Terraform qui place votre frontend, votre backend et votre base de données dans des conteneurs Docker.
+description: Laissez le CLI créer un script Terraform pour Docker, Google Cloud ou AWS, avec votre frontend, votre backend et votre base de données.
 ---
 
 ## La question
@@ -58,3 +58,36 @@ ports que ceux de `npm run dev` (3000 et 3001), pour que les deux puissent tourn
 - **En ligne** : mettez `frontend_url` et `api_url` sur les vraies adresses.
 - **Après une modification du code**, `terraform apply` reconstruit les images.
 - **Tout supprimer** : `terraform destroy`. Attention : le volume avec la base de données est aussi supprimé.
+
+## Ailleurs : projectx terraform
+
+Vous voulez déployer dans le cloud plutôt que dans Docker ? Lancez ceci dans le dossier du projet :
+
+```bash
+projectx terraform google
+projectx terraform aws
+projectx terraform docker
+```
+
+Sans cible, vous choisissez dans une liste (la cible actuelle est indiquée). Le CLI détecte ce qu'il y a dans votre
+projet (frontend, backend, base de données) et réécrit `./terraform` pour la nouvelle cible. Votre projet, vos mots de
+passe et ce que vous avez déjà rempli dans `terraform.tfvars` sont conservés. Les valeurs que la nouvelle cible
+n'utilise pas restent en bas en commentaire et reviennent quand vous revenez.
+
+| Cible | Frontend et backend | Base de données | Images |
+| --- | --- | --- | --- |
+| `docker` | conteneurs sur votre PC ou un serveur | PostgreSQL dans un conteneur | en local |
+| `google` | Cloud Run | Cloud SQL (PostgreSQL) | Artifact Registry |
+| `aws` | App Runner | RDS (PostgreSQL), non public | ECR |
+
+Les images sont toujours construites avec Docker sur votre PC, puis poussées vers le cloud. Chaque service reçoit une
+adresse https du cloud.
+
+- **Google Cloud** : connectez-vous une fois avec `gcloud auth application-default login` et indiquez l'id de votre
+  projet Google Cloud dans `terraform.tfvars` (`gcp_project`).
+- **AWS** : connectez-vous une fois avec `aws configure` (ou `aws sso login`). Avec un backend, App Runner ne connaît
+  l'adresse du frontend qu'après le premier `terraform apply` : mettez cette adresse dans `frontend_url` dans
+  `terraform.tfvars` et relancez `terraform apply`.
+
+Si quelque chose est encore déployé avec l'ancienne cible (`terraform.tfstate`), le CLI demande d'abord si vous voulez
+changer. Nettoyez-le de préférence d'abord avec `terraform destroy`. Après le changement, relancez `terraform init`.
