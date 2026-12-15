@@ -23,6 +23,10 @@ beiden). Nach 5 falschen Versuchen musst du eine Viertelstunde warten.
 1. Der Reiter **eID** ist schon offen: Stecke deine Karte in den Leser.
 2. Gib deine PIN ein und klicke auf **Mit eID anmelden**.
 
+Die PIN gibst du in 4 Feldern ein, genau wie den 6-stelligen 2FA-Code: Nach jeder Ziffer springst du ins nächste
+Feld, mit der Rücktaste gehst du zurück, und eine eingefügte PIN wird auf die Felder verteilt. Die Ziffern erscheinen
+als Punkte.
+
 Eine eID mit PIN ist schon allein ein zweiter Schritt (etwas, das du hast, und etwas, das du weißt), also ist kein Code
 aus der App nötig. Deine E-Mail-Adresse muss aber bestätigt sein.
 

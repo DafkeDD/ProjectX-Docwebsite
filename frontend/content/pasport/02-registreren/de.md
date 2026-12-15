@@ -10,6 +10,10 @@ Stecke deine eID in den Kartenleser. Pasport zeigt sofort, wem die Karte gehört
 klicke auf **eID einlesen**. Die Karte signiert eine einmalige Anfrage von Pasport; Pasport prüft diese Signatur und das
 Zertifikat der Karte.
 
+Die PIN gibst du in 4 Feldern ein, genau wie den 6-stelligen 2FA-Code: Nach jeder Ziffer springst du ins nächste
+Feld, mit der Rücktaste gehst du zurück, und eine eingefügte PIN wird auf die Felder verteilt. Die Ziffern erscheinen
+als Punkte.
+
 Deine PIN geht nur an deinen Kartenleser, über das Programm dafke-eid auf deinem PC. Läuft dafke-eid nicht, steckt keine
 Karte im Leser oder ist die PIN falsch, sagt Pasport das in einfachen Worten (mit den verbleibenden Versuchen).
 

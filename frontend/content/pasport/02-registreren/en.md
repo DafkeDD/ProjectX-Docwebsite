@@ -11,6 +11,9 @@ Insert your eID into the card reader. Pasport shows straight away whose card it 
 click **Read eID**. The card signs a one-time challenge from Pasport; Pasport checks that signature and the card's
 certificate.
 
+You enter the PIN in 4 boxes, just like the 6-digit 2FA code: after each digit you jump to the next box, backspace
+takes you back and a pasted PIN is spread over the boxes. The digits are shown as dots.
+
 Your PIN only goes to your card reader, through the dafke-eid program on your computer. If dafke-eid is not running,
 there is no card in the reader or the PIN is wrong, Pasport says so in plain words (with the attempts you have left).
 

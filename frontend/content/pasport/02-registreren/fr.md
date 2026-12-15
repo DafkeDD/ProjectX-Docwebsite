@@ -11,6 +11,10 @@ Insérez votre eID dans le lecteur. Pasport affiche tout de suite à qui apparti
 votre PIN et cliquez sur **Lire l'eID**. La carte signe une question unique de Pasport ; Pasport vérifie cette signature
 et le certificat de la carte.
 
+Vous entrez le PIN dans 4 cases, comme le code à 6 chiffres de la 2FA : après chaque chiffre, vous passez à la case
+suivante, la touche retour arrière vous ramène en arrière et un PIN collé est réparti sur les cases. Les chiffres
+s'affichent sous forme de points.
+
 Votre PIN va uniquement à votre lecteur, via le programme dafke-eid sur votre ordinateur. Si dafke-eid ne fonctionne
 pas, s'il n'y a pas de carte dans le lecteur ou si le PIN est faux, Pasport le dit en mots simples (avec le nombre
 d'essais restants).

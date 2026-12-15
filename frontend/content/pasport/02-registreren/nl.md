@@ -11,6 +11,9 @@ Steek je eID in de kaartlezer. Pasport toont meteen wiens kaart het is ("eID van
 inlezen**. De kaart ondertekent een eenmalige vraag van Pasport; Pasport controleert die handtekening en het certificaat
 van de kaart.
 
+De PIN geef je in 4 vakjes, net als de code van 6 cijfers bij 2FA: na elk cijfer spring je naar het volgende vakje,
+met backspace ga je terug en een geplakte PIN wordt over de vakjes verdeeld. De cijfers staan als bolletjes.
+
 Je PIN gaat alleen naar je kaartlezer, via het programma dafke-eid op je pc. Draait dafke-eid niet, zit er geen kaart in
 de lezer of is de PIN fout, dan zegt Pasport dat in gewone woorden (met het aantal pogingen dat je nog hebt).
 

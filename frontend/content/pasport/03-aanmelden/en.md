@@ -23,6 +23,9 @@ wrong attempts you have to wait a quarter of an hour.
 1. The **eID** tab is already open: insert your card into the reader.
 2. Enter your PIN and click **Sign in with eID**.
 
+You enter the PIN in 4 boxes, just like the 6-digit 2FA code: after each digit you jump to the next box, backspace
+takes you back and a pasted PIN is spread over the boxes. The digits are shown as dots.
+
 An eID with PIN is already a second step by itself (something you have and something you know), so no code from the app
 is needed. Your email address does have to be confirmed.
 

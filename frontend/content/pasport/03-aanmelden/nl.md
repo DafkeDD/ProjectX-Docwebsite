@@ -23,6 +23,9 @@ Na 5 foute pogingen moet je een kwartier wachten.
 1. Het tabblad **eID** staat al open: steek je kaart in de lezer.
 2. Geef je PIN en klik op **Aanmelden met eID**.
 
+De PIN geef je in 4 vakjes, net als de code van 6 cijfers bij 2FA: na elk cijfer spring je naar het volgende vakje,
+met backspace ga je terug en een geplakte PIN wordt over de vakjes verdeeld. De cijfers staan als bolletjes.
+
 Een eID met PIN is zelf al een tweede stap (iets wat je hebt én iets wat je weet), dus er is geen code uit de app nodig.
 Je e-mailadres moet wel bevestigd zijn.
 

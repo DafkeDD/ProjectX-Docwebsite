@@ -23,6 +23,10 @@ deux). Après 5 tentatives erronées, vous devez attendre un quart d'heure.
 1. L'onglet **eID** est déjà ouvert : insérez votre carte dans le lecteur.
 2. Entrez votre PIN et cliquez sur **Se connecter avec l'eID**.
 
+Vous entrez le PIN dans 4 cases, comme le code à 6 chiffres de la 2FA : après chaque chiffre, vous passez à la case
+suivante, la touche retour arrière vous ramène en arrière et un PIN collé est réparti sur les cases. Les chiffres
+s'affichent sous forme de points.
+
 Une eID avec PIN est déjà une deuxième étape à elle seule (quelque chose que vous avez et quelque chose que vous savez),
 aucun code de l'app n'est donc nécessaire. Votre adresse e-mail doit cependant être confirmée.
 
