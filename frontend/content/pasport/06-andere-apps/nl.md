@@ -40,8 +40,8 @@ hou je alleen de iconen over; je browser onthoudt dat. Zo koppel je een app:
 
 1. Klik op **Nieuwe koppelcode** (bij Koppelcodes of Apps). Vul in de popup eventueel de naam van de app in en klik op
    **Koppelcode maken**. Je ziet de code (bv. `PSP-ABCD-EFGH-JKMN-PQRS`) maar één keer, met het adres van de inlogserver
-   erbij; met het kopieericoon zet je hem op het klembord. Hij is 24 uur geldig. **Nieuwe code maken** maakt er meteen nog
-   een, **Klaar** sluit de popup.
+   erbij; met het kopieericoon zet je hem op het klembord. Hij is 24 uur geldig. **Nieuwe code maken** maakt er meteen
+   nog een, **Klaar** sluit de popup.
 2. Geef de code aan de app. De ProjectX CLI vraagt hem bij **Aansluiten op een OIDC-server**; een andere app stuurt hem
    zelf naar `POST /oidc/register`:
 
@@ -79,18 +79,18 @@ uitgenodigd worden; een nieuwe uitnodiging vervangt alleen een oudere voor dezel
 ## Leden, rollen en wie licenties mag kopen
 
 Op de pagina van een tenant beheert een beheerder zijn leden. Bij elk lid kiest hij de rol, **Beheerder** of
-**Gebruiker**, en met de schakelaar **Mag kopen** of een beheerder licenties mag kopen. Alleen een beheerder die het mag,
-ziet **Apps kopen** en de knoppen om licenties te kopen; de backend weigert het voor iedereen anders (`403 not-buyer`).
-De eerste beheerder van een tenant mag het meteen; wie later beheerder wordt, mag het pas als een beheerder het aanzet.
-Wie gebruiker wordt, mag niet meer kopen. Een tenant houdt altijd minstens één beheerder (`409 last-admin`) en minstens
-één beheerder die mag kopen (`409 last-buyer`). Een superadmin mag altijd kopen. Onder de naam rechtsboven staat
-**Superadmin**, **Beheerder** of **Gebruiker**.
+**Gebruiker**, en met de schakelaar **Mag kopen** of een beheerder licenties mag kopen. Alleen een beheerder die het
+mag, ziet **Apps kopen** en de knoppen om licenties te kopen; de backend weigert het voor iedereen anders
+(`403 not-buyer`). De eerste beheerder van een tenant mag het meteen; wie later beheerder wordt, mag het pas als een
+beheerder het aanzet. Wie gebruiker wordt, mag niet meer kopen. Een tenant houdt altijd minstens één beheerder
+(`409 last-admin`) en minstens één beheerder die mag kopen (`409 last-buyer`). Een superadmin mag altijd kopen. Onder de
+naam rechtsboven staat **Superadmin**, **Beheerder** of **Gebruiker**.
 
 ## Gebruikers beheren (superadmin)
 
 Bij **Gebruikers** klikt een superadmin op een naam. De pagina van die gebruiker toont of de eID ingelezen is (en
-wanneer), of 2FA aan staat, of het e-mailadres bevestigd is, wanneer hij laatst aanmeldde, hoeveel sessies open staan, en
-in welke tenants hij zit met welke rol. Elke actie vraagt eerst een bevestiging:
+wanneer), of 2FA aan staat, of het e-mailadres bevestigd is, wanneer hij laatst aanmeldde, hoeveel sessies open staan,
+en in welke tenants hij zit met welke rol. Elke actie vraagt eerst een bevestiging:
 
 - **Wachtwoord resetten:** een mail met een link om een nieuw wachtwoord te kiezen (1 uur geldig), zoals bij Wachtwoord
   vergeten.
@@ -105,14 +105,26 @@ in welke tenants hij zit met welke rol. Elke actie vraagt eerst een bevestiging:
 Elke app is multitenant: per tenant een eigen database, per app. Pasport houdt bij welke tenant welke app heeft, hoeveel
 licenties en hoe de database heet.
 
-- **Een prijs geven.** Bij **Apps** klikt een superadmin op **Prijs**: een prijs per licentie per maand, excl. btw (bv. `12,50`) en een korte
-  beschrijving. Zonder prijs is de app gratis en mag iedereen erin, zonder licentie.
-- **Apps kopen.** Een beheerder die licenties mag kopen, ziet in het menu **Apps kopen**: elke app met een prijs, als
+- **Een prijs geven.** Bij **Apps** klikt een superadmin op **Prijs**: een prijs per licentie per maand, excl. btw (bv.
+  `12,50`) en een korte beschrijving. Zonder prijs is de app gratis en mag iedereen erin, zonder licentie.
+- **Publiceren.** Een app met een prijs staat pas in **Apps kopen** als een superadmin hem publiceert: bij **Apps** de
+  schakelaar in de kolom **In de winkel**. Pas dan kan een tenant hem kopen of een demo aanvragen. Een gratis app kan je
+  niet publiceren (de schakelaar staat uit, met de uitleg). Haal je een app uit de winkel, dan kan niemand nieuw hem nog
+  kopen; een tenant die al een licentie heeft, houdt ze en kan verlengen of het aantal wijzigen. Apps die al een prijs
+  hadden vóór deze schakelaar er was, staan gepubliceerd.
+- **Testers.** Wil je een app laten testen voor hij gepubliceerd is, klik dan bij **Apps** op **Testers** en voeg iemand
+  toe met het e-mailadres van zijn account (een onbekend adres geeft een fout). Voor een tester is de app alsof hij
+  gepubliceerd is: hij staat in **Apps kopen**, en de tester kan een demo aanvragen of licenties kopen voor een tenant
+  waar hij mag kopen. Opent hij de app zonder licentie, dan kan hij op het scherm **Geen licentie** een demo aanvragen.
+  **Weghalen** haalt hem van de lijst; een licentie of demo die zijn tenant al heeft, blijft.
+- **Apps kopen.** Een beheerder die licenties mag kopen, ziet in het menu **Apps kopen**: elke gepubliceerde app, als
   kaart met de beschrijving en de prijs per stuk (met meer dan één tenant: een tabblad per tenant). **Licenties kopen**
-  (of **Aantal wijzigen**) opent een venster: het aantal en eventueel een kortingscode; per maand of per jaar, en Pasport toont meteen wat het kost: het
-  bedrag excl. btw, de btw (21%), het totaal, en tot wanneer de licentie dan loopt. Op de pagina van de tenant staat **Licenties**, met alleen de apps waarvoor de tenant licenties heeft (nog geen: een knop naar Apps kopen): hoeveel er zijn,
-  hoeveel in gebruik, de korting en (achter het oogje) de naam van de database (`<app>_<tenant>`, bv.
-  `notities_praktijk_de_linde`). Kopen kan alleen wie zijn eID al ingelezen heeft. Betalen gaat via de betaalpagina (zie [Facturatie](#facturatie)).
+  (of **Aantal wijzigen**) opent een venster: het aantal en eventueel een kortingscode; per maand of per jaar, en
+  Pasport toont meteen wat het kost: het bedrag excl. btw, de btw (21%), het totaal, en tot wanneer de licentie dan
+  loopt. Op de pagina van de tenant staat **Licenties**, met alleen de apps waarvoor de tenant licenties heeft (nog
+  geen: een knop naar Apps kopen): hoeveel er zijn, hoeveel in gebruik, de korting en (achter het oogje) de naam van de
+  database (`<app>_<tenant>`, bv. `notities_praktijk_de_linde`). Kopen kan alleen wie zijn eID al ingelezen heeft.
+  Betalen gaat via de betaalpagina (zie [Facturatie](#facturatie)).
 - **Wie mag erin.** Elk lid van de tenant krijgt de app vanzelf, met zijn rol in de tenant als app-rol (`admin` of
   `user`), zolang er licenties zijn: de eerste leden eerst. Wie geen licentie heeft (en geen superadmin is), krijgt bij
   het aanmelden `access_denied`.
@@ -120,8 +132,8 @@ licenties en hoe de database heet.
   nog aanmelden in die app, en een refresh token geeft `invalid_grant`. **Vrijgeven** zet het terug.
 - **Kortingscodes.** Bij **Kortingscodes** maakt een superadmin een code: een eigen code of een die Pasport kiest (bv.
   `K7QM-2XPA`), een percentage (**Gratis** zet het op 100%), voor één app of alle apps (ook een app die nog gratis is),
-  eventueel een maximum en een einddatum. Een tenant gebruikt een code één keer. Met de schakelaar zet je een code uit of
-  weer aan.
+  eventueel een maximum en een einddatum. Een tenant gebruikt een code één keer. Met de schakelaar zet je een code uit
+  of weer aan.
 
 De app krijgt de tenants van de gebruiker mee in de claim `tenants`, in het ID-token en in het access token:
 
@@ -137,10 +149,11 @@ De app opent dan de database van de tenant (en maakt hem aan als hij nog niet be
 
 In het menu staat **Facturatie**, voor een beheerder van een tenant (en een superadmin). Per tenant:
 
-- **Gegevens voor de factuur.** De naam, het ondernemingsnummer (verplicht, nagekeken), het btw-nummer (optioneel: een
-  praktijk met alleen vrijgestelde zorg is niet btw-plichtig), het adres en het e-mailadres voor facturen. Een
-  btw-nummer wordt nagekeken bij VIES (de Europese lijst van btw-nummers). Pasport kijkt ook of de praktijk op Peppol
-  staat. Kopen kan pas als deze gegevens er zijn; alleen een beheerder die licenties mag kopen, kan ze wijzigen.
+- **Gegevens voor de factuur.** De naam, het ondernemingsnummer of het btw-nummer (één van beide volstaat; het
+  btw-nummer is optioneel: een praktijk met alleen vrijgestelde zorg is niet btw-plichtig), het adres en het e-mailadres
+  voor facturen. Een btw-nummer wordt nagekeken bij VIES (de Europese lijst van btw-nummers). Pasport kijkt ook of de
+  praktijk op Peppol staat. Kopen kan pas als deze gegevens er zijn; alleen een beheerder die licenties mag kopen, kan
+  ze wijzigen.
 - **Mijn licenties.** Elke app met het aantal, per maand of per jaar, en de einddatum (of de demo). **Verlengen of
   wijzigen** opent het koopvenster.
 - **Facturen.** Elke factuur met haar nummer (`2026-0001`, per jaar zonder gaten), het bedrag (en excl. btw), hoe ze
@@ -148,21 +161,21 @@ In het menu staat **Facturatie**, voor een beheerder van een tenant (en een supe
 
 **Kopen.** Alle prijzen zijn excl. btw. Kopen kan voor een maand of een jaar: een nieuwe licentie loopt vanaf nu,
 verlengen telt een periode bij de einddatum, extra licenties kosten de prijs per dag tot de einddatum, en minder
-licenties gaat meteen en gratis (zonder terugbetaling). **Betalen** opent de betaalpagina (Bancontact, met een
-QR-code). Kost het niets (prijs 0 of 100% korting), dan is het meteen betaald. Na de betaling past Pasport de licentie
-toe en maakt de factuur.
+licenties gaat meteen en gratis (zonder terugbetaling). **Betalen** opent de betaalpagina (Bancontact, met een QR-code).
+Kost het niets (prijs 0 of 100% korting), dan is het meteen betaald. Na de betaling past Pasport de licentie toe en
+maakt de factuur.
 
 **De factuur versturen.** Staat de praktijk op Peppol, dan gaat de factuur via Peppol naar haar boekhoudprogramma (UBL,
 Peppol BIS Billing 3.0), met de pdf ook per mail. Anders per mail, met de pdf en het UBL-bestand.
 
 **Mijn bedrijf (verkoper).** Een superadmin vult bij **Facturatie** › **Mijn bedrijf** zijn eigen bedrijfsgegevens in:
-naam, ondernemingsnummer, btw-nummer (verplicht, nagekeken bij VIES), adres, e-mail en rekeningnummer (IBAN). Zonder
-kan niemand kopen. Daaronder staan alle facturen.
+naam, ondernemingsnummer of btw-nummer (één van beide volstaat, het andere volgt eruit; het btw-nummer wordt nagekeken
+bij VIES), adres, e-mail en rekeningnummer (IBAN). Zonder kan niemand kopen. Daaronder staan alle facturen.
 
 > **Nog niet echt.** De betaling is nagebootst: de betaalpagina heeft een knop **Betalen (test)** en er wordt niets
 > aangerekend. In productie kan je zo alleen kopen wat niets kost, tot er een betaalprovider (bv. Mollie) gekoppeld is.
-> Ook het versturen via Peppol is nagebootst tot er een Peppol Access Point gekozen is: het opzoeken werkt wel echt,
-> en de UBL wordt echt gemaakt. Sinds 1 januari 2026 zijn e-facturen via Peppol verplicht tussen Belgische bedrijven.
+> Ook het versturen via Peppol is nagebootst tot er een Peppol Access Point gekozen is: het opzoeken werkt wel echt, en
+> de UBL wordt echt gemaakt. Sinds 1 januari 2026 zijn e-facturen via Peppol verplicht tussen Belgische bedrijven.
 
 ## Een demo
 

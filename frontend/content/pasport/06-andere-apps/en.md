@@ -39,8 +39,8 @@ Appearance, light, dark or follow your system, and Language) and signs you out. 
 leaves only the icons; your browser remembers it. To link an app:
 
 1. Click **New link code** (on Link codes or Apps). In the popup, optionally fill in the app's name and click **Create
-   link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) only once, with the address of the sign-in server;
-   the copy icon puts it on the clipboard. It is valid for 24 hours. **Make a new code** makes another one right away,
+   link code**. You see the code (e.g. `PSP-ABCD-EFGH-JKMN-PQRS`) only once, with the address of the sign-in server; the
+   copy icon puts it on the clipboard. It is valid for 24 hours. **Make a new code** makes another one right away,
    **Done** closes the popup.
 2. Give the code to the app. The ProjectX CLI asks for it under **Connect to an OIDC server**; another app sends it to
    `POST /oidc/register` itself:
@@ -103,14 +103,26 @@ they are in with which role. Every action asks for confirmation first:
 Every app is multitenant: each tenant has its own database, per app. Pasport keeps track of which tenant has which app,
 how many licences and what the database is called.
 
-- **Setting a price.** Under **Apps** a superadmin clicks **Price**: a price per licence per month, excl. VAT (e.g. `12.50`) and a short
-  description. Without a price the app is free and anyone may use it, without a licence.
-- **Buying apps.** An admin who may buy licences sees **Buy apps** in the menu: every app with a price, as a card with
-  its description and price per seat (with more than one tenant: a tab per tenant). **Buy licences** (or **Change
-  number**) opens a dialog: the number and optionally a discount code; monthly or yearly, and Pasport shows the cost right away: the
-  amount excl. VAT, the VAT (21%), the total, and until when the licence then runs. The tenant's page has **Licences**, with only the apps the tenant has licences for (none yet: a button to Buy apps): how many there are, how many are in use, the
-  discount and (behind the eye icon) the database name (`<app>_<tenant>`, e.g. `notities_praktijk_de_linde`). Only
-  someone who has read their eID can buy. Paying goes through the payment page (see [Billing](#billing)).
+- **Setting a price.** Under **Apps** a superadmin clicks **Price**: a price per licence per month, excl. VAT (e.g.
+  `12.50`) and a short description. Without a price the app is free and anyone may use it, without a licence.
+- **Publishing.** An app with a price only shows up in **Buy apps** once a superadmin publishes it: under **Apps**, the
+  switch in the **In the store** column. Only then can a tenant buy it or request a demo. A free app cannot be published
+  (the switch is off, with an explanation). Take an app out of the store and no new tenant can buy it; a tenant that
+  already has a licence keeps it and can renew or change the number. Apps that already had a price before this switch
+  existed are published.
+- **Testers.** To let someone test an app before it is published, click **Testers** under **Apps** and add them with the
+  email address of their account (an unknown address gives an error). For a tester the app behaves as if it were
+  published: it shows up in **Buy apps**, and the tester can request a demo or buy licences for a tenant where they may
+  buy. If they open the app without a licence, they can request a demo on the **No licence** screen. **Remove** takes
+  them off the list; a licence or demo their tenant already has stays.
+- **Buying apps.** An admin who may buy licences sees **Buy apps** in the menu: every published app, as a card with its
+  description and price per seat (with more than one tenant: a tab per tenant). **Buy licences** (or **Change number**)
+  opens a dialog: the number and optionally a discount code; monthly or yearly, and Pasport shows the cost right away:
+  the amount excl. VAT, the VAT (21%), the total, and until when the licence then runs. The tenant's page has
+  **Licences**, with only the apps the tenant has licences for (none yet: a button to Buy apps): how many there are, how
+  many are in use, the discount and (behind the eye icon) the database name (`<app>_<tenant>`, e.g.
+  `notities_praktijk_de_linde`). Only someone who has read their eID can buy. Paying goes through the payment page (see
+  [Billing](#billing)).
 - **Who gets in.** Every member of the tenant gets the app automatically, with their tenant role as app role (`admin` or
   `user`), while there are licences: first members first. Anyone without a licence (who is not a superadmin) gets
   `access_denied` when signing in.
@@ -134,46 +146,46 @@ The app then opens the tenant's database (and creates it if it does not exist ye
 
 The menu has **Billing**, for a tenant admin (and a superadmin). Per tenant:
 
-- **Invoice details.** The name, the company number (required, checked), the VAT number (optional: a practice that
-  only provides exempt care isn't VAT registered), the address and the email address for invoices. A VAT number is
-  checked with VIES (the European list of VAT numbers). Pasport also looks up whether the practice is on Peppol. You
-  can only buy once these details are filled in; only an admin who may buy licences can change them.
-- **My licences.** Every app with the number of licences, monthly or yearly, and the end date (or the demo). **Renew
-  or change** opens the buy dialog.
+- **Invoice details.** The name, the company number or the VAT number (either one is enough; the VAT number is optional:
+  a practice that only provides exempt care isn't VAT registered), the address and the email address for invoices. A VAT
+  number is checked with VIES (the European list of VAT numbers). Pasport also looks up whether the practice is on
+  Peppol. You can only buy once these details are filled in; only an admin who may buy licences can change them.
+- **My licences.** Every app with the number of licences, monthly or yearly, and the end date (or the demo). **Renew or
+  change** opens the buy dialog.
 - **Invoices.** Every invoice with its number (`2026-0001`, per year without gaps), the amount (and excl. VAT), how it
   was sent, and the invoice as a **pdf** and as **UBL** (for accounting software).
 
-**Buying.** All prices are excl. VAT. You buy for a month or a year: a new licence runs from now, renewing adds a
-period to the end date, extra licences cost the price per day until the end date, and fewer licences take effect right
-away at no cost (no refund). **Pay** opens the payment page (Bancontact, with a QR code). If it costs nothing (price 0
-or a 100% discount), it's paid straight away. After payment Pasport applies the licence and creates the invoice.
+**Buying.** All prices are excl. VAT. You buy for a month or a year: a new licence runs from now, renewing adds a period
+to the end date, extra licences cost the price per day until the end date, and fewer licences take effect right away at
+no cost (no refund). **Pay** opens the payment page (Bancontact, with a QR code). If it costs nothing (price 0 or a 100%
+discount), it's paid straight away. After payment Pasport applies the licence and creates the invoice.
 
 **Sending the invoice.** If the practice is on Peppol, the invoice goes via Peppol to its accounting software (UBL,
 Peppol BIS Billing 3.0), with the pdf also by email. Otherwise by email, with the pdf and the UBL file.
 
 **My company (seller).** A superadmin fills in their own company details under **Billing** › **My company**: name,
-company number, VAT number (required, checked with VIES), address, email and bank account (IBAN). Without them nobody
-can buy. All invoices are listed below.
+company number or VAT number (either one is enough, the other follows from it; the VAT number is checked with VIES),
+address, email and bank account (IBAN). Without them nobody can buy. All invoices are listed below.
 
 > **Not real yet.** Payment is simulated: the payment page has a **Pay (test)** button and nothing is charged. In
-> production you can only buy what costs nothing until a payment provider (e.g. Mollie) is connected. Sending via
-> Peppol is also simulated until a Peppol Access Point is chosen: the lookup does work for real, and the UBL is really
-> created. Since 1 January 2026 e-invoices via Peppol are mandatory between Belgian businesses.
+> production you can only buy what costs nothing until a payment provider (e.g. Mollie) is connected. Sending via Peppol
+> is also simulated until a Peppol Access Point is chosen: the lookup does work for real, and the UBL is really created.
+> Since 1 January 2026 e-invoices via Peppol are mandatory between Belgian businesses.
 
 ## A demo
 
 A superadmin sets under **Apps** › **Price** how many days a demo lasts (14 by default, 0 = no demo, at most 90).
 
-- **No licence when signing in.** When someone signs in to an app for which none of their tenants has a licence,
-  Pasport shows the **No licence** screen (instead of `access_denied` straight away). Per tenant it shows what's
-  possible: **Request a demo (14 days)** for an admin who may buy licences, or a note to ask an admin. There's also a
-  button to **Buy apps**, and **Back to the app** (the app then gets `access_denied`). With `prompt=none` the app gets
+- **No licence when signing in.** When someone signs in to an app for which none of their tenants has a licence, Pasport
+  shows the **No licence** screen (instead of `access_denied` straight away). Per tenant it shows what's possible:
+  **Request a demo (14 days)** for an admin who may buy licences, or a note to ask an admin. There's also a button to
+  **Buy apps**, and **Back to the app** (the app then gets `access_denied`). With `prompt=none` the app gets
   `access_denied` straight away, without a screen.
-- **The demo.** A demo is a temporary licence for the whole tenant, with its own database. After requesting it, you
-  go straight on to the app. A tenant gets one demo per app. **Buy apps** shows **X days of demo left**.
-- **After the demo.** Members can still sign in, but only to read: the token has `"readOnly": true` for the tenant
-  (and during the demo `"demoEndsAt"` with the end date). An app made with ProjectX CLI then shows a message with
-  **Buy a licence** and refuses changes (`403 demo-ended`).
+- **The demo.** A demo is a temporary licence for the whole tenant, with its own database. After requesting it, you go
+  straight on to the app. A tenant gets one demo per app. **Buy apps** shows **X days of demo left**.
+- **After the demo.** Members can still sign in, but only to read: the token has `"readOnly": true` for the tenant (and
+  during the demo `"demoEndsAt"` with the end date). An app made with ProjectX CLI then shows a message with **Buy a
+  licence** and refuses changes (`403 demo-ended`).
 - **Buying after the demo.** When the tenant buys licences, the same database stays: the demo data is kept.
 
 ## Adding an app from the command line

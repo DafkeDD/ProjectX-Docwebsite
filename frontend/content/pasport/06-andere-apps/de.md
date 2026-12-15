@@ -84,10 +84,10 @@ kann in mehrere Mandanten eingeladen werden; eine neue Einladung ersetzt nur ein
 ## Mitglieder, Rollen und wer Lizenzen kaufen darf
 
 Auf der Seite eines Mandanten verwaltet ein Administrator die Mitglieder. Für jedes Mitglied wählt er die Rolle,
-**Administrator** oder **Benutzer**, und mit dem Schalter **Darf kaufen**, ob ein Administrator Lizenzen kaufen darf. Nur
-ein Administrator, der es darf, sieht **Apps kaufen** und die Schaltflächen zum Kaufen; das Backend lehnt alle anderen ab
-(`403 not-buyer`). Der erste Administrator eines Mandanten darf sofort kaufen; wer später Administrator wird, darf es
-erst, wenn ein Administrator es einschaltet. Wer Benutzer wird, darf nicht mehr kaufen. Ein Mandant behält immer
+**Administrator** oder **Benutzer**, und mit dem Schalter **Darf kaufen**, ob ein Administrator Lizenzen kaufen darf.
+Nur ein Administrator, der es darf, sieht **Apps kaufen** und die Schaltflächen zum Kaufen; das Backend lehnt alle
+anderen ab (`403 not-buyer`). Der erste Administrator eines Mandanten darf sofort kaufen; wer später Administrator wird,
+darf es erst, wenn ein Administrator es einschaltet. Wer Benutzer wird, darf nicht mehr kaufen. Ein Mandant behält immer
 mindestens einen Administrator (`409 last-admin`) und mindestens einen Administrator, der kaufen darf
 (`409 last-buyer`). Ein Superadmin darf immer kaufen. Unter dem Namen oben rechts steht **Superadmin**,
 **Administrator** oder **Benutzer**.
@@ -111,15 +111,28 @@ Sitzungen offen sind und in welchen Mandanten er mit welcher Rolle ist. Jede Akt
 Jede App ist mandantenfähig: Jeder Mandant hat eine eigene Datenbank, pro App. Pasport hält fest, welcher Mandant welche
 App hat, wie viele Lizenzen und wie die Datenbank heißt.
 
-- **Einen Preis festlegen.** Unter **Apps** klickt ein Superadmin auf **Preis**: ein Preis pro Lizenz pro Monat, exkl. MwSt. (z. B. `12,50`)
-  und eine kurze Beschreibung. Ohne Preis ist die App kostenlos und jeder darf sie nutzen, ohne Lizenz.
-- **Apps kaufen.** Ein Administrator, der Lizenzen kaufen darf, sieht im Menü **Apps kaufen**: jede App mit einem
-  Preis, als Karte mit Beschreibung und Preis pro Lizenz (bei mehreren Mandanten: ein Tab pro Mandant). **Lizenzen
-  kaufen** (oder **Anzahl ändern**) öffnet ein Fenster: die Anzahl und optional ein Rabattcode; monatlich oder jährlich, und Pasport zeigt
-  sofort die Kosten: den Betrag exkl. MwSt., die MwSt. (21 %), den Gesamtbetrag und bis wann die Lizenz dann läuft. Die Seite des Mandanten zeigt **Lizenzen**, nur mit den Apps, für die der Mandant Lizenzen hat (noch keine: eine Schaltfläche zu Apps kaufen): wie viele es gibt,
-  wie viele genutzt werden, den Rabatt und (hinter dem Augensymbol) den Namen der Datenbank (`<app>_<tenant>`, z. B.
-  `notities_praktijk_de_linde`). Kaufen kann nur, wer seine eID bereits eingelesen hat. Bezahlt wird über die
-  Zahlungsseite (siehe [Abrechnung](#abrechnung)).
+- **Einen Preis festlegen.** Unter **Apps** klickt ein Superadmin auf **Preis**: ein Preis pro Lizenz pro Monat, exkl.
+  MwSt. (z. B. `12,50`) und eine kurze Beschreibung. Ohne Preis ist die App kostenlos und jeder darf sie nutzen, ohne
+  Lizenz.
+- **Veröffentlichen.** Eine App mit einem Preis erscheint erst unter **Apps kaufen**, wenn ein Superadmin sie
+  veröffentlicht: unter **Apps** der Schalter in der Spalte **Im Shop**. Erst dann kann ein Mandant sie kaufen oder eine
+  Demo anfordern. Eine kostenlose App kann nicht veröffentlicht werden (der Schalter ist aus, mit einer Erklärung).
+  Nehmen Sie eine App aus dem Shop, kann kein neuer Mandant sie mehr kaufen; ein Mandant mit einer Lizenz behält sie und
+  kann verlängern oder die Anzahl ändern. Apps, die schon vor diesem Schalter einen Preis hatten, sind veröffentlicht.
+- **Tester.** Um eine App vor der Veröffentlichung testen zu lassen, klicken Sie unter **Apps** auf **Tester** und fügen
+  jemanden mit der E-Mail-Adresse seines Kontos hinzu (eine unbekannte Adresse ergibt einen Fehler). Für einen Tester
+  verhält sich die App, als wäre sie veröffentlicht: Sie erscheint unter **Apps kaufen**, und der Tester kann eine Demo
+  anfordern oder Lizenzen für einen Mandanten kaufen, für den er kaufen darf. Öffnet er die App ohne Lizenz, kann er auf
+  dem Bildschirm **Keine Lizenz** eine Demo anfordern. **Entfernen** nimmt ihn von der Liste; eine Lizenz oder Demo, die
+  sein Mandant schon hat, bleibt.
+- **Apps kaufen.** Ein Administrator, der Lizenzen kaufen darf, sieht im Menü **Apps kaufen**: jede veröffentlichte App,
+  als Karte mit Beschreibung und Preis pro Lizenz (bei mehreren Mandanten: ein Tab pro Mandant). **Lizenzen kaufen**
+  (oder **Anzahl ändern**) öffnet ein Fenster: die Anzahl und optional ein Rabattcode; monatlich oder jährlich, und
+  Pasport zeigt sofort die Kosten: den Betrag exkl. MwSt., die MwSt. (21 %), den Gesamtbetrag und bis wann die Lizenz
+  dann läuft. Die Seite des Mandanten zeigt **Lizenzen**, nur mit den Apps, für die der Mandant Lizenzen hat (noch
+  keine: eine Schaltfläche zu Apps kaufen): wie viele es gibt, wie viele genutzt werden, den Rabatt und (hinter dem
+  Augensymbol) den Namen der Datenbank (`<app>_<tenant>`, z. B. `notities_praktijk_de_linde`). Kaufen kann nur, wer
+  seine eID bereits eingelesen hat. Bezahlt wird über die Zahlungsseite (siehe [Abrechnung](#abrechnung)).
 - **Wer Zugang hat.** Jedes Mitglied des Mandanten erhält die App automatisch, mit seiner Rolle im Mandanten als
   App-Rolle (`admin` oder `user`), solange es Lizenzen gibt: die ersten Mitglieder zuerst. Wer keine Lizenz hat (und
   kein Superadmin ist), erhält bei der Anmeldung `access_denied`.
@@ -127,8 +140,8 @@ App hat, wie viele Lizenzen und wie die Datenbank heißt.
   diesem Mandanten mehr bei der App anmelden, und ein Refresh-Token ergibt `invalid_grant`. **Freigeben** macht das
   rückgängig.
 - **Rabattcodes.** Unter **Rabattcodes** erstellt ein Superadmin einen Code: einen eigenen oder einen, den Pasport wählt
-  (z. B. `K7QM-2XPA`), einen Prozentsatz (**Kostenlos** setzt ihn auf 100 %), für eine App oder alle Apps (auch eine App,
-  die noch kostenlos ist), optional ein Maximum und ein Enddatum. Ein Mandant verwendet einen Code einmal. Mit dem
+  (z. B. `K7QM-2XPA`), einen Prozentsatz (**Kostenlos** setzt ihn auf 100 %), für eine App oder alle Apps (auch eine
+  App, die noch kostenlos ist), optional ein Maximum und ein Enddatum. Ein Mandant verwendet einen Code einmal. Mit dem
   Schalter deaktivieren oder aktivieren Sie einen Code.
 
 Die App erhält die Mandanten des Benutzers in der Claim `tenants`, im ID-Token und im Access-Token:
@@ -145,15 +158,15 @@ Die App öffnet dann die Datenbank des Mandanten (und legt sie an, wenn es sie n
 
 Im Menü steht **Abrechnung**, für einen Administrator eines Mandanten (und einen Superadmin). Pro Mandant:
 
-- **Rechnungsdaten.** Der Name, die Unternehmensnummer (Pflicht, geprüft), die USt-IdNr. (optional: Eine Praxis, die
-  nur befreite Pflegeleistungen erbringt, ist nicht mehrwertsteuerpflichtig), die Adresse und die E-Mail-Adresse für
-  Rechnungen. Eine USt-IdNr. wird bei VIES geprüft (dem europäischen Verzeichnis der USt-IdNrn.). Pasport prüft auch, ob
-  die Praxis auf Peppol ist. Kaufen ist erst möglich, wenn diese Daten ausgefüllt sind; nur ein Administrator, der
-  Lizenzen kaufen darf, kann sie ändern.
-- **Meine Lizenzen.** Jede App mit der Anzahl, monatlich oder jährlich, und dem Enddatum (oder der Demo).
-  **Verlängern oder ändern** öffnet das Kauffenster.
-- **Rechnungen.** Jede Rechnung mit ihrer Nummer (`2026-0001`, pro Jahr lückenlos), dem Betrag (auch exkl. MwSt.),
-  wie sie versendet wurde, und die Rechnung als **PDF** und als **UBL** (für eine Buchhaltungssoftware).
+- **Rechnungsdaten.** Der Name, die Unternehmensnummer oder die USt-IdNr. (eines von beiden genügt; die USt-IdNr. ist
+  optional: Eine Praxis, die nur befreite Pflegeleistungen erbringt, ist nicht mehrwertsteuerpflichtig), die Adresse und
+  die E-Mail-Adresse für Rechnungen. Eine USt-IdNr. wird bei VIES geprüft (dem europäischen Verzeichnis der USt-IdNrn.).
+  Pasport prüft auch, ob die Praxis auf Peppol ist. Kaufen ist erst möglich, wenn diese Daten ausgefüllt sind; nur ein
+  Administrator, der Lizenzen kaufen darf, kann sie ändern.
+- **Meine Lizenzen.** Jede App mit der Anzahl, monatlich oder jährlich, und dem Enddatum (oder der Demo). **Verlängern
+  oder ändern** öffnet das Kauffenster.
+- **Rechnungen.** Jede Rechnung mit ihrer Nummer (`2026-0001`, pro Jahr lückenlos), dem Betrag (auch exkl. MwSt.), wie
+  sie versendet wurde, und die Rechnung als **PDF** und als **UBL** (für eine Buchhaltungssoftware).
 
 **Kaufen.** Alle Preise sind exkl. MwSt. Sie kaufen für einen Monat oder ein Jahr: Eine neue Lizenz läuft ab jetzt,
 Verlängern fügt dem Enddatum einen Zeitraum hinzu, zusätzliche Lizenzen kosten den Preis pro Tag bis zum Enddatum, und
@@ -165,8 +178,9 @@ Lizenz an und erstellt die Rechnung.
 Peppol BIS Billing 3.0), mit dem PDF auch per E-Mail. Sonst per E-Mail, mit dem PDF und der UBL-Datei.
 
 **Mein Unternehmen (Verkäufer).** Ein Superadmin füllt unter **Abrechnung** › **Mein Unternehmen** die Daten seines
-eigenen Unternehmens aus: Name, Unternehmensnummer, USt-IdNr. (Pflicht, bei VIES geprüft), Adresse, E-Mail und
-Kontonummer (IBAN). Ohne sie kann niemand kaufen. Darunter stehen alle Rechnungen.
+eigenen Unternehmens aus: Name, Unternehmensnummer oder USt-IdNr. (eines von beiden genügt, das andere ergibt sich
+daraus; die USt-IdNr. wird bei VIES geprüft), Adresse, E-Mail und Kontonummer (IBAN). Ohne sie kann niemand kaufen.
+Darunter stehen alle Rechnungen.
 
 > **Noch nicht echt.** Die Zahlung ist simuliert: Die Zahlungsseite hat eine Schaltfläche **Bezahlen (Test)**, und es
 > wird nichts berechnet. In Produktion können Sie so nur kaufen, was nichts kostet, bis ein Zahlungsanbieter (z. B.
@@ -176,13 +190,14 @@ Kontonummer (IBAN). Ohne sie kann niemand kaufen. Darunter stehen alle Rechnunge
 
 ## Eine Demo
 
-Ein Superadmin legt unter **Apps** › **Preis** fest, wie viele Tage eine Demo dauert (standardmäßig 14, 0 = keine Demo, höchstens 90).
+Ein Superadmin legt unter **Apps** › **Preis** fest, wie viele Tage eine Demo dauert (standardmäßig 14, 0 = keine Demo,
+höchstens 90).
 
 - **Keine Lizenz bei der Anmeldung.** Meldet sich jemand bei einer App an, für die keiner seiner Tenants eine Lizenz
   hat, zeigt Pasport den Bildschirm **Keine Lizenz** (statt sofort `access_denied`). Pro Tenant steht dort, was möglich
   ist: **Demo anfordern (14 Tage)** für einen Administrator, der Lizenzen kaufen darf, oder der Hinweis, einen
-  Administrator zu fragen. Es gibt auch eine Schaltfläche zu **Apps kaufen** und **Zurück zur App** (die App erhält
-  dann `access_denied`). Mit `prompt=none` erhält die App sofort `access_denied`, ohne Bildschirm.
+  Administrator zu fragen. Es gibt auch eine Schaltfläche zu **Apps kaufen** und **Zurück zur App** (die App erhält dann
+  `access_denied`). Mit `prompt=none` erhält die App sofort `access_denied`, ohne Bildschirm.
 - **Die Demo.** Eine Demo ist eine befristete Lizenz für den ganzen Tenant, mit einer eigenen Datenbank. Nach der
   Anforderung geht es direkt weiter zur App. Ein Tenant erhält eine Demo pro App. **Apps kaufen** zeigt **Noch X Tage
   Demo**.

@@ -43,8 +43,8 @@ garde que les icônes ; votre navigateur s’en souvient. Pour lier une app :
 
 1. Cliquez sur **Nouveau code de liaison** (dans Codes de liaison ou Apps). Dans la fenêtre, indiquez éventuellement le
    nom de l'app et cliquez sur **Créer un code de liaison**. Vous ne voyez le code (par ex. `PSP-ABCD-EFGH-JKMN-PQRS`)
-   qu'une fois, avec l'adresse du serveur de connexion ; l'icône de copie le met dans le presse-papiers. Il est valable 24
-   heures. **Créer un nouveau code** en crée tout de suite un autre, **Terminé** ferme la fenêtre.
+   qu'une fois, avec l'adresse du serveur de connexion ; l'icône de copie le met dans le presse-papiers. Il est valable
+   24 heures. **Créer un nouveau code** en crée tout de suite un autre, **Terminé** ferme la fenêtre.
 2. Donnez le code à l'app. La ProjectX CLI le demande sous **Se brancher sur un serveur OIDC** ; une autre app l'envoie
    elle-même à `POST /oidc/register` :
 
@@ -87,16 +87,16 @@ Sur la page d'un tenant, un administrateur gère les membres. Pour chaque membre
 ou **Utilisateur**, et avec l'interrupteur **Peut acheter** si un administrateur peut acheter des licences. Seul un
 administrateur autorisé voit **Acheter des apps** et les boutons pour acheter des licences ; le backend refuse tous les
 autres (`403 not-buyer`). Le premier administrateur d'un tenant peut acheter tout de suite ; celui qui devient
-administrateur plus tard ne le peut qu'une fois qu'un administrateur l'active. Celui qui devient utilisateur ne peut plus
-acheter. Un tenant garde toujours au moins un administrateur (`409 last-admin`) et au moins un administrateur qui peut
-acheter (`409 last-buyer`). Un superadmin peut toujours acheter. Sous le nom en haut à droite figure **Superadmin**,
-**Administrateur** ou **Utilisateur**.
+administrateur plus tard ne le peut qu'une fois qu'un administrateur l'active. Celui qui devient utilisateur ne peut
+plus acheter. Un tenant garde toujours au moins un administrateur (`409 last-admin`) et au moins un administrateur qui
+peut acheter (`409 last-buyer`). Un superadmin peut toujours acheter. Sous le nom en haut à droite figure
+**Superadmin**, **Administrateur** ou **Utilisateur**.
 
 ## Gérer les utilisateurs (superadmin)
 
-Dans **Utilisateurs**, un superadmin clique sur un nom. La page de cet utilisateur indique si l'eID a été lue (et quand),
-si la 2FA est activée, si l'adresse e-mail est confirmée, quand il s'est connecté pour la dernière fois, combien de
-sessions sont ouvertes, et dans quels tenants il se trouve avec quel rôle. Chaque action demande d'abord une
+Dans **Utilisateurs**, un superadmin clique sur un nom. La page de cet utilisateur indique si l'eID a été lue (et
+quand), si la 2FA est activée, si l'adresse e-mail est confirmée, quand il s'est connecté pour la dernière fois, combien
+de sessions sont ouvertes, et dans quels tenants il se trouve avec quel rôle. Chaque action demande d'abord une
 confirmation :
 
 - **Réinitialiser le mot de passe :** un e-mail avec un lien pour choisir un nouveau mot de passe (valable 1 heure),
@@ -112,15 +112,28 @@ confirmation :
 Chaque app est multitenant : chaque tenant a sa propre base de données, par app. Pasport garde la trace de quel tenant a
 quelle app, combien de licences et le nom de la base de données.
 
-- **Fixer un prix.** Dans **Apps**, un superadmin clique sur **Prix** : un prix par licence par mois, HTVA (p. ex. `12,50`) et une
-  courte description. Sans prix, l'app est gratuite et tout le monde peut l'utiliser, sans licence.
+- **Fixer un prix.** Dans **Apps**, un superadmin clique sur **Prix** : un prix par licence par mois, HTVA (p. ex.
+  `12,50`) et une courte description. Sans prix, l'app est gratuite et tout le monde peut l'utiliser, sans licence.
+- **Publier.** Une app avec un prix n'apparaît dans **Acheter des apps** qu'une fois publiée par un superadmin : sous
+  **Apps**, l'interrupteur de la colonne **Dans la boutique**. Ce n'est qu'alors qu'un tenant peut l'acheter ou demander
+  une démo. Une app gratuite ne peut pas être publiée (l'interrupteur est désactivé, avec une explication). Si vous
+  retirez une app de la boutique, aucun nouveau tenant ne peut l'acheter ; un tenant qui a déjà une licence la garde et
+  peut la prolonger ou en changer le nombre. Les apps qui avaient déjà un prix avant cet interrupteur sont publiées.
+- **Testeurs.** Pour faire tester une app avant sa publication, cliquez sur **Testeurs** sous **Apps** et ajoutez
+  quelqu'un avec l'adresse e-mail de son compte (une adresse inconnue donne une erreur). Pour un testeur, l'app se
+  comporte comme si elle était publiée : elle apparaît dans **Acheter des apps**, et le testeur peut demander une démo
+  ou acheter des licences pour un tenant où il peut acheter. S'il ouvre l'app sans licence, il peut demander une démo
+  sur l'écran **Pas de licence**. **Retirer** l'enlève de la liste ; une licence ou une démo que son tenant a déjà
+  reste.
 - **Acheter des apps.** Un administrateur autorisé à acheter des licences voit **Acheter des apps** dans le menu :
-  chaque app avec un prix, sous forme de carte avec sa description et le prix par licence (avec plusieurs tenants : un
-  onglet par tenant). **Acheter des licences** (ou **Modifier le nombre**) ouvre une fenêtre : le nombre et
-  éventuellement un code de réduction ; mensuel ou annuel, et Pasport affiche tout de suite le coût : le
-  montant HTVA, la TVA (21 %), le total, et jusqu'à quand la licence court alors. La page du tenant affiche **Licences**, uniquement les apps pour lesquelles le tenant a des licences (aucune : un bouton vers Acheter des apps) : combien il y en a, combien sont utilisées, la réduction et
-  (derrière l'icône en forme d'œil) le nom de la base de données (`<app>_<tenant>`, p. ex. `notities_praktijk_de_linde`).
-  Seul quelqu'un qui a lu son eID peut acheter. Le paiement passe par la page de paiement (voir [Facturation](#facturation)).
+  chaque app publiée, sous forme de carte avec sa description et le prix par licence (avec plusieurs tenants : un onglet
+  par tenant). **Acheter des licences** (ou **Modifier le nombre**) ouvre une fenêtre : le nombre et éventuellement un
+  code de réduction ; mensuel ou annuel, et Pasport affiche tout de suite le coût : le montant HTVA, la TVA (21 %), le
+  total, et jusqu'à quand la licence court alors. La page du tenant affiche **Licences**, uniquement les apps pour
+  lesquelles le tenant a des licences (aucune : un bouton vers Acheter des apps) : combien il y en a, combien sont
+  utilisées, la réduction et (derrière l'icône en forme d'œil) le nom de la base de données (`<app>_<tenant>`, p. ex.
+  `notities_praktijk_de_linde`). Seul quelqu'un qui a lu son eID peut acheter. Le paiement passe par la page de paiement
+  (voir [Facturation](#facturation)).
 - **Qui a accès.** Chaque membre du tenant reçoit l'app automatiquement, avec son rôle dans le tenant comme rôle dans
   l'app (`admin` ou `user`), tant qu'il y a des licences : les premiers membres d'abord. Sans licence (et sans être
   superadmin), la connexion donne `access_denied`.
@@ -145,11 +158,11 @@ L'app ouvre alors la base de données du tenant (et la crée si elle n'existe pa
 
 Le menu contient **Facturation**, pour un administrateur de tenant (et un superadmin). Pour chaque tenant :
 
-- **Données de facturation.** Le nom, le numéro d'entreprise (obligatoire, vérifié), le numéro de TVA (facultatif : un
-  cabinet qui ne fournit que des soins exonérés n'est pas assujetti à la TVA), l'adresse et l'adresse e-mail pour les
-  factures. Un numéro de TVA est vérifié auprès de VIES (la liste européenne des numéros de TVA). Pasport vérifie aussi
-  si le cabinet est sur Peppol. L'achat n'est possible qu'une fois ces données remplies ; seul un administrateur
-  autorisé à acheter des licences peut les modifier.
+- **Données de facturation.** Le nom, le numéro d'entreprise ou le numéro de TVA (l'un des deux suffit ; le numéro de
+  TVA est facultatif : un cabinet qui ne fournit que des soins exonérés n'est pas assujetti à la TVA), l'adresse et
+  l'adresse e-mail pour les factures. Un numéro de TVA est vérifié auprès de VIES (la liste européenne des numéros de
+  TVA). Pasport vérifie aussi si le cabinet est sur Peppol. L'achat n'est possible qu'une fois ces données remplies ;
+  seul un administrateur autorisé à acheter des licences peut les modifier.
 - **Mes licences.** Chaque app avec le nombre de licences, mensuel ou annuel, et la date de fin (ou la démo).
   **Prolonger ou modifier** ouvre la fenêtre d'achat.
 - **Factures.** Chaque facture avec son numéro (`2026-0001`, par année sans trous), le montant (et HTVA), comment elle a
@@ -165,27 +178,29 @@ payé tout de suite. Après le paiement, Pasport applique la licence et établit
 Peppol BIS Billing 3.0), avec le pdf aussi par e-mail. Sinon par e-mail, avec le pdf et le fichier UBL.
 
 **Mon entreprise (vendeur).** Un superadmin remplit les données de sa propre entreprise dans **Facturation** › **Mon
-entreprise** : nom, numéro d'entreprise, numéro de TVA (obligatoire, vérifié auprès de VIES), adresse, e-mail et numéro
-de compte (IBAN). Sans elles, personne ne peut acheter. Toutes les factures sont listées en dessous.
+entreprise** : nom, numéro d'entreprise ou numéro de TVA (l'un des deux suffit, l'autre en découle ; le numéro de TVA
+est vérifié auprès de VIES), adresse, e-mail et numéro de compte (IBAN). Sans elles, personne ne peut acheter. Toutes
+les factures sont listées en dessous.
 
 > **Pas encore réel.** Le paiement est simulé : la page de paiement a un bouton **Payer (test)** et rien n'est facturé.
-> En production, on ne peut acheter que ce qui ne coûte rien tant qu'aucun prestataire de paiement (p. ex. Mollie)
-> n'est connecté. L'envoi via Peppol est aussi simulé tant qu'aucun Peppol Access Point n'est choisi : la recherche
-> fonctionne réellement, et l'UBL est réellement créé. Depuis le 1er janvier 2026, les factures électroniques via
-> Peppol sont obligatoires entre entreprises belges.
+> En production, on ne peut acheter que ce qui ne coûte rien tant qu'aucun prestataire de paiement (p. ex. Mollie) n'est
+> connecté. L'envoi via Peppol est aussi simulé tant qu'aucun Peppol Access Point n'est choisi : la recherche fonctionne
+> réellement, et l'UBL est réellement créé. Depuis le 1er janvier 2026, les factures électroniques via Peppol sont
+> obligatoires entre entreprises belges.
 
 ## Une démo
 
-Un superadmin règle sous **Apps** › **Prix** combien de jours dure une démo (14 par défaut, 0 = pas de démo, 90 au maximum).
+Un superadmin règle sous **Apps** › **Prix** combien de jours dure une démo (14 par défaut, 0 = pas de démo, 90 au
+maximum).
 
 - **Pas de licence à la connexion.** Quand quelqu'un se connecte à une app pour laquelle aucun de ses tenants n'a de
   licence, Pasport affiche l'écran **Pas de licence** (au lieu de `access_denied` directement). Pour chaque tenant, il
-  montre ce qui est possible : **Demander une démo (14 jours)** pour un administrateur autorisé à acheter, ou la
-  demande à un administrateur. Il y a aussi un bouton vers **Acheter des apps**, et **Retour à l'app** (l'app reçoit
-  alors `access_denied`). Avec `prompt=none`, l'app reçoit `access_denied` directement, sans écran.
+  montre ce qui est possible : **Demander une démo (14 jours)** pour un administrateur autorisé à acheter, ou la demande
+  à un administrateur. Il y a aussi un bouton vers **Acheter des apps**, et **Retour à l'app** (l'app reçoit alors
+  `access_denied`). Avec `prompt=none`, l'app reçoit `access_denied` directement, sans écran.
 - **La démo.** Une démo est une licence temporaire pour tout le tenant, avec sa propre base de données. Après la
-  demande, on continue directement vers l'app. Un tenant reçoit une démo par app. **Acheter des apps** affiche
-  **Encore X jours de démo**.
+  demande, on continue directement vers l'app. Un tenant reçoit une démo par app. **Acheter des apps** affiche **Encore
+  X jours de démo**.
 - **Après la démo.** Les membres peuvent encore se connecter, mais seulement en lecture : le jeton contient
   `"readOnly": true` pour le tenant (et pendant la démo `"demoEndsAt"` avec la date de fin). Une app de ProjectX CLI
   affiche alors un message avec **Acheter une licence** et refuse les modifications (`403 demo-ended`).
