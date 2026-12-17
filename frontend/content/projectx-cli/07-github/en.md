@@ -22,7 +22,8 @@ Nothing happens on GitHub during the installation. At the end the CLI asks:
 If you say **yes**, the CLI:
 
 1. sets up git in your project folder (branch `main`)
-2. creates a `.gitignore`, so `node_modules`, builds, test reports and the TypeScript build files (`*.tsbuildinfo`) stay out
+2. creates a `.gitignore`, so `node_modules`, builds, test reports and the TypeScript build files (`*.tsbuildinfo`) stay
+   out
 3. makes the first commit, with frontend and backend together
 4. creates the repo on GitHub and pushes everything
 
@@ -38,3 +39,8 @@ gh auth login
 
 If `gh` isn't on your computer, or you aren't logged in, the CLI tells you what to do and installs your project without
 pushing.
+
+## After the push
+
+The CLI also creates the `developer` branch (the new default branch) and the labels `functie` and `fout`, so you can
+work with [tickets](/projectx-cli/tickets) right away.
