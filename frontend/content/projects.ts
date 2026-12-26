@@ -38,5 +38,16 @@ export const PROJECTS: Project[] = [
             fr: 'Une connexion sécurisée pour toutes les apps ProjectX : inscription avec votre eID, connexion avec 2FA ou eID + PIN.',
             de: 'Eine sichere Anmeldung für alle ProjectX-Apps: Registrierung mit der eID, Anmeldung mit 2FA oder eID + PIN.'
         }
+    },
+    {
+        slug: 'kidicare',
+        name: 'KidiCare',
+        icon: 'smile',
+        description: {
+            nl: 'De app voor kinderopvang: kinderen, aanwezigheid, berichten en facturen, met een eigen app voor ouders.',
+            en: 'The app for childcare: children, attendance, messages and invoices, with a separate app for parents.',
+            fr: 'L’app pour la garde d’enfants : enfants, présences, messages et factures, avec une app pour les parents.',
+            de: 'Die App für die Kinderbetreuung: Kinder, Anwesenheit, Nachrichten und Rechnungen, mit einer eigenen App für Eltern.'
+        }
     }
 ]

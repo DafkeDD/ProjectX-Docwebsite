@@ -6,8 +6,8 @@ description: Choisissez un autre style sur la page, ou changez le style par déf
 ## Sur la page
 
 Avec Next.js, vous choisissez le style dans les **Paramètres** (en haut à droite), avec HTML dans la liste de la page
-d'accueil. Il y a six styles : DafkeDD, Neutraal, Oceaan, Roos, Bos et Terra. Si vous choisissez un autre style, les couleurs et la police changent tout de suite. Le navigateur retient votre choix, même après un
-rechargement.
+d'accueil. Il y a six styles : DafkeDD, Neutraal, Oceaan, Roos, Bos et Terra. Si vous choisissez un autre style, les
+couleurs et la police changent tout de suite. Le navigateur retient votre choix, même après un rechargement.
 
 ## Le style par défaut de votre projet
 
@@ -34,13 +34,16 @@ Le CLI modifie le style par défaut dans les fichiers qu'il a créés et les met
 Avec Next.js, ProjectX UI est obligatoire (le CLI ne le demande plus), et donc aussi le design ProjectX : chaque app se
 ressemble, comme Pasport. Chaque page se trouve dans le même cadre (`frontend/src/components/app`) :
 
-- à gauche une **barre latérale** avec les pages de `src/lib/nav.ts` ; le **bouton hamburger** la replie pour ne
-  garder que les icônes (le navigateur s'en souvient ; le nom d'une page apparaît alors dans la couleur d'accent), sur un smartphone c'est un menu ;
-- en haut au centre le **champ de recherche** (aussi avec Ctrl K ou ⌘K) : il trouve chaque page de `src/lib/nav.ts`, et vous
-  ajoutez vos propres résultats dans `src/components/app/search-field.tsx` ;
-- en haut la petite **cloche** (celle de ProjectX UI, avec un point rouge) des notifications (branchez vos propres notifications dans `src/lib/notifications.ts`) ;
-- à droite le **compte** : avec un backend qui gère la connexion votre nom et votre e-mail à côté de votre avatar, avec Se déconnecter dans le menu, et toujours
-  les **Paramètres** avec Apparence (clair, sombre ou système), Style et Langue dans une seule fenêtre.
+- à gauche une **barre latérale** avec les pages de `src/lib/nav.ts` ; le **bouton hamburger** la replie pour ne garder
+  que les icônes (le navigateur s'en souvient ; le nom d'une page apparaît alors dans la couleur d'accent), sur un
+  smartphone c'est un menu ;
+- en haut au centre le **champ de recherche** (aussi avec Ctrl K ou ⌘K) : il trouve chaque page de `src/lib/nav.ts`, et
+  vous ajoutez vos propres résultats dans `src/components/app/search-field.tsx` ;
+- en haut la petite **cloche** (celle de ProjectX UI, avec un point rouge) des notifications (branchez vos propres
+  notifications dans `src/lib/notifications.ts`) ;
+- à droite le **compte** : avec un backend qui gère la connexion votre nom et votre e-mail à côté de votre avatar, avec
+  Se déconnecter dans le menu, et toujours les **Paramètres** avec Apparence (clair, sombre ou système), Style et Langue
+  dans une seule fenêtre.
 
 Le contenu fait au maximum 1400 px de large.
 
@@ -72,4 +75,32 @@ projectx design
 ```
 
 Cela ajoute `DESIGN.md`, la skill, `npm run check:design` et le hook Stop, et lance tout de suite le contrôle : vous
-voyez ce qui ne correspond pas encore. Le relancer met à jour le guide, la skill et le contrôle vers la dernière version.
+voyez ce qui ne correspond pas encore. Le relancer met à jour le guide, la skill et le contrôle vers la dernière
+version.
+
+## Toujours une visite guidée
+
+Chaque app reçoit une visite guidée, sans question. Qui utilise l’app pour la première fois la voit automatiquement ;
+avec une connexion, c’est après la première connexion. On peut toujours la passer, avec le bouton, la croix ou Échap.
+Pour la relancer : en haut à droite, **Visite guidée**.
+
+Chaque page de `src/lib/nav.ts` est automatiquement une étape. Pour une nouvelle page, vous écrivez seulement le texte,
+dans les quatre langues :
+
+```json
+{ "app": { "tour": { "steps": { "clients": { "title": "Clients", "body": "Tous vos clients." } } } } }
+```
+
+- C’est la règle 8 de `DESIGN.md` : `npm run check:design` échoue sans visite guidée, ou si une page n’a pas d’étape.
+- Avec une base de données et une connexion, le backend retient par utilisateur qui l’a vue (`POST /api/auth/tour`),
+  donc aussi sur un autre appareil. Sinon, le navigateur le retient.
+- `e2e/tour.spec.ts` teste toute la visite en quatre langues, sur ordinateur et téléphone.
+- Un site HTML n’a pas de cadre commun et donc pas de visite guidée.
+
+![La visite démarre automatiquement.](/screenshots/projectx-cli/rondleiding-welkom.jpg 'La visite démarre automatiquement')
+
+![Chaque étape met en évidence son sujet.](/screenshots/projectx-cli/rondleiding-stap.jpg 'Chaque étape met en évidence son sujet')
+
+![Relancer en haut à droite.](/screenshots/projectx-cli/rondleiding-menu.jpg 'Relancer en haut à droite')
+
+![La visite sur un téléphone.](/screenshots/projectx-cli/rondleiding-stap-gsm.jpg 'La visite sur un téléphone')
