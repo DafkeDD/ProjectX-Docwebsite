@@ -43,6 +43,26 @@ At the top right of every screen you choose the language and light or dark.
 
 ![And this is what it looks like on a phone.](/screenshots/pasport/aanmelden-gsm.jpg 'And this is what it looks like on a phone')
 
+## The tour
+
+The first time you reach the Overview, a short tour starts by itself. It moves from page to page and highlights what each
+step is about, with an explanation next to it. You only see steps about what you can use: a user gets fewer than an admin
+or superadmin.
+
+1. Use **Next** and **Back** to go through the steps, and **Get started** to finish.
+2. Not interested? Click **Skip**, click the cross, or press Escape.
+
+After that it no longer starts by itself, not even in another browser. To see it again, click your name at the top right
+and choose **Tour**.
+
+![The tour starts when you first sign in.](/screenshots/pasport/rondleiding-welkom-en.jpg 'The tour starts when you first sign in')
+
+![Each step highlights what it is about.](/screenshots/pasport/rondleiding-stap-en.jpg 'Each step highlights what it is about')
+
+![Start it again through your name at the top right.](/screenshots/pasport/rondleiding-menu-en.jpg 'Start it again through your name at the top right')
+
+![The tour on a phone.](/screenshots/pasport/rondleiding-gsm.jpg 'The tour on a phone')
+
 ## Forgot your password
 
 When signing in with email, click **Forgot your password?** and enter your email address. You get a link that is valid

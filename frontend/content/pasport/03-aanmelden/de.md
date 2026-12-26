@@ -44,6 +44,26 @@ Oben rechts auf jedem Bildschirm wählst du die Sprache und hell oder dunkel.
 
 ![Und so sieht es auf dem Handy aus.](/screenshots/pasport/aanmelden-gsm.jpg 'Und so sieht es auf dem Handy aus')
 
+## Der Rundgang
+
+Wenn Sie zum ersten Mal zur Übersicht kommen, startet von selbst ein kurzer Rundgang. Er geht von Seite zu Seite und hebt
+hervor, worum es geht, mit einer Erklärung daneben. Sie sehen nur Schritte zu dem, was Sie nutzen können: Ein Benutzer
+bekommt weniger als ein Administrator oder Superadmin.
+
+1. Mit **Weiter** und **Zurück** gehen Sie durch die Schritte, mit **Los geht’s** schließen Sie ab.
+2. Kein Interesse? Klicken Sie auf **Überspringen**, auf das Kreuz, oder drücken Sie Escape.
+
+Danach startet er nicht mehr von selbst, auch nicht in einem anderen Browser. Noch einmal ansehen: Klicken Sie oben
+rechts auf Ihren Namen und wählen Sie **Rundgang**.
+
+![Der Rundgang startet bei Ihrer ersten Anmeldung.](/screenshots/pasport/rondleiding-welkom-de.jpg 'Der Rundgang startet bei Ihrer ersten Anmeldung')
+
+![Jeder Schritt hebt hervor, worum es geht.](/screenshots/pasport/rondleiding-stap-de.jpg 'Jeder Schritt hebt hervor, worum es geht')
+
+![Neu starten über Ihren Namen oben rechts.](/screenshots/pasport/rondleiding-menu-de.jpg 'Neu starten über Ihren Namen oben rechts')
+
+![Der Rundgang auf dem Handy.](/screenshots/pasport/rondleiding-gsm.jpg 'Der Rundgang auf dem Handy')
+
 ## Passwort vergessen
 
 Klicken Sie bei der Anmeldung mit E-Mail auf **Passwort vergessen?** und geben Sie Ihre E-Mail-Adresse ein. Sie erhalten

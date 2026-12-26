@@ -44,6 +44,26 @@ En haut à droite de chaque écran, vous choisissez la langue et clair ou sombre
 
 ![Et voici à quoi cela ressemble sur un téléphone.](/screenshots/pasport/aanmelden-gsm.jpg 'Et voici à quoi cela ressemble sur un téléphone')
 
+## La visite guidée
+
+La première fois que vous arrivez sur l'Aperçu, une courte visite guidée démarre d'elle-même. Elle passe de page en page
+et met en évidence ce dont il s'agit, avec une explication à côté. Vous ne voyez que les étapes sur ce que vous pouvez
+utiliser : un utilisateur en a moins qu'un administrateur ou un superadmin.
+
+1. Avec **Suivant** et **Retour**, vous parcourez les étapes ; avec **Commencer**, vous terminez.
+2. Pas envie ? Cliquez sur **Passer**, sur la croix, ou appuyez sur Échap.
+
+Ensuite, elle ne démarre plus d'elle-même, même dans un autre navigateur. Pour la revoir, cliquez sur votre nom en haut à
+droite et choisissez **Visite guidée**.
+
+![La visite démarre à votre première connexion.](/screenshots/pasport/rondleiding-welkom-fr.jpg 'La visite démarre à votre première connexion')
+
+![Chaque étape met en évidence ce dont il s’agit.](/screenshots/pasport/rondleiding-stap-fr.jpg 'Chaque étape met en évidence ce dont il s’agit')
+
+![La relancer via votre nom en haut à droite.](/screenshots/pasport/rondleiding-menu-fr.jpg 'La relancer via votre nom en haut à droite')
+
+![La visite guidée sur un téléphone.](/screenshots/pasport/rondleiding-gsm.jpg 'La visite guidée sur un téléphone')
+
 ## Mot de passe oublié
 
 Lors de la connexion par e-mail, cliquez sur **Mot de passe oublié ?** et indiquez votre adresse e-mail. Vous recevez un
