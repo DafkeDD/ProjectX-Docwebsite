@@ -154,6 +154,36 @@ Die App erhält die Mandanten des Benutzers in der Claim `tenants`, im ID-Token 
 
 Die App öffnet dann die Datenbank des Mandanten (und legt sie an, wenn es sie noch nicht gibt).
 
+## Ein Superadmin in jeder App
+
+Ein Superadmin kann jede App öffnen, die über Pasport anmeldet, auch ohne Lizenz, und wählt dort selbst, bei welchem
+Mandanten er arbeitet. So kann er Support geben. Im ID-Token steht dann `"superadmin": true`; die App muss keine eigene
+Liste von Superadmins führen. Mandanten, in denen er kein Mitglied ist, stehen nicht in `tenants`. Der Server der App
+fragt sie bei Pasport ab, mit seiner `client_id` und seinem Geheimnis:
+
+```bash
+curl -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/tenants
+```
+
+```json
+{
+    "tenants": [{ "id": "…", "name": "Praxis De Linde", "database": "notizen_praxis_de_linde", "blocked": false }]
+}
+```
+
+Sie erhalten jeden Mandanten mit einer Lizenz (oder Demo) für diese App, nie die einer anderen App. Bei
+`"blocked": true` ist der Mandant oder seine Lizenz gesperrt: Seine Mitglieder kommen nicht mehr hinein, ein Superadmin
+schon. Ein falsches Geheimnis oder eine öffentliche App (ohne Geheimnis) ergibt `401`.
+
+In **KidiCare** sieht ein Superadmin nach der Anmeldung **Kita wählen**: alle Kitas mit einer Lizenz, auch solche, in
+denen sich noch niemand angemeldet hat. Ein Klick und Sie arbeiten dort als Administrator; **Alle Kitas** im Menü unter
+Ihrem Namen oben rechts bringt Sie zurück zur Liste. Sie werden nicht in das Team der Kita aufgenommen. Gehören Sie
+selbst zu einer Kita, starten Sie dort.
+
+![Die Liste der Kitas für einen Superadmin in KidiCare](/screenshots/pasport/superadmin-kiezer-de.jpg)
+
+![Dieselbe Liste auf einem Handy](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
+
 ## Abrechnung
 
 Im Menü steht **Abrechnung**, für einen Administrator eines Mandanten (und einen Superadmin). Pro Mandant:
@@ -246,6 +276,7 @@ Jede OIDC-Bibliothek (z. B. `openid-client` oder Auth.js) liest den Rest aus der
 | `profile`       | `name`, `given_name`, `family_name`, `locale`, `eid_verified`                                          |
 | `email`         | `email`, `email_verified`                                                                              |
 | `organizations` | `organizations`: Ihre Praxen mit Ihrer Rolle, z. B. `[{ "name": "Praxis De Linde", "role": "admin" }]` |
+| ohne Scope      | `superadmin`: nur bei einem Superadmin, immer `true`                                                   |
 
 Sie stehen im ID-Token und in `/oidc/userinfo`. Ihre Nationalregisternummer gibt Pasport nie weiter.
 
@@ -288,6 +319,7 @@ DEMO_CLIENT_SECRET=<das Geheimnis> node examples/demo-app/server.mjs
 | `/oidc/authorize`                   | die App schickt den Benutzer hierher                     |
 | `/oidc/token`                       | die App tauscht den Code oder das Refresh-Token          |
 | `/oidc/userinfo`                    | die Daten, mit dem Access-Token                          |
+| `/oidc/tenants`                     | alle Mandanten mit einer Lizenz für die App              |
 | `/oidc/end_session`                 | abmelden                                                 |
 | `/oidc/register`                    | eine App verbindet sich mit einem Verknüpfungscode       |
 

@@ -145,6 +145,35 @@ De app krijgt de tenants van de gebruiker mee in de claim `tenants`, in het ID-t
 
 De app opent dan de database van de tenant (en maakt hem aan als hij nog niet bestaat).
 
+## Een superadmin in elke app
+
+Een superadmin kan in elke app die via Pasport aanmeldt, ook zonder licentie, en kiest daar zelf bij welke tenant hij
+werkt. Zo kan hij support geven. In het ID-token staat dan `"superadmin": true`; de app hoeft zelf geen lijst van
+superadmins bij te houden. De tenants waar hij geen lid van is, staan niet in `tenants`. De server van de app vraagt ze
+op bij Pasport, met zijn `client_id` en geheim:
+
+```bash
+curl -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/tenants
+```
+
+```json
+{
+    "tenants": [{ "id": "…", "name": "Praktijk De Linde", "database": "notities_praktijk_de_linde", "blocked": false }]
+}
+```
+
+Je krijgt elke tenant met een licentie (of demo) voor die app, nooit die van een andere app. Met `"blocked": true` is de
+tenant of zijn licentie geblokkeerd: de leden kunnen niet meer binnen, een superadmin wel. Een fout geheim, of een
+publieke app (zonder geheim), geeft `401`.
+
+In **KidiCare** ziet een superadmin na het aanmelden **Kies een opvang**: alle opvangen met een licentie, ook waar nog
+niemand aangemeld is. Een klik en je werkt er als beheerder; via je naam rechtsboven brengt **Alle opvangen** je terug
+naar de lijst. Je komt niet in het team van de opvang te staan. Zit je zelf ook in een opvang, dan start je daar.
+
+![De lijst van opvangen voor een superadmin in KidiCare](/screenshots/pasport/superadmin-kiezer.jpg)
+
+![Dezelfde lijst op een gsm](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
+
 ## Facturatie
 
 In het menu staat **Facturatie**, voor een beheerder van een tenant (en een superadmin). Per tenant:
@@ -232,6 +261,7 @@ Elke OIDC-bibliotheek (bv. `openid-client` of Auth.js) leest de rest uit de disc
 | `profile`       | `name`, `given_name`, `family_name`, `locale`, `eid_verified`                                       |
 | `email`         | `email`, `email_verified`                                                                           |
 | `organizations` | `organizations`: je praktijken met je rol, bv. `[{ "name": "Praktijk De Linde", "role": "admin" }]` |
+| zonder scope    | `superadmin`: alleen bij een superadmin, altijd `true`                                              |
 
 Ze staan in het ID-token en in `/oidc/userinfo`. Je rijksregisternummer geeft Pasport nooit door.
 
@@ -272,6 +302,7 @@ Open [http://localhost:4300](http://localhost:4300) en klik op **Aanmelden met P
 | `/oidc/authorize`                   | de app stuurt de gebruiker hierheen                    |
 | `/oidc/token`                       | de app ruilt de code of het refresh token              |
 | `/oidc/userinfo`                    | de gegevens, met het access token                      |
+| `/oidc/tenants`                     | alle tenants met een licentie voor de app              |
 | `/oidc/end_session`                 | afmelden                                               |
 | `/oidc/register`                    | een app koppelt zich met een koppelcode                |
 

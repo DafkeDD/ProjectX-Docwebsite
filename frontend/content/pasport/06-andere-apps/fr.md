@@ -154,6 +154,36 @@ L'app reçoit les tenants de l'utilisateur dans la claim `tenants`, dans le jeto
 
 L'app ouvre alors la base de données du tenant (et la crée si elle n'existe pas encore).
 
+## Un superadmin dans chaque app
+
+Un superadmin peut entrer dans chaque app qui se connecte via Pasport, même sans licence, et choisit lui-même dans quel
+tenant il travaille. Il peut ainsi offrir du support. L'ID token contient alors `"superadmin": true` ; l'app ne doit pas
+tenir sa propre liste de superadmins. Les tenants dont il n'est pas membre ne figurent pas dans `tenants`. Le serveur de
+l'app les demande à Pasport, avec son `client_id` et son secret :
+
+```bash
+curl -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/tenants
+```
+
+```json
+{
+    "tenants": [{ "id": "…", "name": "Cabinet De Linde", "database": "notes_cabinet_de_linde", "blocked": false }]
+}
+```
+
+Vous recevez chaque tenant avec une licence (ou une démo) pour cette app, jamais ceux d'une autre app. Avec
+`"blocked": true`, le tenant ou sa licence est bloqué : ses membres ne peuvent plus entrer, un superadmin bien. Un
+secret erroné, ou une app publique (sans secret), donne `401`.
+
+Dans **KidiCare**, un superadmin voit après la connexion **Choisissez une crèche** : toutes les crèches avec une
+licence, même celles où personne ne s'est encore connecté. Un clic et vous y travaillez comme administrateur ; **Toutes
+les crèches**, dans le menu sous votre nom en haut à droite, vous ramène à la liste. Vous n'êtes pas ajouté à l'équipe
+de la crèche. Si vous faites vous-même partie d'une crèche, vous commencez là.
+
+![La liste des crèches pour un superadmin dans KidiCare](/screenshots/pasport/superadmin-kiezer-fr.jpg)
+
+![La même liste sur un gsm](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
+
 ## Facturation
 
 Le menu contient **Facturation**, pour un administrateur de tenant (et un superadmin). Pour chaque tenant :
@@ -247,6 +277,7 @@ Toute bibliothèque OIDC (par ex. `openid-client` ou Auth.js) lit le reste dans 
 | `profile`       | `name`, `given_name`, `family_name`, `locale`, `eid_verified`                                               |
 | `email`         | `email`, `email_verified`                                                                                   |
 | `organizations` | `organizations` : vos cabinets avec votre rôle, par ex. `[{ "name": "Cabinet De Linde", "role": "admin" }]` |
+| sans scope      | `superadmin` : uniquement pour un superadmin, toujours `true`                                               |
 
 Elles figurent dans l'ID token et dans `/oidc/userinfo`. Pasport ne transmet jamais votre numéro de registre national.
 
@@ -289,6 +320,7 @@ Ouvrez [http://localhost:4300](http://localhost:4300) et cliquez sur **Aanmelden
 | `/oidc/authorize`                   | l'app y envoie l'utilisateur                                  |
 | `/oidc/token`                       | l'app échange le code ou le refresh token                     |
 | `/oidc/userinfo`                    | les données, avec l'access token                              |
+| `/oidc/tenants`                     | tous les tenants avec une licence pour l'app                  |
 | `/oidc/end_session`                 | la déconnexion                                                |
 | `/oidc/register`                    | une app se lie avec un code de liaison                        |
 
