@@ -42,6 +42,26 @@ Rechtsboven op elk scherm kies je de taal en licht of donker.
 
 ![En zo ziet het eruit op een gsm.](/screenshots/pasport/aanmelden-gsm.jpg 'En zo ziet het eruit op een gsm')
 
+## De rondleiding
+
+De eerste keer dat je op het Overzicht komt, start vanzelf een korte rondleiding. Ze gaat zelf van pagina naar pagina en
+licht telkens uit waarover het gaat, met wat uitleg ernaast. Je ziet alleen stappen over wat jij kan gebruiken: een
+gebruiker krijgt er minder dan een beheerder of superadmin.
+
+1. Met **Volgende** en **Vorige** ga je door de stappen, met **Aan de slag** rond je af.
+2. Geen zin? Klik op **Overslaan**, op het kruisje, of druk op Escape.
+
+Daarna start ze niet meer vanzelf, ook niet in een andere browser. Opnieuw bekijken: klik rechtsboven op je naam en
+kies **Rondleiding**.
+
+![De rondleiding start bij je eerste aanmelding.](/screenshots/pasport/rondleiding-welkom.jpg 'De rondleiding start bij je eerste aanmelding')
+
+![Elke stap licht uit waarover het gaat.](/screenshots/pasport/rondleiding-stap.jpg 'Elke stap licht uit waarover het gaat')
+
+![Opnieuw starten via je naam rechtsboven.](/screenshots/pasport/rondleiding-menu.jpg 'Opnieuw starten via je naam rechtsboven')
+
+![De rondleiding op een gsm.](/screenshots/pasport/rondleiding-gsm.jpg 'De rondleiding op een gsm')
+
 ## Wachtwoord vergeten
 
 Klik bij aanmelden met e-mail op **Wachtwoord vergeten?** en geef je e-mailadres. Je krijgt een link die 1 uur geldig
