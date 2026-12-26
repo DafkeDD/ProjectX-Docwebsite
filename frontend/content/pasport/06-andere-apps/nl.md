@@ -130,10 +130,15 @@ licenties en hoe de database heet.
   het aanmelden `access_denied`.
 - **Blokkeren.** Een superadmin klikt bij een licentie op **Blokkeren** (na bevestigen). Dan kan niemand van die tenant
   nog aanmelden in die app, en een refresh token geeft `invalid_grant`. **Vrijgeven** zet het terug.
-- **Kortingscodes.** Bij **Kortingscodes** maakt een superadmin een code: een eigen code of een die Pasport kiest (bv.
-  `K7QM-2XPA`), een percentage (**Gratis** zet het op 100%), voor één app of alle apps (ook een app die nog gratis is),
-  eventueel een maximum en een einddatum. Een tenant gebruikt een code één keer. Met de schakelaar zet je een code uit
-  of weer aan.
+- **Kortingscodes.** Bij **Kortingscodes** maakt een superadmin een code. Pasport kiest de code altijd zelf (bv.
+  `K7QM-2XPA`), zodat dezelfde code nooit twee keer bestaat. Je kiest een percentage (**Gratis** zet het op 100%), één
+  app of alle apps (ook een app die nog gratis is), en eventueel een maximum en een einddatum. Daarna toont het venster
+  de nieuwe code, met een knop om ze te kopiëren; ze staat ook in de lijst. Een tenant gebruikt een code één keer. Met
+  de schakelaar zet je een code uit of weer aan.
+
+![Een kortingscode maken: het percentage, de app, een maximum en een einddatum.](/screenshots/pasport/kortingscode-maken.jpg 'Een kortingscode maken: het percentage, de app, een maximum en een einddatum')
+
+![De nieuwe kortingscode die Pasport maakte, met een knop om ze te kopiëren.](/screenshots/pasport/kortingscode-klaar.jpg 'De nieuwe kortingscode die Pasport maakte, met een knop om ze te kopiëren')
 
 De app krijgt de tenants van de gebruiker mee in de claim `tenants`, in het ID-token en in het access token:
 
