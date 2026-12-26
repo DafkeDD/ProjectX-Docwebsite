@@ -139,10 +139,15 @@ quelle app, combien de licences et le nom de la base de données.
   superadmin), la connexion donne `access_denied`.
 - **Bloquer.** Un superadmin clique sur **Bloquer** pour une licence (après confirmation). Plus personne de ce tenant ne
   peut alors se connecter à cette app, et un refresh token donne `invalid_grant`. **Débloquer** annule cela.
-- **Codes de réduction.** Dans **Codes de réduction**, un superadmin crée un code : le sien ou un code choisi par
-  Pasport (p. ex. `K7QM-2XPA`), un pourcentage (**Gratuit** le met à 100 %), pour une app ou toutes les apps (aussi une
-  app encore gratuite), éventuellement un maximum et une date de fin. Un tenant utilise un code une seule fois.
-  L'interrupteur désactive ou réactive un code.
+- **Codes de réduction.** Dans **Codes de réduction**, un superadmin crée un code. Pasport choisit toujours le code
+  lui-même (p. ex. `K7QM-2XPA`), pour que le même code n'existe jamais deux fois. Vous choisissez un pourcentage
+  (**Gratuit** le met à 100 %), une app ou toutes les apps (aussi une app encore gratuite), et éventuellement un maximum
+  et une date de fin. La fenêtre affiche ensuite le nouveau code, avec un bouton pour le copier ; il figure aussi dans
+  la liste. Un tenant utilise un code une seule fois. L'interrupteur désactive ou réactive un code.
+
+![Créer un code de réduction : le pourcentage, l’app, un maximum et une date de fin.](/screenshots/pasport/kortingscode-maken-fr.jpg 'Créer un code de réduction : le pourcentage, l’app, un maximum et une date de fin')
+
+![Le nouveau code de réduction créé par Pasport, avec un bouton pour le copier.](/screenshots/pasport/kortingscode-klaar-fr.jpg 'Le nouveau code de réduction créé par Pasport, avec un bouton pour le copier')
 
 L'app reçoit les tenants de l'utilisateur dans la claim `tenants`, dans le jeton d'identité et le jeton d'accès :
 

@@ -128,9 +128,14 @@ how many licences and what the database is called.
   `access_denied` when signing in.
 - **Blocking.** A superadmin clicks **Block** on a licence (after confirming). Then nobody in that tenant can sign in to
   that app, and a refresh token gives `invalid_grant`. **Unblock** undoes it.
-- **Discount codes.** Under **Discount codes** a superadmin creates a code: your own or one Pasport picks (e.g.
-  `K7QM-2XPA`), a percentage (**Free** sets it to 100%), for one app or all apps (also an app that is still free),
-  optionally a maximum and an end date. A tenant uses a code once. The switch turns a code off or on again.
+- **Discount codes.** Under **Discount codes** a superadmin creates a code. Pasport always picks the code itself (e.g.
+  `K7QM-2XPA`), so the same code never exists twice. You choose a percentage (**Free** sets it to 100%), one app or all
+  apps (also an app that is still free), and optionally a maximum and an end date. The dialog then shows the new code,
+  with a button to copy it; it's also in the list. A tenant uses a code once. The switch turns a code off or on again.
+
+![Creating a discount code: the percentage, the app, a maximum and an end date.](/screenshots/pasport/kortingscode-maken-en.jpg 'Creating a discount code: the percentage, the app, a maximum and an end date')
+
+![The new discount code Pasport created, with a button to copy it.](/screenshots/pasport/kortingscode-klaar-en.jpg 'The new discount code Pasport created, with a button to copy it')
 
 The app receives the user's tenants in the `tenants` claim, in the ID token and the access token:
 

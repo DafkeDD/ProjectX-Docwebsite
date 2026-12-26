@@ -139,10 +139,15 @@ App hat, wie viele Lizenzen und wie die Datenbank heißt.
 - **Sperren.** Ein Superadmin klickt bei einer Lizenz auf **Sperren** (nach Bestätigung). Dann kann sich niemand aus
   diesem Mandanten mehr bei der App anmelden, und ein Refresh-Token ergibt `invalid_grant`. **Freigeben** macht das
   rückgängig.
-- **Rabattcodes.** Unter **Rabattcodes** erstellt ein Superadmin einen Code: einen eigenen oder einen, den Pasport wählt
-  (z. B. `K7QM-2XPA`), einen Prozentsatz (**Kostenlos** setzt ihn auf 100 %), für eine App oder alle Apps (auch eine
-  App, die noch kostenlos ist), optional ein Maximum und ein Enddatum. Ein Mandant verwendet einen Code einmal. Mit dem
-  Schalter deaktivieren oder aktivieren Sie einen Code.
+- **Rabattcodes.** Unter **Rabattcodes** erstellt ein Superadmin einen Code. Pasport wählt den Code immer selbst (z. B.
+  `K7QM-2XPA`), damit derselbe Code nie zweimal existiert. Sie wählen einen Prozentsatz (**Kostenlos** setzt ihn auf 100
+  %), eine App oder alle Apps (auch eine App, die noch kostenlos ist) und optional ein Maximum und ein Enddatum. Danach
+  zeigt das Fenster den neuen Code mit einer Schaltfläche zum Kopieren; er steht auch in der Liste. Ein Mandant
+  verwendet einen Code einmal. Mit dem Schalter deaktivieren oder aktivieren Sie einen Code.
+
+![Einen Rabattcode erstellen: der Prozentsatz, die App, ein Maximum und ein Enddatum.](/screenshots/pasport/kortingscode-maken-de.jpg 'Einen Rabattcode erstellen: der Prozentsatz, die App, ein Maximum und ein Enddatum')
+
+![Der neue Rabattcode, den Pasport erstellt hat, mit einer Schaltfläche zum Kopieren.](/screenshots/pasport/kortingscode-klaar-de.jpg 'Der neue Rabattcode, den Pasport erstellt hat, mit einer Schaltfläche zum Kopieren')
 
 Die App erhält die Mandanten des Benutzers in der Claim `tenants`, im ID-Token und im Access-Token:
 
