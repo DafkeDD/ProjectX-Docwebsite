@@ -142,6 +142,36 @@ The app receives the user's tenants in the `tenants` claim, in the ID token and 
 
 The app then opens the tenant's database (and creates it if it does not exist yet).
 
+## A superadmin in every app
+
+A superadmin can enter every app that signs in through Pasport, even without a licence, and chooses which tenant to work
+in. That makes it possible to give support. The ID token then contains `"superadmin": true`; the app does not have to
+keep its own list of superadmins. Tenants the superadmin is not a member of are not in `tenants`. The app's server asks
+Pasport for them, with its `client_id` and secret:
+
+```bash
+curl -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/tenants
+```
+
+```json
+{
+    "tenants": [{ "id": "…", "name": "Practice De Linde", "database": "notes_practice_de_linde", "blocked": false }]
+}
+```
+
+You get every tenant with a licence (or demo) for that app, never those of another app. `"blocked": true` means the
+tenant or its licence is blocked: its members can no longer enter, a superadmin can. A wrong secret, or a public app
+(without a secret), gives `401`.
+
+In **KidiCare** a superadmin sees **Choose a childcare** after signing in: every daycare with a licence, also those
+where nobody has signed in yet. One click and you work there as an admin; **All childcares** in the menu under your name
+at the top right takes you back to the list. You are not added to the daycare's team. If you belong to a daycare
+yourself, you start there.
+
+![The list of daycares for a superadmin in KidiCare](/screenshots/pasport/superadmin-kiezer-en.jpg)
+
+![The same list on a phone](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
+
 ## Billing
 
 The menu has **Billing**, for a tenant admin (and a superadmin). Per tenant:
@@ -227,6 +257,7 @@ Any OIDC library (such as `openid-client` or Auth.js) reads the rest from the di
 | `profile`       | `name`, `given_name`, `family_name`, `locale`, `eid_verified`                                             |
 | `email`         | `email`, `email_verified`                                                                                 |
 | `organizations` | `organizations`: your practices with your role, e.g. `[{ "name": "Practice De Linde", "role": "admin" }]` |
+| no scope        | `superadmin`: only for a superadmin, always `true`                                                        |
 
 They are in the ID token and in `/oidc/userinfo`. Pasport never passes on your national register number.
 
@@ -268,6 +299,7 @@ Open [http://localhost:4300](http://localhost:4300) and click **Aanmelden met Pa
 | `/oidc/authorize`                   | the app sends the user here                            |
 | `/oidc/token`                       | the app exchanges the code or the refresh token        |
 | `/oidc/userinfo`                    | the user's data, with the access token                 |
+| `/oidc/tenants`                     | all tenants with a licence for the app                 |
 | `/oidc/end_session`                 | signing out                                            |
 | `/oidc/register`                    | an app links itself with a link code                   |
 
