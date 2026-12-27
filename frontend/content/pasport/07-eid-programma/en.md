@@ -1,6 +1,6 @@
 ---
 title: The eID program
-description: The dafke-eid program on the PC: what it does, the test page, and testing the new Rust version.
+description: The dafke-eid program on the PC: installing it, the test page, the icon and testing devices.
 ---
 
 ## What does it do?
@@ -15,28 +15,23 @@ which websites may use it, and whether your card can be read. The page itself is
 
 ![The test page after reading a virtual card.](/screenshots/pasport/eid-testpagina.jpg 'The test page, with the virtual card')
 
-**Platform** tells you which version is running: `Node` (the regular one) or `Rust` (the new test version).
+**Platform** tells you which version is running: `Rust` (from 0.2.1) or `Node` (older).
 
-## The new version in Rust
+## Installing or updating
 
-The program is being rewritten in Rust. It does the same thing, but is much smaller and uses less memory. The regular
-setup keeps using the Node version until the new one has been tested with a real card.
+1. Download the setup from the [download page](https://prod.dafkedd.be/download) or the
+   [latest release](https://github.com/DafkeDD/ProjectX-eID/releases/latest).
+2. Open it. You need no administrator rights. Windows may show a warning because the setup is not signed: choose **More
+   info**, then **Run anyway**.
+3. Already have a version? It is updated and your settings are kept.
 
-To test the new version:
-
-1. On GitHub, in **ProjectX-eID**, open the **Actions** tab and choose the latest successful **CI** run.
-2. Download **windows-setup-rust** at the bottom, unzip it and open `projectx-eid-setup-rust.exe`. It installs over the
-   regular version; your settings are kept.
-3. Check that the test page shows `Rust` next to **Platform**.
-4. Click **Test lezen**, take your card out and put it back in.
-5. Sign in to Pasport with your eID and PIN.
-
-Something not working? Just run the regular setup again: it puts the Node version back.
+Since setup version 0.1.4 the program has been rewritten in Rust. It does the same thing, but the setup is 2 MB instead
+of 23 MB and it uses less memory.
 
 ## The icon next to the clock
 
-On Windows, the Rust version shows an icon next to the clock. If you don’t see it, click the **^** arrow. Click the icon
-to open the menu (in Dutch):
+On Windows, the program shows an icon next to the clock. If you don’t see it, click the **^** arrow. Click the icon to
+open the menu (in Dutch):
 
 - whether the program is running, which card reader is connected and whether it holds a card
 - whether each device is connected
@@ -50,7 +45,7 @@ If the icon can’t be shown, the program simply keeps running.
 
 ## Testing devices
 
-The Rust version also has a test page for medical devices, such as an autorefractor: go to
+The program also has a test page for medical devices, such as an autorefractor: go to
 `http://127.0.0.1:47820/toestellen`. You need no other software. The page itself is in Dutch.
 
 1. Add a device. Choose **COM-poort** if it is connected to the PC with a cable, or **Map met bestanden** if it saves

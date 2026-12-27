@@ -1,6 +1,6 @@
 ---
 title: Das eID-Programm
-description: Das Programm dafke-eid auf dem PC: was es macht, die Testseite und wie man die neue Rust-Version testet.
+description: Das Programm dafke-eid auf dem PC: Installation, Testseite, Symbol und Geräte testen.
 ---
 
 ## Was macht es?
@@ -16,28 +16,23 @@ läuft, welche Websites es benutzen dürfen und ob deine Karte gelesen wird. Die
 
 ![Die Testseite nach dem Lesen einer virtuellen Karte.](/screenshots/pasport/eid-testpagina.jpg 'Die Testseite, mit der virtuellen Karte')
 
-Bei **Platform** siehst du, welche Version läuft: `Node` (die normale) oder `Rust` (die neue Testversion).
+Bei **Platform** siehst du, welche Version läuft: `Rust` (ab 0.2.1) oder `Node` (älter).
 
-## Die neue Version in Rust
+## Installieren oder aktualisieren
 
-Das Programm wird in Rust neu geschrieben. Es macht dasselbe, ist aber viel kleiner und braucht weniger Speicher. Das
-normale Setup verwendet weiter die Node-Version, bis die neue mit einer echten Karte getestet ist.
+1. Lade das Setup von der [Downloadseite](https://prod.dafkedd.be/download) oder beim
+   [neuesten Release](https://github.com/DafkeDD/ProjectX-eID/releases/latest) herunter.
+2. Öffne es. Du brauchst keine Administratorrechte. Windows kann warnen, weil das Setup nicht signiert ist: Wähle
+   **Weitere Informationen** und dann **Trotzdem ausführen**.
+3. Hattest du schon eine Version? Sie wird aktualisiert und deine Einstellungen bleiben erhalten.
 
-So testest du die neue Version:
-
-1. Öffne auf GitHub in **ProjectX-eID** den Tab **Actions** und wähle den letzten erfolgreichen Lauf von **CI**.
-2. Lade unten **windows-setup-rust** herunter, entpacke es und öffne `projectx-eid-setup-rust.exe`. Es wird über die
-   normale Version installiert; deine Einstellungen bleiben erhalten.
-3. Prüfe, ob auf der Testseite bei **Platform** `Rust` steht.
-4. Klicke auf **Test lezen**, nimm deine Karte heraus und stecke sie wieder ein.
-5. Melde dich in Pasport mit deiner eID und PIN an.
-
-Funktioniert etwas nicht? Führe einfach das normale Setup erneut aus: Es stellt die Node-Version wieder her.
+Seit Setup-Version 0.1.4 ist das Programm in Rust neu geschrieben. Es macht dasselbe, aber das Setup ist 2 MB statt 23
+MB groß und es braucht weniger Speicher.
 
 ## Das Symbol neben der Uhr
 
-Unter Windows zeigt die Rust-Version ein Symbol neben der Uhr. Siehst du es nicht, klicke auf den Pfeil **^**. Klicke
-auf das Symbol, um das Menü (auf Niederländisch) zu öffnen:
+Unter Windows zeigt das Programm ein Symbol neben der Uhr. Siehst du es nicht, klicke auf den Pfeil **^**. Klicke auf
+das Symbol, um das Menü (auf Niederländisch) zu öffnen:
 
 - ob das Programm läuft, welcher Kartenleser angeschlossen ist und ob eine Karte steckt
 - ob jedes Gerät verbunden ist
@@ -51,7 +46,7 @@ Kann das Symbol nicht angezeigt werden, läuft das Programm einfach weiter.
 
 ## Geräte testen
 
-Die Rust-Version hat auch eine Testseite für medizinische Geräte, zum Beispiel einen Autorefraktor: Gehe zu
+Das Programm hat auch eine Testseite für medizinische Geräte, zum Beispiel einen Autorefraktor: Gehe zu
 `http://127.0.0.1:47820/toestellen`. Andere Software brauchst du dafür nicht. Die Seite selbst ist auf Niederländisch.
 
 1. Füge ein Gerät hinzu. Wähle **COM-poort**, wenn es mit einem Kabel am PC hängt, oder **Map met bestanden**, wenn es

@@ -1,6 +1,6 @@
 ---
 title: Het eID-programma
-description: Het programma dafke-eid op de pc: wat het doet, de testpagina, en de nieuwe versie in Rust testen.
+description: Het programma dafke-eid op de pc: installeren, de testpagina, het icoontje en toestellen testen.
 ---
 
 ## Wat doet het?
@@ -16,27 +16,22 @@ welke websites het mogen gebruiken, en of je kaart gelezen wordt.
 
 ![De testpagina met een gelezen virtuele kaart.](/screenshots/pasport/eid-testpagina.jpg 'De testpagina, met de virtuele kaart')
 
-Bij **Platform** zie je welke versie draait: `Node` (de gewone) of `Rust` (de nieuwe testversie).
+Bij **Platform** zie je welke versie draait: `Rust` (vanaf 0.2.1) of `Node` (ouder).
 
-## De nieuwe versie in Rust
+## Installeren of bijwerken
 
-Het programma wordt herschreven in Rust. Het doet hetzelfde, maar is veel kleiner en gebruikt minder geheugen. De gewone
-setup gebruikt nog de Node-versie, tot de nieuwe met een echte kaart getest is.
+1. Download de setup op de [downloadpagina](https://prod.dafkedd.be/download) of bij de
+   [laatste release](https://github.com/DafkeDD/ProjectX-eID/releases/latest).
+2. Open ze. Je hebt geen beheerdersrechten nodig. Windows kan waarschuwen omdat de setup niet ondertekend is: kies
+   **Meer informatie** en dan **Toch uitvoeren**.
+3. Had je al een versie? Die wordt bijgewerkt en je instellingen blijven staan.
 
-Zo test je de nieuwe versie:
-
-1. Open op GitHub, in **ProjectX-eID**, het tabblad **Actions** en kies de laatste geslaagde run van **CI**.
-2. Download onderaan **windows-setup-rust**, pak het uit en open `projectx-eid-setup-rust.exe`. Het komt over de gewone
-   versie; je instellingen blijven staan.
-3. Kijk op de testpagina of bij **Platform** `Rust` staat.
-4. Klik op **Test lezen**, haal je kaart eruit en steek ze er weer in.
-5. Meld je aan in Pasport met je eID en PIN.
-
-Werkt er iets niet? Installeer gewoon de normale setup opnieuw: die zet de Node-versie terug.
+Sinds versie 0.1.4 van de setup is het programma herschreven in Rust. Het doet hetzelfde, maar de setup is 2 MB in
+plaats van 23 MB en het gebruikt minder geheugen.
 
 ## Het icoontje naast de klok
 
-De Rust-versie toont op Windows een icoontje naast de klok. Zie je het niet, klik dan op het pijltje **^**. Klik op het
+Het programma toont op Windows een icoontje naast de klok. Zie je het niet, klik dan op het pijltje **^**. Klik op het
 icoontje voor het menu:
 
 - of het programma draait, welke kaartlezer er is en of er een kaart in zit
@@ -50,7 +45,7 @@ Werkt het icoontje niet, dan blijft het programma gewoon draaien.
 
 ## Toestellen testen
 
-De Rust-versie heeft ook een testpagina voor medische toestellen, zoals een autorefractor: ga naar
+Het programma heeft ook een testpagina voor medische toestellen, zoals een autorefractor: ga naar
 `http://127.0.0.1:47820/toestellen`. Je hebt er geen andere software voor nodig.
 
 1. Voeg een toestel toe. Kies **COM-poort** als het met een kabel aan de pc hangt, of **Map met bestanden** als het zijn
