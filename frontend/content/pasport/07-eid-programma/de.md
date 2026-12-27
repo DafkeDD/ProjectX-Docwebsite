@@ -36,8 +36,8 @@ das Symbol, um das Menü (auf Niederländisch) zu öffnen:
 
 - ob das Programm läuft, welcher Kartenleser angeschlossen ist und ob eine Karte steckt
 - ob jedes Gerät verbunden ist
-- Schaltflächen für die eID-Testseite (**eID testen**), die Geräteseite (**Toestellen testen**) und die Logdatei
-  (**Logbestand openen**)
+- Schaltflächen für die eID-Testseite (**eID testen**), die Geräteseite (**Toestellen testen**), die Druckerseite
+  (**Printers**) und die Logdatei (**Logbestand openen**)
 - **Stoppen** (beenden): Das Programm startet bei der nächsten Windows-Anmeldung wieder
 
 ![Das Symbol mit einem grünen und einem orangen Punkt.](/screenshots/pasport/eid-icoontje.png 'Grün: Das Programm läuft. Orange: Ein Gerät ist nicht verbunden')
@@ -67,9 +67,37 @@ abgelehnt.
 
 ![Eine gelesene Messung eines Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'Eine simulierte Messung: Refraktion, Keratometrie und Augendruck pro Auge')
 
+### Dateien in einem Ordner
+
+Bei **Map met bestanden** wählst du den Ordner mit **Bladeren…** (Durchsuchen).
+
+![Einen Ordner wählen.](/screenshots/pasport/eid-toestellen-verkenner.png 'Gehe zu dem Ordner, in dem das Gerät seine Messungen speichert')
+
+Nur neue Dateien kommen von selbst durch. Mit **Bestanden** (Dateien) siehst du ältere an, rufst sie doch noch als
+Messung ab oder öffnest den Ordner im Explorer. Bei XML-Dateien eines Tonoref siehst du die Werte pro Auge. Das Programm
+ändert nichts im Ordner.
+
+![Die Dateien in einem Ordner.](/screenshots/pasport/eid-toestellen-bestanden.png 'Eine Tonoref-Datei ansehen, ohne sie abzurufen')
+
 ### Messungen auf einer Website
 
-Eine Website erhält Messungen von einem COM-Port erst, wenn du ihre Adresse unter **Websites die metingen krijgen**
-hinzufügst. Das ist unabhängig von den Websites, die deine eID lesen dürfen.
+Eine Website erhält Messungen erst, wenn du ihre Adresse unter **Websites die metingen krijgen** hinzufügst. Das ist
+unabhängig von den Websites, die deine eID lesen dürfen.
 
 ![Eine Website für Messungen zulassen.](/screenshots/pasport/eid-toestellen-websites.png 'Nur die Websites in dieser Liste erhalten Messungen')
+
+## Drucken ohne Fenster
+
+Auf `http://127.0.0.1:47820/printers` gibst du jeder Dokumentart einen festen Drucker. Websites, die du dort zulässt,
+drucken dann ohne Druckfenster. Das funktioniert unter Windows mit jedem Drucker, der auf deinem PC installiert ist. Die
+Seite selbst ist auf Niederländisch.
+
+1. Gib der Dokumentart einen Namen, etwa **Voorschrift** (Rezept), und wähle **Document (PDF)**, **Etiket** (Etikett)
+   oder **Ticket** (Kassenbon).
+2. Wähle den Drucker und bei Bedarf Fach, Papier und ein- oder beidseitig. Bei einem Etikett gibst du die Größe an.
+3. Klicke auf **Test afdrukken** (Test drucken), um das Ergebnis zu prüfen.
+4. Füge die Adresse der Website unter **Websites die mogen afdrukken** hinzu.
+
+![Die Druckerseite.](/screenshots/pasport/eid-printers.png 'Ein fester Drucker mit Fach für Rezepte und ein Etikettendrucker für Brillenfassungen')
+
+Ein Bondrucker schneidet das Papier ab, wenn du das in Windows in den Druckeinstellungen des Druckers einschaltest.

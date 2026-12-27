@@ -36,8 +36,8 @@ Cliquez sur l’icône pour ouvrir le menu (en néerlandais) :
 
 - si le programme tourne, quel lecteur est branché et s’il contient une carte
 - si chaque appareil est connecté
-- des boutons pour la page de test eID (**eID testen**), la page des appareils (**Toestellen testen**) et le journal
-  (**Logbestand openen**)
+- des boutons pour la page de test eID (**eID testen**), la page des appareils (**Toestellen testen**), la page des
+  imprimantes (**Printers**) et le journal (**Logbestand openen**)
 - **Stoppen** (arrêter) : le programme redémarre à votre prochaine connexion à Windows
 
 ![L’icône avec un point vert et un point orange.](/screenshots/pasport/eid-icoontje.png 'Vert : le programme tourne. Orange : un appareil n’est pas connecté')
@@ -67,9 +67,38 @@ fausse est entièrement refusée.
 
 ![Une mesure lue depuis un Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'Une mesure simulée : réfraction, kératométrie et pression oculaire par œil')
 
+### Les fichiers d’un dossier
+
+Avec **Map met bestanden**, choisissez le dossier avec **Bladeren…** (parcourir).
+
+![Choisir un dossier.](/screenshots/pasport/eid-toestellen-verkenner.png 'Allez au dossier où l’appareil enregistre ses mesures')
+
+Seuls les nouveaux fichiers arrivent d’eux-mêmes. Avec **Bestanden** (fichiers), vous consultez les anciens, vous les
+récupérez comme mesure ou vous ouvrez le dossier dans l’Explorateur. Pour les fichiers XML d’un Tonoref, les valeurs
+s’affichent pour chaque œil. Le programme ne modifie rien dans le dossier.
+
+![Les fichiers d’un dossier.](/screenshots/pasport/eid-toestellen-bestanden.png 'Consulter un fichier du Tonoref sans le récupérer')
+
 ### Les mesures dans un site web
 
-Un site web ne reçoit les mesures d’un port COM que si vous ajoutez son adresse sous **Websites die metingen krijgen**.
-Cette liste est distincte des sites qui peuvent lire votre eID.
+Un site web ne reçoit les mesures que si vous ajoutez son adresse sous **Websites die metingen krijgen**. Cette liste
+est distincte des sites qui peuvent lire votre eID.
 
 ![Autoriser un site web à recevoir les mesures.](/screenshots/pasport/eid-toestellen-websites.png 'Seuls les sites de cette liste reçoivent les mesures')
+
+## Imprimer sans fenêtre
+
+Sur `http://127.0.0.1:47820/printers`, vous attribuez une imprimante fixe à chaque type de document. Les sites que vous
+y autorisez impriment alors sans fenêtre d’impression. Cela fonctionne sous Windows, avec toute imprimante installée sur
+votre PC. La page elle-même est en néerlandais.
+
+1. Donnez un nom au type de document, comme **Voorschrift** (ordonnance), et choisissez **Document (PDF)**, **Etiket**
+   (étiquette) ou **Ticket**.
+2. Choisissez l’imprimante et, si vous le souhaitez, le bac, le papier et le recto ou recto verso. Pour une étiquette,
+   indiquez ses dimensions.
+3. Cliquez sur **Test afdrukken** (imprimer un test) pour vérifier le résultat.
+4. Ajoutez l’adresse du site web sous **Websites die mogen afdrukken**.
+
+![La page des imprimantes.](/screenshots/pasport/eid-printers.png 'Une imprimante et un bac fixes pour les ordonnances, et une imprimante d’étiquettes pour les montures')
+
+Une imprimante de tickets coupe le papier si vous l’activez dans Windows, dans les options d’impression de l’imprimante.

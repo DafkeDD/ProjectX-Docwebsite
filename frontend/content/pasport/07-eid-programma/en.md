@@ -35,8 +35,8 @@ open the menu (in Dutch):
 
 - whether the program is running, which card reader is connected and whether it holds a card
 - whether each device is connected
-- buttons for the eID test page (**eID testen**), the device page (**Toestellen testen**) and the log file (**Logbestand
-  openen**)
+- buttons for the eID test page (**eID testen**), the device page (**Toestellen testen**), the printer page
+  (**Printers**) and the log file (**Logbestand openen**)
 - **Stoppen** (stop): the program starts again the next time you sign in to Windows
 
 ![The icon with a green and an orange dot.](/screenshots/pasport/eid-icoontje.png 'Green: the program is running. Orange: a device is not connected')
@@ -66,9 +66,36 @@ entirely.
 
 ![A measurement read from a Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'A simulated measurement: refraction, keratometry and eye pressure for each eye')
 
+### Files in a folder
+
+With **Map met bestanden** you choose the folder with **Bladeren…** (browse).
+
+![Choosing a folder.](/screenshots/pasport/eid-toestellen-verkenner.png 'Browse to the folder where the device saves its measurements')
+
+Only new files come through by themselves. With **Bestanden** (files) you view older ones, fetch them as a measurement
+after all, or open the folder in Explorer. For XML files from a Tonoref you see the values for each eye. The program
+changes nothing in the folder.
+
+![The files in a folder.](/screenshots/pasport/eid-toestellen-bestanden.png 'Viewing a Tonoref file without fetching it')
+
 ### Measurements in a website
 
-A website only receives measurements from a COM port once you add its address under **Websites die metingen krijgen**.
-This is separate from the websites that may read your eID.
+A website only receives measurements once you add its address under **Websites die metingen krijgen**. This is separate
+from the websites that may read your eID.
 
 ![Allowing a website to receive measurements.](/screenshots/pasport/eid-toestellen-websites.png 'Only the websites in this list receive measurements')
+
+## Printing without a dialog
+
+On `http://127.0.0.1:47820/printers` you give each type of document a fixed printer. Websites you allow there then print
+without a print dialog. This works on Windows, with any printer installed on your PC. The page itself is in Dutch.
+
+1. Give the type of document a name, such as **Voorschrift** (prescription), and choose **Document (PDF)**, **Etiket**
+   (label) or **Ticket** (receipt).
+2. Choose the printer and, if you like, the tray, the paper and single- or double-sided. For a label, enter its size.
+3. Click **Test afdrukken** (print test) to check that it comes out correctly.
+4. Add the address of the website under **Websites die mogen afdrukken**.
+
+![The printer page.](/screenshots/pasport/eid-printers.png 'A fixed printer and tray for prescriptions, and a label printer for frame labels')
+
+A receipt printer cuts the paper if you turn that on in Windows, in the printing preferences of the printer.

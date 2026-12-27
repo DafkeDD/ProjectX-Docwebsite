@@ -36,7 +36,7 @@ icoontje voor het menu:
 
 - of het programma draait, welke kaartlezer er is en of er een kaart in zit
 - per toestel of het verbonden is
-- knoppen voor **eID testen**, **Toestellen testen** en **Logbestand openen**
+- knoppen voor **eID testen**, **Toestellen testen**, **Printers** en **Logbestand openen**
 - **Stoppen**: het programma start weer als je je de volgende keer aanmeldt in Windows
 
 ![Het icoontje met een groen en een oranje bolletje.](/screenshots/pasport/eid-icoontje.png 'Groen: het programma draait. Oranje: een toestel is niet verbonden')
@@ -65,9 +65,35 @@ waarden per oog. Een afgebroken meting of een meting met een fout controlegetal 
 
 ![Een gelezen meting van een Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'Een nagebootste meting: refractie, keratometrie en oogdruk per oog')
 
+### Bestanden in een map
+
+Bij **Map met bestanden** kies je de map met **Bladeren…**.
+
+![Een map kiezen.](/screenshots/pasport/eid-toestellen-verkenner.png 'Blader naar de map waarin het toestel zijn metingen zet')
+
+Alleen nieuwe bestanden komen vanzelf door. Met **Bestanden** bekijk je oudere, haal je ze alsnog op als meting of open
+je de map in Verkenner. Van de XML-bestanden van een Tonoref zie je de waarden per oog. Het programma wijzigt niets in
+de map.
+
+![De bestanden in een map.](/screenshots/pasport/eid-toestellen-bestanden.png 'Een Tonoref-bestand bekijken zonder het op te halen')
+
 ### Metingen in een website
 
-Een website krijgt metingen van een COM-poort pas als je haar adres toevoegt bij **Websites die metingen krijgen**. Dat
-staat los van de websites die je eID mogen lezen.
+Een website krijgt metingen pas als je haar adres toevoegt bij **Websites die metingen krijgen**. Dat staat los van de
+websites die je eID mogen lezen.
 
 ![Een website toelaten voor metingen.](/screenshots/pasport/eid-toestellen-websites.png 'Alleen de websites in deze lijst krijgen metingen')
+
+## Afdrukken zonder venster
+
+Op `http://127.0.0.1:47820/printers` geef je elk soort document een vaste printer. Websites die je daar toelaat, drukken
+dan af zonder afdrukvenster. Dit werkt op Windows, met elke printer die op je pc geïnstalleerd is.
+
+1. Geef het soort document een naam, zoals **Voorschrift**, en kies **Document (PDF)**, **Etiket** of **Ticket**.
+2. Kies de printer, en als je wil de lade, het papier en enkel- of dubbelzijdig. Bij een etiket vul je de maat in.
+3. Klik op **Test afdrukken** om na te kijken of het juist uit de printer komt.
+4. Voeg het adres van de website toe bij **Websites die mogen afdrukken**.
+
+![De printerpagina.](/screenshots/pasport/eid-printers.png 'Een vaste printer en lade voor voorschriften, en een labelprinter voor montuurlabels')
+
+Een ticketprinter snijdt het papier af als je dat in Windows aanzet, bij de voorkeursinstellingen van de printer.
