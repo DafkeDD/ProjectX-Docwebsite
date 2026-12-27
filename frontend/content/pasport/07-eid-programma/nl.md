@@ -57,3 +57,17 @@ Het programma heeft ook een testpagina voor medische toestellen, zoals een autor
 
 Geen toestel bij de hand? Met **Meting nabootsen** test je de pagina zonder. Metingen worden niet bewaard: sluit je de
 pagina, dan zijn ze weg.
+
+### Nidek Tonoref II of III
+
+Kies bij **Soort toestel** de Tonoref en zet op het toestel I/F MODE op `NCP10`, met 9600 baud en 8 bits. Je ziet dan de
+waarden per oog. Een afgebroken meting of een meting met een fout controlegetal wordt volledig geweigerd.
+
+![Een gelezen meting van een Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'Een nagebootste meting: refractie, keratometrie en oogdruk per oog')
+
+### Metingen in een website
+
+Een website krijgt metingen van een COM-poort pas als je haar adres toevoegt bij **Websites die metingen krijgen**. Dat
+staat los van de websites die je eID mogen lezen.
+
+![Een website toelaten voor metingen.](/screenshots/pasport/eid-toestellen-websites.png 'Alleen de websites in deze lijst krijgen metingen')

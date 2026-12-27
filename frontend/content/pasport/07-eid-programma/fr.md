@@ -58,3 +58,18 @@ Le programme a aussi une page de test pour les appareils médicaux, comme un aut
 
 Pas d’appareil sous la main ? **Meting nabootsen** simule une mesure. Rien n’est conservé : fermez la page et les
 mesures disparaissent.
+
+### Nidek Tonoref II ou III
+
+Choisissez le Tonoref sous **Soort toestel** (type d’appareil) et réglez I/F MODE sur `NCP10` sur l’appareil, avec 9600
+bauds et 8 bits. Les valeurs s’affichent alors pour chaque œil. Une mesure incomplète ou dont la somme de contrôle est
+fausse est entièrement refusée.
+
+![Une mesure lue depuis un Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'Une mesure simulée : réfraction, kératométrie et pression oculaire par œil')
+
+### Les mesures dans un site web
+
+Un site web ne reçoit les mesures d’un port COM que si vous ajoutez son adresse sous **Websites die metingen krijgen**.
+Cette liste est distincte des sites qui peuvent lire votre eID.
+
+![Autoriser un site web à recevoir les mesures.](/screenshots/pasport/eid-toestellen-websites.png 'Seuls les sites de cette liste reçoivent les mesures')

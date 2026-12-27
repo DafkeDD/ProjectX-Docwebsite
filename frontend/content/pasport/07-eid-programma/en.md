@@ -57,3 +57,18 @@ The program also has a test page for medical devices, such as an autorefractor: 
 
 No device at hand? Use **Meting nabootsen** to simulate one. Measurements are not stored: close the page and they are
 gone.
+
+### Nidek Tonoref II or III
+
+Choose the Tonoref under **Soort toestel** (type of device) and set I/F MODE on the device to `NCP10`, with 9600 baud
+and 8 bits. You then see the values for each eye. An incomplete measurement, or one with a wrong checksum, is rejected
+entirely.
+
+![A measurement read from a Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'A simulated measurement: refraction, keratometry and eye pressure for each eye')
+
+### Measurements in a website
+
+A website only receives measurements from a COM port once you add its address under **Websites die metingen krijgen**.
+This is separate from the websites that may read your eID.
+
+![Allowing a website to receive measurements.](/screenshots/pasport/eid-toestellen-websites.png 'Only the websites in this list receive measurements')

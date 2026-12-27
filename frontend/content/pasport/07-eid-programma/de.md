@@ -58,3 +58,18 @@ Das Programm hat auch eine Testseite für medizinische Geräte, zum Beispiel ein
 
 Kein Gerät zur Hand? Mit **Meting nabootsen** simulierst du eine Messung. Messungen werden nicht gespeichert: Schließt
 du die Seite, sind sie weg.
+
+### Nidek Tonoref II oder III
+
+Wähle unter **Soort toestel** (Gerätetyp) den Tonoref und stelle am Gerät I/F MODE auf `NCP10`, mit 9600 Baud und 8
+Bits. Dann siehst du die Werte pro Auge. Eine unvollständige Messung oder eine mit falscher Prüfsumme wird ganz
+abgelehnt.
+
+![Eine gelesene Messung eines Tonoref.](/screenshots/pasport/eid-toestellen-tonoref.png 'Eine simulierte Messung: Refraktion, Keratometrie und Augendruck pro Auge')
+
+### Messungen auf einer Website
+
+Eine Website erhält Messungen von einem COM-Port erst, wenn du ihre Adresse unter **Websites die metingen krijgen**
+hinzufügst. Das ist unabhängig von den Websites, die deine eID lesen dürfen.
+
+![Eine Website für Messungen zulassen.](/screenshots/pasport/eid-toestellen-websites.png 'Nur die Websites in dieser Liste erhalten Messungen')
