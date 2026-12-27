@@ -1,0 +1,35 @@
+---
+title: Het eID-programma
+description: Het programma dafke-eid op de pc: wat het doet, de testpagina, en de nieuwe versie in Rust testen.
+---
+
+## Wat doet het?
+
+Een website kan niet zelf met een kaartlezer praten. Daarom draait op de pc een klein programma, **dafke-eid**. Het
+leest de kaart en geeft ze alleen door aan websites die in zijn lijst staan. Je PIN en je kaartgegevens worden niet
+bewaard en komen niet in het logboek.
+
+## De testpagina
+
+Open de snelkoppeling **DafkeDD eID testen** of ga naar `http://127.0.0.1:47820`. Je ziet er of het programma draait,
+welke websites het mogen gebruiken, en of je kaart gelezen wordt.
+
+![De testpagina met een gelezen virtuele kaart.](/screenshots/pasport/eid-testpagina.jpg 'De testpagina, met de virtuele kaart')
+
+Bij **Platform** zie je welke versie draait: `Node` (de gewone) of `Rust` (de nieuwe testversie).
+
+## De nieuwe versie in Rust
+
+Het programma wordt herschreven in Rust. Het doet hetzelfde, maar is veel kleiner en gebruikt minder geheugen. De gewone
+setup gebruikt nog de Node-versie, tot de nieuwe met een echte kaart getest is.
+
+Zo test je de nieuwe versie:
+
+1. Open op GitHub, in **ProjectX-eID**, het tabblad **Actions** en kies de laatste geslaagde run van **CI**.
+2. Download onderaan **windows-setup-rust**, pak het uit en open `projectx-eid-setup-rust.exe`. Het komt over de gewone
+   versie; je instellingen blijven staan.
+3. Kijk op de testpagina of bij **Platform** `Rust` staat.
+4. Klik op **Test lezen**, haal je kaart eruit en steek ze er weer in.
+5. Meld je aan in Pasport met je eID en PIN.
+
+Werkt er iets niet? Installeer gewoon de normale setup opnieuw: die zet de Node-versie terug.
