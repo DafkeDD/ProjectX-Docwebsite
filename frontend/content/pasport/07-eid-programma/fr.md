@@ -34,6 +34,21 @@ Pour tester la nouvelle version :
 
 Un problème ? Relancez simplement l’installation normale : elle remet la version Node.
 
+## L’icône à côté de l’horloge
+
+Sous Windows, la version Rust affiche une icône à côté de l’horloge. Si vous ne la voyez pas, cliquez sur la flèche
+**^**. Cliquez sur l’icône pour ouvrir le menu (en néerlandais) :
+
+- si le programme tourne, quel lecteur est branché et s’il contient une carte
+- si chaque appareil est connecté
+- des boutons pour la page de test eID (**eID testen**), la page des appareils (**Toestellen testen**) et le journal
+  (**Logbestand openen**)
+- **Stoppen** (arrêter) : le programme redémarre à votre prochaine connexion à Windows
+
+![L’icône avec un point vert et un point orange.](/screenshots/pasport/eid-icoontje.png 'Vert : le programme tourne. Orange : un appareil n’est pas connecté')
+
+Si l’icône ne peut pas s’afficher, le programme continue de tourner.
+
 ## Tester les appareils
 
 La version Rust a aussi une page de test pour les appareils médicaux, comme un autoréfractomètre : allez sur

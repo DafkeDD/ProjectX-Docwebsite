@@ -34,6 +34,21 @@ So testest du die neue Version:
 
 Funktioniert etwas nicht? Führe einfach das normale Setup erneut aus: Es stellt die Node-Version wieder her.
 
+## Das Symbol neben der Uhr
+
+Unter Windows zeigt die Rust-Version ein Symbol neben der Uhr. Siehst du es nicht, klicke auf den Pfeil **^**. Klicke
+auf das Symbol, um das Menü (auf Niederländisch) zu öffnen:
+
+- ob das Programm läuft, welcher Kartenleser angeschlossen ist und ob eine Karte steckt
+- ob jedes Gerät verbunden ist
+- Schaltflächen für die eID-Testseite (**eID testen**), die Geräteseite (**Toestellen testen**) und die Logdatei
+  (**Logbestand openen**)
+- **Stoppen** (beenden): Das Programm startet bei der nächsten Windows-Anmeldung wieder
+
+![Das Symbol mit einem grünen und einem orangen Punkt.](/screenshots/pasport/eid-icoontje.png 'Grün: Das Programm läuft. Orange: Ein Gerät ist nicht verbunden')
+
+Kann das Symbol nicht angezeigt werden, läuft das Programm einfach weiter.
+
 ## Geräte testen
 
 Die Rust-Version hat auch eine Testseite für medizinische Geräte, zum Beispiel einen Autorefraktor: Gehe zu

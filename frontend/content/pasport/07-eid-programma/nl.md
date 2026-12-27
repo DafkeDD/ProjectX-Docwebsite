@@ -34,6 +34,20 @@ Zo test je de nieuwe versie:
 
 Werkt er iets niet? Installeer gewoon de normale setup opnieuw: die zet de Node-versie terug.
 
+## Het icoontje naast de klok
+
+De Rust-versie toont op Windows een icoontje naast de klok. Zie je het niet, klik dan op het pijltje **^**. Klik op het
+icoontje voor het menu:
+
+- of het programma draait, welke kaartlezer er is en of er een kaart in zit
+- per toestel of het verbonden is
+- knoppen voor **eID testen**, **Toestellen testen** en **Logbestand openen**
+- **Stoppen**: het programma start weer als je je de volgende keer aanmeldt in Windows
+
+![Het icoontje met een groen en een oranje bolletje.](/screenshots/pasport/eid-icoontje.png 'Groen: het programma draait. Oranje: een toestel is niet verbonden')
+
+Werkt het icoontje niet, dan blijft het programma gewoon draaien.
+
 ## Toestellen testen
 
 De Rust-versie heeft ook een testpagina voor medische toestellen, zoals een autorefractor: ga naar

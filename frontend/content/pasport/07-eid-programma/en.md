@@ -33,6 +33,21 @@ To test the new version:
 
 Something not working? Just run the regular setup again: it puts the Node version back.
 
+## The icon next to the clock
+
+On Windows, the Rust version shows an icon next to the clock. If you don’t see it, click the **^** arrow. Click the icon
+to open the menu (in Dutch):
+
+- whether the program is running, which card reader is connected and whether it holds a card
+- whether each device is connected
+- buttons for the eID test page (**eID testen**), the device page (**Toestellen testen**) and the log file (**Logbestand
+  openen**)
+- **Stoppen** (stop): the program starts again the next time you sign in to Windows
+
+![The icon with a green and an orange dot.](/screenshots/pasport/eid-icoontje.png 'Green: the program is running. Orange: a device is not connected')
+
+If the icon can’t be shown, the program simply keeps running.
+
 ## Testing devices
 
 The Rust version also has a test page for medical devices, such as an autorefractor: go to
