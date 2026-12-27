@@ -25,6 +25,11 @@ PDF, can be up to 1.5 MB. Change the profile photo with the camera icon at the t
 
 ![Documents on a phone.](/screenshots/kidicare/fotos-docs-gsm.jpg 'Documents on a phone')
 
+## Your photo does not arrive?
+
+Did your phone reload the page while you were choosing or taking a photo? The album opens again with a message. Choose
+the photo again. If it keeps happening, take it with your phone’s camera first and then choose it.
+
 ## Who can see the photos?
 
 - You have to be signed in: a link to a photo does not work without signing in.

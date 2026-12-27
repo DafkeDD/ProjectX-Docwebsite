@@ -25,6 +25,12 @@ Dateien, etwa ein PDF, dürfen höchstens 1,5 MB groß sein. Das Profilfoto änd
 
 ![Dokumente auf dem Handy.](/screenshots/kidicare/fotos-docs-gsm.jpg 'Dokumente auf dem Handy')
 
+## Dein Foto kommt nicht an?
+
+Hat dein Handy die Seite neu geladen, während du ein Foto ausgewählt oder aufgenommen hast? Dann öffnet sich das Album
+wieder mit einer Meldung. Wähle das Foto erneut aus. Passiert es öfter, nimm es zuerst mit der Handykamera auf und wähle
+es danach aus.
+
 ## Wer sieht die Fotos?
 
 - Du musst angemeldet sein: Ein Link zu einem Foto funktioniert ohne Anmeldung nicht.

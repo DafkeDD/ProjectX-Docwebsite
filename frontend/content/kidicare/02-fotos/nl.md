@@ -25,6 +25,11 @@ zoals een pdf, mogen hoogstens 1,5 MB zijn. De profielfoto wijzig je met het cam
 
 ![Documenten op een gsm.](/screenshots/kidicare/fotos-docs-gsm.jpg 'Documenten op een gsm')
 
+## Je foto komt niet aan?
+
+Laadde je gsm de pagina opnieuw terwijl je een foto koos of nam? Dan opent het album weer met een melding. Kies de foto
+opnieuw. Gebeurt het vaker, neem ze dan eerst met de camera van je gsm en kies ze daarna.
+
 ## Wie ziet de foto’s?
 
 - Je moet aangemeld zijn: een link naar een foto werkt niet zonder aanmelding.

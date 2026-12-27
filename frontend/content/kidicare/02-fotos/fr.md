@@ -26,6 +26,12 @@ haut.
 
 ![Les documents sur un téléphone.](/screenshots/kidicare/fotos-docs-gsm.jpg 'Les documents sur un téléphone')
 
+## Votre photo n’arrive pas ?
+
+Votre téléphone a rechargé la page pendant que vous choisissiez ou preniez une photo ? L’album s’ouvre à nouveau avec un
+message. Choisissez la photo à nouveau. Si cela se répète, prenez-la d’abord avec l’appareil photo du téléphone, puis
+choisissez-la.
+
 ## Qui voit les photos ?
 
 - Il faut être connecté : un lien vers une photo ne fonctionne pas sans connexion.
