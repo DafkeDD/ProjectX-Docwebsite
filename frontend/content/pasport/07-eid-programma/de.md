@@ -33,3 +33,18 @@ So testest du die neue Version:
 5. Melde dich in Pasport mit deiner eID und PIN an.
 
 Funktioniert etwas nicht? Führe einfach das normale Setup erneut aus: Es stellt die Node-Version wieder her.
+
+## Geräte testen
+
+Die Rust-Version hat auch eine Testseite für medizinische Geräte, zum Beispiel einen Autorefraktor: Gehe zu
+`http://127.0.0.1:47820/toestellen`. Andere Software brauchst du dafür nicht. Die Seite selbst ist auf Niederländisch.
+
+1. Füge ein Gerät hinzu. Wähle **COM-poort**, wenn es mit einem Kabel am PC hängt, oder **Map met bestanden**, wenn es
+   seine Messungen als Dateien in einem Ordner speichert.
+2. Prüfe, ob **verbonden** (verbunden) angezeigt wird. Wenn nicht, steht der Grund darunter.
+3. Drücke am Gerät auf Drucken oder Senden. Die Messung erscheint unten.
+
+![Die Testseite für Geräte.](/screenshots/pasport/toestellen-testpagina.jpg 'Ein Gerät am COM-Port, ein Ordner mit XML-Dateien und eine simulierte Messung')
+
+Kein Gerät zur Hand? Mit **Meting nabootsen** simulierst du eine Messung. Messungen werden nicht gespeichert: Schließt
+du die Seite, sind sie weg.

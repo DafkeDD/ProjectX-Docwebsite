@@ -32,3 +32,18 @@ To test the new version:
 5. Sign in to Pasport with your eID and PIN.
 
 Something not working? Just run the regular setup again: it puts the Node version back.
+
+## Testing devices
+
+The Rust version also has a test page for medical devices, such as an autorefractor: go to
+`http://127.0.0.1:47820/toestellen`. You need no other software. The page itself is in Dutch.
+
+1. Add a device. Choose **COM-poort** if it is connected to the PC with a cable, or **Map met bestanden** if it saves
+   its measurements as files in a folder.
+2. Check that it says **verbonden** (connected). If not, the reason is shown below it.
+3. Press print or send on the device. The measurement appears at the bottom.
+
+![The test page for devices.](/screenshots/pasport/toestellen-testpagina.jpg 'A device on a COM port, a folder with XML files and a simulated measurement')
+
+No device at hand? Use **Meting nabootsen** to simulate one. Measurements are not stored: close the page and they are
+gone.
