@@ -75,9 +75,15 @@ mehrere Personen gleichzeitig einladen. Pasport sendet jeder Person eine E-Mail 
 verwendbar). Wer bereits ein Konto hat, meldet sich an und klickt auf **Einladung annehmen**. Wer noch keines hat,
 erstellt eines, mit seiner eID oder zuerst ohne (dann liest er sie innerhalb von 30 Tagen ein, siehe Registrieren), ohne
 eigene Praxis, und ist sofort Mitglied (die E-Mail hat die Adresse bereits bestätigt). Die offenen Einladungen stehen
-unter den Mitgliedern; **Widerrufen** macht den Link ungültig. Ein Administrator eines Mandanten (kein Superadmin) sieht
-ebenfalls **Mandanten**, nur mit seinen eigenen Mandanten, und lädt dort seine Kollegen ein; er gibt deren
-E-Mail-Adresse ein, denn die Liste der Konten sieht nur ein Superadmin.
+unter den Mitgliedern; **Widerrufen** macht den Link ungültig. **Erneut senden** schickt eine neue E-Mail mit einem
+neuen Link (gleiche Rolle, wieder 7 Tage gültig); der alte Link funktioniert dann nicht mehr.
+
+![Erneut senden oder widerrufen.](/screenshots/pasport/uitnodiging-opnieuw.jpg 'Erneut senden oder widerrufen')
+
+![Dasselbe auf einem Handy.](/screenshots/pasport/uitnodiging-opnieuw-gsm.jpg 'Dasselbe auf einem Handy')
+
+Ein Administrator eines Mandanten (kein Superadmin) sieht ebenfalls **Mandanten**, nur mit seinen eigenen Mandanten, und
+lädt dort seine Kollegen ein; er gibt deren E-Mail-Adresse ein, denn die Liste der Konten sieht nur ein Superadmin.
 
 Personen einladen oder einen Mandanten erstellen kann nur, wer seine eID bereits eingelesen hat. Eine E-Mail-Adresse
 kann in mehrere Mandanten eingeladen werden; eine neue Einladung ersetzt nur eine ältere für denselben Mandanten.
