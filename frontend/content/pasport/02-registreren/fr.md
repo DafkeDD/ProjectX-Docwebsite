@@ -65,8 +65,30 @@ choisissez seulement un mot de passe et vérifiez votre nom. Pas besoin d'eID ni
 obligatoire : vous la configurez à la première connexion.
 
 Un invité n'a accès qu'à l'app qui l'a invité, tant qu'elle l'autorise. Si vous devenez plus tard membre d'un cabinet,
-Pasport vous demande d'abord de lire votre eID une fois.
+vous avez 30 jours pour lire votre eID (voir ci-dessous).
 
 ![Un invité crée un compte sans eID.](/screenshots/pasport/gast-account.jpg 'Un invité crée un compte sans eID')
 
 ![Le même écran sur un téléphone.](/screenshots/pasport/gast-account-gsm.jpg 'Le même écran sur un téléphone')
+
+## Invité dans un cabinet : votre eID dans les 30 jours
+
+Si un administrateur vous invite dans son cabinet, vous pouvez d'abord créer votre compte sans eID. À l'étape 1, cliquez
+sur **Continuer sans eID pour l’instant** et remplissez vous-même vos prénoms et votre nom. Vous êtes tout de suite
+membre du cabinet et figurez dans la liste des membres. Dans KidiCare, vous rejoignez **Équipe** de vous-même à votre
+première connexion, comme accompagnateur.
+
+![S'inscrire sans eID, avec une invitation.](/screenshots/pasport/registreren-zonder-eid.jpg "S'inscrire sans eID, avec une invitation")
+
+À partir de votre première connexion, vous avez **30 jours** pour lire votre eID. Le tableau de bord indique jusqu'à
+quand. **Lire l’eID** le fait tout de suite.
+
+![Le tableau de bord indique le temps qu'il vous reste.](/screenshots/pasport/eid-melding.jpg "Le tableau de bord indique le temps qu'il vous reste")
+
+![L'avis sur un téléphone.](/screenshots/pasport/eid-melding-gsm.jpg "L'avis sur un téléphone")
+
+Une fois les 30 jours passés, Pasport n'affiche plus que l'écran pour lire votre eID, et les autres apps ne vous
+laissent plus entrer. Après la lecture, tout fonctionne de nouveau tout de suite. Seul quelqu'un qui a lu son eID peut
+inviter des personnes.
+
+![Après 30 jours : lisez d'abord votre eID.](/screenshots/pasport/eid-verlopen.jpg "Après 30 jours : lisez d'abord votre eID")

@@ -64,8 +64,30 @@ wählen nur ein Passwort und prüfen Ihren Namen. Eine eID oder Praxis ist nicht
 ersten Anmeldung ein.
 
 Ein Gast kann nur die App nutzen, die ihn eingeladen hat, solange sie ihn zulässt. Werden Sie später Mitglied einer
-Praxis, bittet Pasport Sie zuerst, Ihre eID einmal einzulesen.
+Praxis, haben Sie 30 Tage, um Ihre eID einzulesen (siehe unten).
 
 ![Ein Gast erstellt ein Konto ohne eID.](/screenshots/pasport/gast-account.jpg 'Ein Gast erstellt ein Konto ohne eID')
 
 ![Derselbe Bildschirm auf einem Handy.](/screenshots/pasport/gast-account-gsm.jpg 'Derselbe Bildschirm auf einem Handy')
+
+## In eine Praxis eingeladen: Ihre eID innerhalb von 30 Tagen
+
+Lädt ein Administrator Sie in seine Praxis ein, dürfen Sie Ihr Konto zuerst ohne eID erstellen. Klicken Sie in Schritt 1
+auf **Vorerst ohne eID weiter** und geben Sie Ihre Vornamen und Ihren Nachnamen selbst ein. Sie sind sofort Mitglied der
+Praxis und stehen in der Liste der Mitglieder. In KidiCare kommen Sie bei Ihrer ersten Anmeldung von selbst ins
+**Team**, als Betreuer.
+
+![Registrieren ohne eID, mit einer Einladung.](/screenshots/pasport/registreren-zonder-eid.jpg 'Registrieren ohne eID, mit einer Einladung')
+
+Ab Ihrer ersten Anmeldung haben Sie **30 Tage**, um Ihre eID einzulesen. Das Dashboard zeigt, bis wann. Mit **eID
+einlesen** erledigen Sie es sofort.
+
+![Das Dashboard zeigt, wie viel Zeit Sie haben.](/screenshots/pasport/eid-melding.jpg 'Das Dashboard zeigt, wie viel Zeit Sie haben')
+
+![Der Hinweis auf einem Handy.](/screenshots/pasport/eid-melding-gsm.jpg 'Der Hinweis auf einem Handy')
+
+Sind die 30 Tage vorbei, zeigt Pasport nur noch den Bildschirm zum Einlesen Ihrer eID, und die anderen Apps lassen Sie
+nicht mehr hinein. Nach dem Einlesen funktioniert sofort wieder alles. Einladen kann nur, wer seine eID bereits
+eingelesen hat.
+
+![Nach 30 Tagen: zuerst Ihre eID einlesen.](/screenshots/pasport/eid-verlopen.jpg 'Nach 30 Tagen: zuerst Ihre eID einlesen')

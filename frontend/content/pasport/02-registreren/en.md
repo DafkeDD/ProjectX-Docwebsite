@@ -62,8 +62,29 @@ email with a personal link: valid for 7 days, usable once. Your email address is
 check your name. No eID or practice is needed, but 2FA is: you set it up when you first sign in.
 
 A guest can only use the app that invited them, for as long as that app allows it. If you later become a member of a
-practice, Pasport first asks you to read your eID once.
+practice, you have 30 days to read your eID (see below).
 
 ![A guest creates an account without eID.](/screenshots/pasport/gast-account.jpg 'A guest creates an account without eID')
 
 ![The same screen on a phone.](/screenshots/pasport/gast-account-gsm.jpg 'The same screen on a phone')
+
+## Invited to a practice: your eID within 30 days
+
+If an administrator invites you to their practice, you may create your account without eID first. In step 1, click
+**Continue without eID for now** and fill in your first names and last name yourself. You are a member of the practice
+right away and appear in its list of members. In KidiCare you join **Team** by yourself at your first sign-in, as a
+caregiver.
+
+![Registering without eID, with an invitation.](/screenshots/pasport/registreren-zonder-eid.jpg 'Registering without eID, with an invitation')
+
+From your first sign-in you have **30 days** to read your eID. The dashboard shows until when. **Read eID** does it
+straight away.
+
+![The dashboard shows how long you have.](/screenshots/pasport/eid-melding.jpg 'The dashboard shows how long you have')
+
+![The notice on a phone.](/screenshots/pasport/eid-melding-gsm.jpg 'The notice on a phone')
+
+Once the 30 days are over, Pasport only shows the screen to read your eID, and the other apps no longer let you in.
+After reading it, everything works again at once. Only someone who has read their eID can invite people.
+
+![After 30 days: read your eID first.](/screenshots/pasport/eid-verlopen.jpg 'After 30 days: read your eID first')

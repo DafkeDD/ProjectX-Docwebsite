@@ -61,9 +61,29 @@ Een app met een licentie, zoals KidiCare, kan iemand als **gast** toelaten, bv. 
 mail met een persoonlijke link: 7 dagen geldig, één keer te gebruiken. Je e-mailadres ligt vast; je kiest enkel een
 wachtwoord en kijkt je naam na. Een eID of een praktijk is niet nodig, 2FA wel: die stel je in bij je eerste aanmelding.
 
-Een gast kan enkel in de app die hem uitnodigde, zolang die hem toelaat. Word je later lid van een praktijk, dan vraagt
-Pasport eerst om je eID één keer in te lezen.
+Een gast kan enkel in de app die hem uitnodigde, zolang die hem toelaat. Word je later lid van een praktijk, dan heb je
+30 dagen om je eID in te lezen (zie hieronder).
 
 ![Een gast maakt een account zonder eID.](/screenshots/pasport/gast-account.jpg 'Een gast maakt een account zonder eID')
 
 ![Hetzelfde scherm op een gsm.](/screenshots/pasport/gast-account-gsm.jpg 'Hetzelfde scherm op een gsm')
+
+## Uitgenodigd in een praktijk: je eID binnen 30 dagen
+
+Nodigt een beheerder je uit in zijn praktijk, dan mag je je account ook eerst zonder eID maken. Klik bij stap 1 op **Nu
+zonder eID verder** en vul je voornamen en achternaam zelf in. Je bent meteen lid van de praktijk en staat in de lijst
+van leden. In KidiCare kom je bij je eerste aanmelding vanzelf in **Team**, als begeleider.
+
+![Registreren zonder eID, met een uitnodiging.](/screenshots/pasport/registreren-zonder-eid.jpg 'Registreren zonder eID, met een uitnodiging')
+
+Vanaf je eerste aanmelding heb je **30 dagen** om je eID in te lezen. Het dashboard toont tot wanneer. Met **eID
+inlezen** doe je het meteen.
+
+![Het dashboard toont tot wanneer je tijd hebt.](/screenshots/pasport/eid-melding.jpg 'Het dashboard toont tot wanneer je tijd hebt')
+
+![De melding op een gsm.](/screenshots/pasport/eid-melding-gsm.jpg 'De melding op een gsm')
+
+Zijn de 30 dagen voorbij, dan zie je in Pasport enkel nog het scherm om je eID in te lezen, en laten de andere apps je
+niet meer binnen. Na het inlezen werkt alles meteen weer. Uitnodigen kan alleen wie zijn eID al ingelezen heeft.
+
+![Na 30 dagen: eerst je eID inlezen.](/screenshots/pasport/eid-verlopen.jpg 'Na 30 dagen: eerst je eID inlezen')
