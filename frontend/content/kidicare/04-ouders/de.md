@@ -15,3 +15,27 @@ grün ist. Ohne E-Mail-Adresse ist keine Anmeldung möglich: Tragen Sie sie zuer
 ![Grün: Dieser Elternteil darf in die App.](/screenshots/kidicare/ouders-dossier.jpg 'Grün: Dieser Elternteil darf in die App')
 
 ![Die Kontaktpersonen auf einem Handy.](/screenshots/kidicare/ouders-dossier-gsm.jpg 'Die Kontaktpersonen auf einem Handy')
+
+## Einladen und sperren
+
+Wenn Sie **Eltern-App** einschalten, erhält der Elternteil eine E-Mail mit einem persönlichen Link. Damit erstellt er
+sein Konto, ohne eID. Der Link gilt 7 Tage. Die Seite **Eltern** zeigt den Stand für alle:
+
+| Status                                   | Bedeutung                                                                                |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Noch nicht eingeladen                    | Der Elternteil darf in die App, hat aber noch keinen Link. Klicken Sie auf **Einladen**. |
+| Eingeladen                               | Die E-Mail ist verschickt, der Elternteil hat sich noch nicht angemeldet.                |
+| Einladung abgelaufen oder fehlgeschlagen | Klicken Sie auf **Erneut einladen**.                                                     |
+| Aktiv                                    | Der Elternteil hat sich bereits angemeldet.                                              |
+| Gesperrt                                 | Der Elternteil sieht nichts mehr von Ihrer Einrichtung.                                  |
+
+![Die Seite Eltern.](/screenshots/kidicare/ouders-pagina.jpg 'Die Seite Eltern')
+
+![Die Seite Eltern auf einem Handy.](/screenshots/kidicare/ouders-pagina-gsm.jpg 'Die Seite Eltern auf einem Handy')
+
+**Sperren** entzieht den Zugang sofort, für alle Kinder, auch wenn der Elternteil gerade angemeldet ist. Mit **Wieder
+zulassen** machen Sie das rückgängig.
+
+![Sperren fragt zuerst nach einer Bestätigung.](/screenshots/kidicare/ouders-blokkeren.jpg 'Sperren fragt zuerst nach einer Bestätigung')
+
+![Sperren auf einem Handy.](/screenshots/kidicare/ouders-blokkeren-gsm.jpg 'Sperren auf einem Handy')

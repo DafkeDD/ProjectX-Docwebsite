@@ -15,3 +15,27 @@ is. Een ouder zonder e-mailadres kan niet aanmelden: vul het eerst in.
 ![Groen: deze ouder mag in de app.](/screenshots/kidicare/ouders-dossier.jpg 'Groen: deze ouder mag in de app')
 
 ![De contactpersonen op een gsm.](/screenshots/kidicare/ouders-dossier-gsm.jpg 'De contactpersonen op een gsm')
+
+## Uitnodigen en blokkeren
+
+Zet je **App** aan, dan krijgt de ouder een mail met een persoonlijke link. Daarmee maakt hij zijn account, zonder eID.
+De link geldt 7 dagen. Op de pagina **Ouders** zie je hoe het met iedereen staat:
+
+| Status                          | Betekenis                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------- |
+| Nog niet uitgenodigd            | De ouder mag in de app, maar kreeg nog geen link. Klik op **Uitnodigen**. |
+| Uitgenodigd                     | De mail is verstuurd, de ouder meldde zich nog niet aan.                  |
+| Uitnodiging verlopen of mislukt | Klik op **Opnieuw uitnodigen**.                                           |
+| Actief                          | De ouder meldde zich al aan.                                              |
+| Geblokkeerd                     | De ouder ziet niets meer van je opvang.                                   |
+
+![De pagina Ouders.](/screenshots/kidicare/ouders-pagina.jpg 'De pagina Ouders')
+
+![De pagina Ouders op een gsm.](/screenshots/kidicare/ouders-pagina-gsm.jpg 'De pagina Ouders op een gsm')
+
+Met **Blokkeren** gaat een ouder er meteen uit, voor al zijn kinderen, ook als hij nu aangemeld is. Met **Weer
+toelaten** draai je dat terug.
+
+![Blokkeren vraagt eerst een bevestiging.](/screenshots/kidicare/ouders-blokkeren.jpg 'Blokkeren vraagt eerst een bevestiging')
+
+![Blokkeren op een gsm.](/screenshots/kidicare/ouders-blokkeren-gsm.jpg 'Blokkeren op een gsm')

@@ -16,3 +16,27 @@ vert. Un parent sans adresse e-mail ne peut pas se connecter : remplissez-la d'a
 utiliser l'application')
 
 ![Les contacts sur un téléphone.](/screenshots/kidicare/ouders-dossier-gsm.jpg 'Les contacts sur un téléphone')
+
+## Inviter et bloquer
+
+Quand vous activez **App des parents**, le parent reçoit un e-mail avec un lien personnel. Il crée ainsi son compte,
+sans eID. Le lien est valable 7 jours. La page **Parents** montre où en est chacun :
+
+| Statut                        | Signification                                                                     |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| Pas encore invité             | Le parent peut utiliser l'app mais n'a pas reçu de lien. Cliquez sur **Inviter**. |
+| Invité                        | L'e-mail est envoyé, le parent ne s'est pas encore connecté.                      |
+| Invitation expirée ou échouée | Cliquez sur **Réinviter**.                                                        |
+| Actif                         | Le parent s'est déjà connecté.                                                    |
+| Bloqué                        | Le parent ne voit plus rien de votre crèche.                                      |
+
+![La page Parents.](/screenshots/kidicare/ouders-pagina.jpg 'La page Parents')
+
+![La page Parents sur un téléphone.](/screenshots/kidicare/ouders-pagina-gsm.jpg 'La page Parents sur un téléphone')
+
+**Bloquer** retire l'accès immédiatement, pour tous ses enfants, même si le parent est connecté. **Autoriser à nouveau**
+annule le blocage.
+
+![Bloquer demande d’abord une confirmation.](/screenshots/kidicare/ouders-blokkeren.jpg 'Bloquer demande d’abord une confirmation')
+
+![Bloquer sur un téléphone.](/screenshots/kidicare/ouders-blokkeren-gsm.jpg 'Bloquer sur un téléphone')
