@@ -189,6 +189,26 @@ de la crèche. Si vous faites vous-même partie d'une crèche, vous commencez l�
 
 ![La même liste sur un gsm](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
 
+## Admettre quelqu'un sans affiliation (invités)
+
+Un parent dans KidiCare n'est pas membre du tenant mais doit pouvoir se connecter. Le serveur de l'app l'admet avec son
+`client_id` et son secret :
+
+```bash
+curl -X PUT -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/guests \
+    -H "content-type: application/json" \
+    -d '{ "database": "kidicare_het_speelnest", "email": "ouder@example.be", "name": "Eva Maes", "locale": "nl", "start_url": "https://kidicare-api.dafkedd.be/api/auth/login" }'
+```
+
+`database` est celle d'un tenant avec une licence valable pour l'app, `start_url` l'adresse où l'invité se connecte
+ensuite (même origine qu'une `redirect_uri`). La réponse : `"status": "invited"` si Pasport a envoyé un e-mail avec un
+lien personnel (avec `expires_at`), ou `"active"` si cette adresse a déjà un compte : Pasport n'envoie alors rien. Le
+lien ne figure jamais dans la réponse.
+
+La même requête avec `DELETE`, `database` et `email` retire l'accès. Dans le token d'un invité, `tenants` est vide :
+l'app sait elle-même ce qu'il peut voir. Un tenant ou une licence bloqués bloquent aussi leurs invités. Erreurs : `401`
+(secret), `404 unknown_tenant`, `400` (adresse ou `start_url`), `429` après 10 invitations par heure à la même adresse.
+
 ## Facturation
 
 Le menu contient **Facturation**, pour un administrateur de tenant (et un superadmin). Pour chaque tenant :
@@ -326,6 +346,7 @@ Ouvrez [http://localhost:4300](http://localhost:4300) et cliquez sur **Aanmelden
 | `/oidc/token`                       | l'app échange le code ou le refresh token                     |
 | `/oidc/userinfo`                    | les données, avec l'access token                              |
 | `/oidc/tenants`                     | tous les tenants avec une licence pour l'app                  |
+| `/oidc/guests`                      | admettre (PUT) ou retirer (DELETE) un invité                  |
 | `/oidc/end_session`                 | la déconnexion                                                |
 | `/oidc/register`                    | une app se lie avec un code de liaison                        |
 

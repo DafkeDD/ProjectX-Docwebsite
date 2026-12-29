@@ -177,6 +177,26 @@ yourself, you start there.
 
 ![The same list on a phone](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
 
+## Admitting someone without membership (guests)
+
+A parent in KidiCare is not a member of the tenant but must be able to sign in. The app's server admits them with its
+`client_id` and secret:
+
+```bash
+curl -X PUT -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/guests \
+    -H "content-type: application/json" \
+    -d '{ "database": "kidicare_het_speelnest", "email": "ouder@example.be", "name": "Eva Maes", "locale": "nl", "start_url": "https://kidicare-api.dafkedd.be/api/auth/login" }'
+```
+
+`database` is that of a tenant with a valid licence for the app, `start_url` the address where the guest signs in
+afterwards (same origin as a `redirect_uri`). The answer: `"status": "invited"` if Pasport sent an email with a personal
+link (with `expires_at`), or `"active"` if this address already has an account: Pasport then sends nothing. The link is
+never in the answer.
+
+The same request with `DELETE`, `database` and `email` withdraws the access. In a guest's token `tenants` is empty: the
+app itself knows what they may see. A blocked tenant or licence also keeps out its guests. Errors: `401` (secret),
+`404 unknown_tenant`, `400` (address or `start_url`), `429` after 10 invitations per hour to the same address.
+
 ## Billing
 
 The menu has **Billing**, for a tenant admin (and a superadmin). Per tenant:
@@ -305,6 +325,7 @@ Open [http://localhost:4300](http://localhost:4300) and click **Aanmelden met Pa
 | `/oidc/token`                       | the app exchanges the code or the refresh token        |
 | `/oidc/userinfo`                    | the user's data, with the access token                 |
 | `/oidc/tenants`                     | all tenants with a licence for the app                 |
+| `/oidc/guests`                      | admit (PUT) or withdraw (DELETE) a guest               |
 | `/oidc/end_session`                 | signing out                                            |
 | `/oidc/register`                    | an app links itself with a link code                   |
 

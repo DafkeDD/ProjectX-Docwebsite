@@ -10,9 +10,9 @@ Stecke deine eID in den Kartenleser. Pasport zeigt sofort, wem die Karte gehört
 klicke auf **eID einlesen**. Die Karte signiert eine einmalige Anfrage von Pasport; Pasport prüft diese Signatur und das
 Zertifikat der Karte.
 
-Die PIN gibst du in 4 Feldern ein, genau wie den 6-stelligen 2FA-Code: Nach jeder Ziffer springst du ins nächste
-Feld, mit der Rücktaste gehst du zurück, und eine eingefügte PIN wird auf die Felder verteilt. Die Ziffern erscheinen
-als Punkte.
+Die PIN gibst du in 4 Feldern ein, genau wie den 6-stelligen 2FA-Code: Nach jeder Ziffer springst du ins nächste Feld,
+mit der Rücktaste gehst du zurück, und eine eingefügte PIN wird auf die Felder verteilt. Die Ziffern erscheinen als
+Punkte.
 
 Deine PIN geht nur an deinen Kartenleser, über das Programm dafke-eid auf deinem PC. Läuft dafke-eid nicht, steckt keine
 Karte im Leser oder ist die PIN falsch, sagt Pasport das in einfachen Worten (mit den verbleibenden Versuchen).
@@ -55,3 +55,17 @@ Beim ersten Anmelden richtest du die Zwei-Faktor-Bestätigung ein:
 ![2FA einrichten: Scanne den QR-Code und gib den ersten Code ein.](/screenshots/pasport/2fa-instellen-de.jpg '2FA einrichten: Scanne den QR-Code und gib den ersten Code ein')
 
 ![Die 10 Wiederherstellungscodes, nur einmal angezeigt.](/screenshots/pasport/herstelcodes-de.jpg 'Die 10 Wiederherstellungscodes, nur einmal angezeigt')
+
+## Ein Konto ohne eID: nur mit Einladung
+
+Eine App mit Lizenz, etwa KidiCare, kann jemanden als **Gast** zulassen, zum Beispiel einen Elternteil. Pasport schickt
+ihm eine E-Mail mit einem persönlichen Link: 7 Tage gültig, einmal verwendbar. Ihre E-Mail-Adresse steht fest; Sie
+wählen nur ein Passwort und prüfen Ihren Namen. Eine eID oder Praxis ist nicht nötig, 2FA schon: Sie richten sie bei der
+ersten Anmeldung ein.
+
+Ein Gast kann nur die App nutzen, die ihn eingeladen hat, solange sie ihn zulässt. Werden Sie später Mitglied einer
+Praxis, bittet Pasport Sie zuerst, Ihre eID einmal einzulesen.
+
+![Ein Gast erstellt ein Konto ohne eID.](/screenshots/pasport/gast-account.jpg 'Ein Gast erstellt ein Konto ohne eID')
+
+![Derselbe Bildschirm auf einem Handy.](/screenshots/pasport/gast-account-gsm.jpg 'Derselbe Bildschirm auf einem Handy')
