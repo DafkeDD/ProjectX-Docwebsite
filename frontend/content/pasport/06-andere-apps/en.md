@@ -70,9 +70,15 @@ same list, so you can invite several people at once. Pasport sends each of them 
 once). Anyone who already has an account signs in and clicks **Accept invitation**. Anyone without one creates one, with
 their eID or first without it (they then read it within 30 days, see Registering), without a practice of their own, and
 is a member right away (the email already confirmed the address). The open invitations are listed below the members;
-**Revoke** makes the link invalid. An administrator of a tenant (not a superadmin) also sees **Tenants**, with only
-their own tenants, and invites their colleagues there; they type the email address, because only a superadmin sees the
-list of accounts.
+**Revoke** makes the link invalid. **Send again** sends a new email with a new link (same role, valid for 7 days again);
+the old link then stops working.
+
+![Send again or revoke.](/screenshots/pasport/uitnodiging-opnieuw.jpg 'Send again or revoke')
+
+![The same on a phone.](/screenshots/pasport/uitnodiging-opnieuw-gsm.jpg 'The same on a phone')
+
+An administrator of a tenant (not a superadmin) also sees **Tenants**, with only their own tenants, and invites their
+colleagues there; they type the email address, because only a superadmin sees the list of accounts.
 
 Only someone who has already read their eID can invite people or create a tenant. One email address can be invited to
 several tenants; a new invitation only replaces an older one for the same tenant.

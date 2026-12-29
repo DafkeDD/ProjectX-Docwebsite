@@ -70,9 +70,15 @@ Blokkeren) dezelfde lijst, zodat je meerdere mensen tegelijk uitnodigt. Pasport 
 dagen geldig, één keer). Wie al een account heeft, meldt aan en klikt **Uitnodiging aanvaarden**. Wie nog geen heeft,
 maakt er een, met zijn eID of eerst zonder (dan leest hij ze binnen 30 dagen in, zie Registreren), zonder eigen
 praktijk, en is meteen lid (de mail bevestigde het adres al). De open uitnodigingen staan onder de leden; **Intrekken**
-maakt de link ongeldig. Een beheerder van een tenant (geen superadmin) ziet ook **Tenants**, met alleen zijn eigen
-tenants, en nodigt daar zijn collega's uit; hij typt hun e-mailadres, want de lijst met accounts ziet alleen een
-superadmin.
+maakt de link ongeldig. **Opnieuw versturen** stuurt een nieuwe mail met een nieuwe link (dezelfde rol, weer 7 dagen
+geldig); de oude link werkt dan niet meer.
+
+![Opnieuw versturen of intrekken.](/screenshots/pasport/uitnodiging-opnieuw.jpg 'Opnieuw versturen of intrekken')
+
+![Hetzelfde op een gsm.](/screenshots/pasport/uitnodiging-opnieuw-gsm.jpg 'Hetzelfde op een gsm')
+
+Een beheerder van een tenant (geen superadmin) ziet ook **Tenants**, met alleen zijn eigen tenants, en nodigt daar zijn
+collega's uit; hij typt hun e-mailadres, want de lijst met accounts ziet alleen een superadmin.
 
 Uitnodigen en een tenant aanmaken kan alleen wie zijn eID al ingelezen heeft. Eén e-mailadres kan in meerdere tenants
 uitgenodigd worden; een nieuwe uitnodiging vervangt alleen een oudere voor dezelfde tenant.
