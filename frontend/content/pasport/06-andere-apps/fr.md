@@ -71,11 +71,11 @@ personnes que vous invitez tout de suite. Cherchez un compte existant par nom ou
 adresse, et choisissez **Utilisateur** ou **Administrateur** pour chaque personne ; au moins un administrateur est
 nécessaire. Sur la page d'un tenant, **Inviter quelqu’un** (à côté de Bloquer) ouvre la même liste, pour inviter
 plusieurs personnes à la fois. Pasport envoie à chacune un e-mail avec un lien (valable 7 jours, une seule fois). Qui a
-déjà un compte se connecte et clique sur **Accepter l’invitation**. Qui n'en a pas en crée un avec son eID, sans
-pratique propre, et est membre tout de suite (l'e-mail a déjà confirmé l'adresse). Les invitations ouvertes figurent
-sous les membres ; **Révoquer** rend le lien invalide. Un administrateur de tenant (pas superadmin) voit aussi
-**Tenants**, avec uniquement ses propres tenants, et y invite ses collègues ; il tape leur adresse e-mail, car seul un
-superadmin voit la liste des comptes.
+déjà un compte se connecte et clique sur **Accepter l’invitation**. Qui n'en a pas en crée un, avec son eID ou d'abord
+sans (il la lit alors dans les 30 jours, voir S'inscrire), sans pratique propre, et est membre tout de suite (l'e-mail a
+déjà confirmé l'adresse). Les invitations ouvertes figurent sous les membres ; **Révoquer** rend le lien invalide. Un
+administrateur de tenant (pas superadmin) voit aussi **Tenants**, avec uniquement ses propres tenants, et y invite ses
+collègues ; il tape leur adresse e-mail, car seul un superadmin voit la liste des comptes.
 
 Seul quelqu’un qui a déjà lu son eID peut inviter des personnes ou créer un tenant. Une même adresse e-mail peut être
 invitée dans plusieurs tenants ; une nouvelle invitation ne remplace qu’une invitation plus ancienne pour le même

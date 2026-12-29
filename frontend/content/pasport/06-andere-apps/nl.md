@@ -68,10 +68,11 @@ uitnodigt. Zoek een bestaand account op naam of e-mailadres, of typ een nieuw ad
 of **Beheerder**; minstens één beheerder is nodig. Op de pagina van een tenant opent **Iemand uitnodigen** (naast
 Blokkeren) dezelfde lijst, zodat je meerdere mensen tegelijk uitnodigt. Pasport stuurt elk een mail met een link (7
 dagen geldig, één keer). Wie al een account heeft, meldt aan en klikt **Uitnodiging aanvaarden**. Wie nog geen heeft,
-maakt er een met zijn eID, zonder eigen praktijk, en is meteen lid (de mail bevestigde het adres al). De open
-uitnodigingen staan onder de leden; **Intrekken** maakt de link ongeldig. Een beheerder van een tenant (geen superadmin)
-ziet ook **Tenants**, met alleen zijn eigen tenants, en nodigt daar zijn collega's uit; hij typt hun e-mailadres, want
-de lijst met accounts ziet alleen een superadmin.
+maakt er een, met zijn eID of eerst zonder (dan leest hij ze binnen 30 dagen in, zie Registreren), zonder eigen
+praktijk, en is meteen lid (de mail bevestigde het adres al). De open uitnodigingen staan onder de leden; **Intrekken**
+maakt de link ongeldig. Een beheerder van een tenant (geen superadmin) ziet ook **Tenants**, met alleen zijn eigen
+tenants, en nodigt daar zijn collega's uit; hij typt hun e-mailadres, want de lijst met accounts ziet alleen een
+superadmin.
 
 Uitnodigen en een tenant aanmaken kan alleen wie zijn eID al ingelezen heeft. Eén e-mailadres kan in meerdere tenants
 uitgenodigd worden; een nieuwe uitnodiging vervangt alleen een oudere voor dezelfde tenant.
