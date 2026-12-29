@@ -189,6 +189,27 @@ selbst zu einer Kita, starten Sie dort.
 
 ![Dieselbe Liste auf einem Handy](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
 
+## Jemanden ohne Mitgliedschaft zulassen (Gäste)
+
+Ein Elternteil in KidiCare ist kein Mitglied des Tenants, muss sich aber anmelden können. Der Server der App lässt ihn
+mit seiner `client_id` und seinem Geheimnis zu:
+
+```bash
+curl -X PUT -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/guests \
+    -H "content-type: application/json" \
+    -d '{ "database": "kidicare_het_speelnest", "email": "ouder@example.be", "name": "Eva Maes", "locale": "nl", "start_url": "https://kidicare-api.dafkedd.be/api/auth/login" }'
+```
+
+`database` ist die eines Tenants mit gültiger Lizenz für die App, `start_url` die Adresse, an der sich der Gast danach
+anmeldet (gleiche Herkunft wie eine `redirect_uri`). Die Antwort: `"status": "invited"`, wenn Pasport eine E-Mail mit
+einem persönlichen Link geschickt hat (mit `expires_at`), oder `"active"`, wenn diese Adresse schon ein Konto hat: Dann
+schickt Pasport nichts. Der Link steht nie in der Antwort.
+
+Dieselbe Anfrage mit `DELETE`, `database` und `email` entzieht den Zugang. Im Token eines Gasts ist `tenants` leer: Die
+App weiß selbst, was er sehen darf. Ein gesperrter Tenant oder eine gesperrte Lizenz lässt auch die Gäste nicht durch.
+Fehler: `401` (Geheimnis), `404 unknown_tenant`, `400` (Adresse oder `start_url`), `429` nach 10 Einladungen pro Stunde
+an dieselbe Adresse.
+
 ## Abrechnung
 
 Im Menü steht **Abrechnung**, für einen Administrator eines Mandanten (und einen Superadmin). Pro Mandant:
@@ -325,6 +346,7 @@ DEMO_CLIENT_SECRET=<das Geheimnis> node examples/demo-app/server.mjs
 | `/oidc/token`                       | die App tauscht den Code oder das Refresh-Token          |
 | `/oidc/userinfo`                    | die Daten, mit dem Access-Token                          |
 | `/oidc/tenants`                     | alle Mandanten mit einer Lizenz für die App              |
+| `/oidc/guests`                      | einen Gast zulassen (PUT) oder entziehen (DELETE)        |
 | `/oidc/end_session`                 | abmelden                                                 |
 | `/oidc/register`                    | eine App verbindet sich mit einem Verknüpfungscode       |
 

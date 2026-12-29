@@ -11,8 +11,8 @@ Steek je eID in de kaartlezer. Pasport toont meteen wiens kaart het is ("eID van
 inlezen**. De kaart ondertekent een eenmalige vraag van Pasport; Pasport controleert die handtekening en het certificaat
 van de kaart.
 
-De PIN geef je in 4 vakjes, net als de code van 6 cijfers bij 2FA: na elk cijfer spring je naar het volgende vakje,
-met backspace ga je terug en een geplakte PIN wordt over de vakjes verdeeld. De cijfers staan als bolletjes.
+De PIN geef je in 4 vakjes, net als de code van 6 cijfers bij 2FA: na elk cijfer spring je naar het volgende vakje, met
+backspace ga je terug en een geplakte PIN wordt over de vakjes verdeeld. De cijfers staan als bolletjes.
 
 Je PIN gaat alleen naar je kaartlezer, via het programma dafke-eid op je pc. Draait dafke-eid niet, zit er geen kaart in
 de lezer of is de PIN fout, dan zegt Pasport dat in gewone woorden (met het aantal pogingen dat je nog hebt).
@@ -54,3 +54,16 @@ De eerste keer dat je je aanmeldt, stel je tweestapsverificatie in:
 ![2FA instellen: scan de QR-code en geef de eerste code.](/screenshots/pasport/2fa-instellen.jpg '2FA instellen: scan de QR-code en geef de eerste code')
 
 ![De 10 herstelcodes, die je maar één keer ziet.](/screenshots/pasport/herstelcodes.jpg 'De 10 herstelcodes, die je maar één keer ziet')
+
+## Een account zonder eID: enkel met een uitnodiging
+
+Een app met een licentie, zoals KidiCare, kan iemand als **gast** toelaten, bv. een ouder. Die krijgt van Pasport een
+mail met een persoonlijke link: 7 dagen geldig, één keer te gebruiken. Je e-mailadres ligt vast; je kiest enkel een
+wachtwoord en kijkt je naam na. Een eID of een praktijk is niet nodig, 2FA wel: die stel je in bij je eerste aanmelding.
+
+Een gast kan enkel in de app die hem uitnodigde, zolang die hem toelaat. Word je later lid van een praktijk, dan vraagt
+Pasport eerst om je eID één keer in te lezen.
+
+![Een gast maakt een account zonder eID.](/screenshots/pasport/gast-account.jpg 'Een gast maakt een account zonder eID')
+
+![Hetzelfde scherm op een gsm.](/screenshots/pasport/gast-account-gsm.jpg 'Hetzelfde scherm op een gsm')

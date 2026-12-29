@@ -56,3 +56,17 @@ La première fois que vous vous connectez, vous configurez la vérification en d
 ![Configurer la 2FA : scannez le code QR et entrez le premier code.](/screenshots/pasport/2fa-instellen-fr.jpg 'Configurer la 2FA : scannez le code QR et entrez le premier code')
 
 ![Les 10 codes de récupération, affichés une seule fois.](/screenshots/pasport/herstelcodes-fr.jpg 'Les 10 codes de récupération, affichés une seule fois')
+
+## Un compte sans eID : uniquement sur invitation
+
+Une app avec une licence, comme KidiCare, peut admettre quelqu'un comme **invité**, par exemple un parent. Pasport lui
+envoie un e-mail avec un lien personnel : valable 7 jours, utilisable une fois. Votre adresse e-mail est fixe ; vous
+choisissez seulement un mot de passe et vérifiez votre nom. Pas besoin d'eID ni de cabinet, mais la 2FA reste
+obligatoire : vous la configurez à la première connexion.
+
+Un invité n'a accès qu'à l'app qui l'a invité, tant qu'elle l'autorise. Si vous devenez plus tard membre d'un cabinet,
+Pasport vous demande d'abord de lire votre eID une fois.
+
+![Un invité crée un compte sans eID.](/screenshots/pasport/gast-account.jpg 'Un invité crée un compte sans eID')
+
+![Le même écran sur un téléphone.](/screenshots/pasport/gast-account-gsm.jpg 'Le même écran sur un téléphone')

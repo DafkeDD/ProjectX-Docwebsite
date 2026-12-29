@@ -179,6 +179,27 @@ naar de lijst. Je komt niet in het team van de opvang te staan. Zit je zelf ook 
 
 ![Dezelfde lijst op een gsm](/screenshots/pasport/superadmin-kiezer-gsm.jpg)
 
+## Iemand toelaten zonder lidmaatschap (gasten)
+
+Een ouder in KidiCare is geen lid van de tenant, maar moet wel kunnen aanmelden. De server van de app laat hem toe met
+zijn `client_id` en geheim:
+
+```bash
+curl -X PUT -u "<client_id>:<client_secret>" https://pasport.dafkedd.be/oidc/guests \
+    -H "content-type: application/json" \
+    -d '{ "database": "kidicare_het_speelnest", "email": "ouder@example.be", "name": "Eva Maes", "locale": "nl", "start_url": "https://kidicare-api.dafkedd.be/api/auth/login" }'
+```
+
+`database` is die van een tenant met een geldige licentie voor de app, `start_url` het adres waar de gast nadien
+aanmeldt (zelfde herkomst als een `redirect_uri`). Het antwoord: `"status": "invited"` als Pasport een mail met een
+persoonlijke link stuurde (met `expires_at`), of `"active"` als dit adres al een account heeft: dan stuurt Pasport
+niets. De link staat nooit in het antwoord.
+
+Dezelfde aanvraag met `DELETE` en `database` en `email` trekt de toegang in. In het token van een gast is `tenants`
+leeg: de app weet zelf wat hij mag zien. Een geblokkeerde tenant of licentie laat ook zijn gasten niet door. Fouten:
+`401` (geheim), `404 unknown_tenant`, `400` (adres of `start_url`), `429` na 10 uitnodigingen per uur naar hetzelfde
+adres.
+
 ## Facturatie
 
 In het menu staat **Facturatie**, voor een beheerder van een tenant (en een superadmin). Per tenant:
@@ -308,6 +329,7 @@ Open [http://localhost:4300](http://localhost:4300) en klik op **Aanmelden met P
 | `/oidc/token`                       | de app ruilt de code of het refresh token              |
 | `/oidc/userinfo`                    | de gegevens, met het access token                      |
 | `/oidc/tenants`                     | alle tenants met een licentie voor de app              |
+| `/oidc/guests`                      | een gast toelaten (PUT) of intrekken (DELETE)          |
 | `/oidc/end_session`                 | afmelden                                               |
 | `/oidc/register`                    | een app koppelt zich met een koppelcode                |
 
