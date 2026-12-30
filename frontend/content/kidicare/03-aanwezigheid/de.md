@@ -1,6 +1,6 @@
 ---
-title: Einchecken und Schließzeit
-description: Ab der Schließzeit kann kein Kind mehr eingecheckt werden. Abholen geht noch.
+title: Einchecken, Schließzeit und Schließtage
+description: Nach der Schließzeit oder an einem Schließtag kann kein Kind eingecheckt werden. Abholen geht noch.
 ---
 
 Auf der Seite **Heute** checken Sie ein Kind ein und wieder aus.
@@ -10,6 +10,24 @@ können normal abgeholt werden. Ist es zu spät, kommt die Gebühr automatisch d
 geht auch noch.
 
 Die Schließzeit stellen Sie pro Wochentag in den Einstellungen bei den Öffnungszeiten ein.
+
+Vor der Öffnungszeit können Sie ein Kind schon einchecken.
+
+## An einem Schließtag
+
+An einem Schließtag ist die Schaltfläche **Da** den ganzen Tag aus, mit dem Grund dabei. Das gilt auch für einen
+Wochentag, der in den Öffnungszeiten geschlossen ist. Beides stellen Sie in den Einstellungen ein.
+
+In der Anwesenheit können Sie für so einen Tag auch keine neue Ankunft eintragen. War ein Kind schon da, als Sie den Tag
+geschlossen haben? Dann können Sie es normal abholen und die Zeiten noch korrigieren.
+
+![An einem Schließtag ist Einchecken aus.](/screenshots/kidicare/sluitingsdag-vandaag-desktop.jpg 'An einem Schließtag ist Einchecken aus')
+
+![Heute an einem Schließtag auf dem Handy.](/screenshots/kidicare/sluitingsdag-vandaag-gsm.jpg 'Heute an einem Schließtag auf dem Handy')
+
+![Eine Ankunft an einem Schließtag lässt sich nicht speichern.](/screenshots/kidicare/sluitingsdag-aanwezigheid-desktop.jpg 'Eine Ankunft an einem Schließtag lässt sich nicht speichern')
+
+![Dasselbe Fenster an einem Schließtag auf dem Handy.](/screenshots/kidicare/sluitingsdag-aanwezigheid-gsm.jpg 'Dasselbe Fenster an einem Schließtag auf dem Handy')
 
 ## Ein vergessenes Kind
 
