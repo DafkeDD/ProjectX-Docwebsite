@@ -60,9 +60,24 @@ garde que les icônes ; votre navigateur s’en souvient. Pour lier une app :
 3. Pasport répond avec le `client_id` et le `client_secret` (avec `"token_endpoint_auth_method": "none"`, une app
    publique, sans secret). Dès lors, le code est **Utilisé** et inutilisable, et l'app figure sous **Apps liées**.
 
-Sur la même page, vous révoquez un code pas encore utilisé et vous déliez une app : elle ne peut plus se connecter et
-ses jetons expirent. Un code faux donne `401 invalid_link_code` ; après 10 codes faux en 15 minutes, Pasport refuse un
-moment (`429`).
+Sous **Codes de liaison**, vous pouvez **supprimer** chaque code, même utilisé ou expiré. Un code ouvert cesse aussitôt
+de fonctionner ; l'app d'un code utilisé reste liée. Si cette app n'existe plus, c'est indiqué près du code.
+
+![Chaque code de liaison peut être supprimé.](/screenshots/pasport/koppelcodes-verwijderen.jpg 'Supprimer des codes de liaison')
+
+![Supprimer des codes de liaison sur un smartphone.](/screenshots/pasport/koppelcodes-verwijderen-gsm.jpg 'Supprimer des codes de liaison sur un smartphone')
+
+Sous **Apps**, vous supprimez une app : plus personne ne peut s'y connecter via Pasport et ses jetons expirent. Si des
+tenants ont une licence ou une démo pour l'app, la fenêtre indique combien, et vous tapez d'abord le nom de l'app. Les
+licences, paiements et codes de réduction de l'app sont aussi supprimés ; les factures sont conservées. Pasport n'efface
+pas les bases de données de l'app elle-même. Via l'API, il faut alors ajouter `?licenses=delete`, sinon vous recevez
+`409 app-has-licenses`.
+
+![Supprimer une app avec une licence : tapez d'abord le nom.](/screenshots/pasport/app-verwijderen.jpg 'Supprimer une app')
+
+![Supprimer une app sur un smartphone.](/screenshots/pasport/app-verwijderen-gsm.jpg 'Supprimer une app sur un smartphone')
+
+Un code faux donne `401 invalid_link_code` ; après 10 codes faux en 15 minutes, Pasport refuse un moment (`429`).
 
 ## Créer des tenants et inviter des personnes
 

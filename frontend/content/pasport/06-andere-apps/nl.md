@@ -57,9 +57,23 @@ hou je alleen de iconen over; je browser onthoudt dat. Zo koppel je een app:
 3. Pasport antwoordt met de `client_id` en het `client_secret` (met `"token_endpoint_auth_method": "none"` een publieke
    app, zonder geheim). Vanaf dan is de code **Gebruikt** en onbruikbaar, en staat de app bij **Gekoppelde apps**.
 
-Op dezelfde pagina trek je een code in die nog niet gebruikt is, en ontkoppel je een app: die kan dan niet meer
-aanmelden en zijn tokens vervallen. Een foute code geeft `401 invalid_link_code`; na 10 foute codes in 15 minuten
-weigert Pasport even (`429`).
+Bij **Koppelcodes** kan je elke code **verwijderen**, ook een gebruikte of verlopen. Een open code werkt dan meteen niet
+meer; de app van een gebruikte code blijft gewoon gekoppeld. Bestaat die app niet meer, dan staat dat bij de code.
+
+![Elke koppelcode kan je verwijderen.](/screenshots/pasport/koppelcodes-verwijderen.jpg 'Koppelcodes verwijderen')
+
+![Koppelcodes verwijderen op een gsm.](/screenshots/pasport/koppelcodes-verwijderen-gsm.jpg 'Koppelcodes verwijderen op een gsm')
+
+Bij **Apps** verwijder je een app: niemand kan er nog in aanmelden via Pasport en zijn tokens vervallen. Hebben tenants
+een licentie of demo voor de app, dan zegt het venster hoeveel, en typ je eerst de naam van de app. De licenties,
+betalingen en kortingscodes van de app gaan mee weg; facturen blijven bestaan. De databases bij de app zelf wist Pasport
+niet. Via de API moet er dan `?licenses=delete` bij, anders krijg je `409 app-has-licenses`.
+
+![Een app met een licentie verwijderen: eerst de naam typen.](/screenshots/pasport/app-verwijderen.jpg 'Een app verwijderen')
+
+![Een app verwijderen op een gsm.](/screenshots/pasport/app-verwijderen-gsm.jpg 'Een app verwijderen op een gsm')
+
+Een foute code geeft `401 invalid_link_code`; na 10 foute codes in 15 minuten weigert Pasport even (`429`).
 
 ## Tenants aanmaken en mensen uitnodigen
 
