@@ -54,6 +54,11 @@ Beim ersten Anmelden richtest du die Zwei-Faktor-Bestätigung ein:
 
 ![2FA einrichten: Scanne den QR-Code und gib den ersten Code ein.](/screenshots/pasport/2fa-instellen-de.jpg '2FA einrichten: Scanne den QR-Code und gib den ersten Code ein')
 
+Richtest du 2FA auf einem Handy oder Tablet ein, kannst du den QR-Code nicht mit demselben Gerät scannen. Deshalb steht
+dort oben ein Knopf **In Authenticator-App öffnen**: Er öffnet die App mit deinem Konto bereits ausgefüllt.
+
+![2FA auf dem Handy einrichten: Der Knopf öffnet deine Authenticator-App.](/screenshots/pasport/2fa-instellen-gsm.jpg '2FA auf dem Handy einrichten: Der Knopf öffnet deine Authenticator-App')
+
 ![Die 10 Wiederherstellungscodes, nur einmal angezeigt.](/screenshots/pasport/herstelcodes-de.jpg 'Die 10 Wiederherstellungscodes, nur einmal angezeigt')
 
 ## Ein Konto ohne eID: nur mit Einladung

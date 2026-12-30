@@ -53,6 +53,11 @@ De eerste keer dat je je aanmeldt, stel je tweestapsverificatie in:
 
 ![2FA instellen: scan de QR-code en geef de eerste code.](/screenshots/pasport/2fa-instellen.jpg '2FA instellen: scan de QR-code en geef de eerste code')
 
+Stel je 2FA in op een gsm of tablet, dan kan je de QR-code niet met hetzelfde toestel scannen. Daarom staat daar
+bovenaan een knop **Openen in authenticator-app**: die opent de app met je account al ingevuld.
+
+![2FA instellen op een gsm: de knop opent je authenticator-app.](/screenshots/pasport/2fa-instellen-gsm.jpg '2FA instellen op een gsm: de knop opent je authenticator-app')
+
 ![De 10 herstelcodes, die je maar één keer ziet.](/screenshots/pasport/herstelcodes.jpg 'De 10 herstelcodes, die je maar één keer ziet')
 
 ## Een account zonder eID: enkel met een uitnodiging

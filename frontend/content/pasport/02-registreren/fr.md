@@ -55,6 +55,12 @@ La première fois que vous vous connectez, vous configurez la vérification en d
 
 ![Configurer la 2FA : scannez le code QR et entrez le premier code.](/screenshots/pasport/2fa-instellen-fr.jpg 'Configurer la 2FA : scannez le code QR et entrez le premier code')
 
+Si vous configurez la 2FA sur un téléphone ou une tablette, vous ne pouvez pas scanner le code QR avec le même appareil.
+C'est pourquoi un bouton **Ouvrir dans l'app d'authentification** apparaît en haut : il ouvre l'app avec votre compte
+déjà rempli.
+
+![Configurer la 2FA sur un téléphone : le bouton ouvre votre app d’authentification.](/screenshots/pasport/2fa-instellen-gsm.jpg 'Configurer la 2FA sur un téléphone : le bouton ouvre votre app d’authentification')
+
 ![Les 10 codes de récupération, affichés une seule fois.](/screenshots/pasport/herstelcodes-fr.jpg 'Les 10 codes de récupération, affichés une seule fois')
 
 ## Un compte sans eID : uniquement sur invitation
