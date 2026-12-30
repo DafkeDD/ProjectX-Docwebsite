@@ -29,6 +29,13 @@ Bij **Platform** zie je welke versie draait: `Rust` (vanaf 0.2.1) of `Node` (oud
 Sinds versie 0.1.4 van de setup is het programma herschreven in Rust. Het doet hetzelfde, maar de setup is 2 MB in
 plaats van 23 MB en het gebruikt minder geheugen.
 
+Draait het programma niet op je pc, of is het te oud, dan zegt Pasport dat waar je je eID inleest. Daaronder staat een
+knop **eID-programma downloaden**: die downloadt de setup van de Rust-versie.
+
+![Pasport toont een knop om het programma te downloaden.](/screenshots/pasport/eid-download.jpg 'Pasport toont een knop om het programma te downloaden')
+
+![Hetzelfde op een gsm.](/screenshots/pasport/eid-download-gsm.jpg 'Hetzelfde op een gsm')
+
 ## Het icoontje naast de klok
 
 Het programma toont op Windows een icoontje naast de klok. Zie je het niet, klik dan op het pijltje **^**. Klik op het
