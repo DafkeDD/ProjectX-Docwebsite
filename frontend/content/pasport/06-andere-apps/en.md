@@ -57,9 +57,23 @@ leaves only the icons; your browser remembers it. To link an app:
 3. Pasport answers with the `client_id` and the `client_secret` (with `"token_endpoint_auth_method": "none"` a public
    app, without a secret). From then on the code is **Used** and unusable, and the app is listed under **Linked apps**.
 
-On the same page you revoke a code that has not been used yet, and you unlink an app: it can no longer sign in and its
-tokens expire. A wrong code gives `401 invalid_link_code`; after 10 wrong codes in 15 minutes Pasport refuses for a
-while (`429`).
+Under **Link codes** you can **delete** any code, including a used or expired one. An open code stops working at once;
+the app of a used code stays linked. If that app no longer exists, the code says so.
+
+![Every link code can be deleted.](/screenshots/pasport/koppelcodes-verwijderen.jpg 'Deleting link codes')
+
+![Deleting link codes on a phone.](/screenshots/pasport/koppelcodes-verwijderen-gsm.jpg 'Deleting link codes on a phone')
+
+Under **Apps** you delete an app: nobody can sign in to it through Pasport any more and its tokens expire. If tenants
+have a licence or demo for the app, the window says how many, and you type the app's name first. The app's licences,
+payments and discount codes are deleted too; invoices are kept. Pasport does not delete the databases held by the app
+itself. Through the API you then have to add `?licenses=delete`, otherwise you get `409 app-has-licenses`.
+
+![Deleting an app with a licence: type the name first.](/screenshots/pasport/app-verwijderen.jpg 'Deleting an app')
+
+![Deleting an app on a phone.](/screenshots/pasport/app-verwijderen-gsm.jpg 'Deleting an app on a phone')
+
+A wrong code gives `401 invalid_link_code`; after 10 wrong codes in 15 minutes Pasport refuses for a while (`429`).
 
 ## Creating tenants and inviting people
 

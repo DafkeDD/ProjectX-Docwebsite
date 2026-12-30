@@ -43,7 +43,7 @@ Playwright starts everything itself on ports of its own, separate from `npm run 
 9. Signing out, and the links between the screens.
 10. Another app (the demo app): signing in through Pasport and back, straight in when you are already signed in at
     Pasport, signing out (also at Pasport), and registering happens at Pasport.
-11. The dashboard: creating, copying and revoking link codes, unlinking apps, users and tenants (including creating,
+11. The dashboard: creating, copying and deleting link codes, deleting apps, users and tenants (including creating,
     inviting, blocking and unblocking, and the invitation page), the search field (Ctrl K), the bell (also without
     notifications), settings, account (email and password with the 2FA code) and forgot password (also when the server
     refuses).

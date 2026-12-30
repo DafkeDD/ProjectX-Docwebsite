@@ -61,9 +61,25 @@ merkt sich das. So verbinden Sie eine App:
    öffentliche App, ohne Geheimnis). Ab dann ist der Code **Verwendet** und unbrauchbar, und die App steht unter
    **Verknüpfte Apps**.
 
-Auf derselben Seite widerrufen Sie einen noch nicht benutzten Code und trennen eine App: Sie kann sich dann nicht mehr
-anmelden, und ihre Tokens verfallen. Ein falscher Code ergibt `401 invalid_link_code`; nach 10 falschen Codes in 15
-Minuten verweigert Pasport eine Weile (`429`).
+Unter **Verknüpfungscodes** können Sie jeden Code **löschen**, auch einen verwendeten oder abgelaufenen. Ein offener
+Code funktioniert dann sofort nicht mehr; die App eines verwendeten Codes bleibt verknüpft. Existiert diese App nicht
+mehr, steht das beim Code.
+
+![Jeder Verknüpfungscode lässt sich löschen.](/screenshots/pasport/koppelcodes-verwijderen.jpg 'Verknüpfungscodes löschen')
+
+![Verknüpfungscodes auf dem Smartphone löschen.](/screenshots/pasport/koppelcodes-verwijderen-gsm.jpg 'Verknüpfungscodes auf dem Smartphone löschen')
+
+Unter **Apps** löschen Sie eine App: Niemand kann sich mehr über Pasport bei ihr anmelden, und ihre Tokens verfallen.
+Haben Mandanten eine Lizenz oder Demo für die App, nennt das Fenster die Anzahl, und Sie geben zuerst den Namen der App
+ein. Lizenzen, Zahlungen und Rabattcodes der App werden mitgelöscht; Rechnungen bleiben erhalten. Die Datenbanken der
+App selbst löscht Pasport nicht. Über die API gehört dann `?licenses=delete` dazu, sonst kommt `409 app-has-licenses`.
+
+![Eine App mit Lizenz löschen: zuerst den Namen eingeben.](/screenshots/pasport/app-verwijderen.jpg 'Eine App löschen')
+
+![Eine App auf dem Smartphone löschen.](/screenshots/pasport/app-verwijderen-gsm.jpg 'Eine App auf dem Smartphone löschen')
+
+Ein falscher Code ergibt `401 invalid_link_code`; nach 10 falschen Codes in 15 Minuten verweigert Pasport eine Weile
+(`429`).
 
 ## Mandanten erstellen und Personen einladen
 

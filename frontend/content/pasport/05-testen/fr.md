@@ -43,7 +43,7 @@ Playwright démarre tout lui-même sur ses propres ports, séparés de `npm run 
 9. Se déconnecter, et les liens entre les écrans.
 10. Une autre app (l'app de démonstration) : connexion via Pasport et retour, accès direct si vous êtes déjà connecté
     chez Pasport, déconnexion (aussi chez Pasport), et l'inscription se fait chez Pasport.
-11. Le tableau de bord : créer, copier et révoquer des codes de liaison, délier des apps, les utilisateurs et les
+11. Le tableau de bord : créer, copier et supprimer des codes de liaison, supprimer des apps, les utilisateurs et les
     tenants (y compris créer, inviter, bloquer et débloquer, et la page d’invitation), le champ de recherche (Ctrl K),
     la cloche (aussi sans notifications), les paramètres, le compte (e-mail et mot de passe avec le code 2FA) et le mot
     de passe oublié (aussi quand le serveur refuse).
