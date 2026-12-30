@@ -30,11 +30,12 @@ Sinds versie 0.1.4 van de setup is het programma herschreven in Rust. Het doet h
 plaats van 23 MB en het gebruikt minder geheugen.
 
 Draait het programma niet op je pc, of is het te oud, dan zegt Pasport dat waar je je eID inleest. Daaronder staat een
-knop **eID-programma downloaden**: die downloadt de setup van de Rust-versie.
+knop **eID-programma downloaden**: die downloadt de setup van de Rust-versie. Op een gsm of tablet staat er geen knop
+maar de uitleg dat je je eID enkel op een computer kan inlezen, met een kaartlezer en het programma dafke-eid.
 
 ![Pasport toont een knop om het programma te downloaden.](/screenshots/pasport/eid-download.jpg 'Pasport toont een knop om het programma te downloaden')
 
-![Hetzelfde op een gsm.](/screenshots/pasport/eid-download-gsm.jpg 'Hetzelfde op een gsm')
+![Hetzelfde op een gsm.](/screenshots/pasport/eid-download-gsm.jpg 'Op een gsm: enkel de uitleg')
 
 ## Het icoontje naast de klok
 

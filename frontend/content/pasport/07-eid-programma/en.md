@@ -29,11 +29,12 @@ Since setup version 0.1.4 the program has been rewritten in Rust. It does the sa
 of 23 MB and it uses less memory.
 
 If the program is not running on your computer, or is out of date, Pasport says so where you read your eID. Below it is
-a **Download the eID program** button that downloads the setup of the Rust version.
+a **Download the eID program** button that downloads the setup of the Rust version. On a phone or tablet there is no
+button, but an explanation that you can only read your eID on a computer, with a card reader and the dafke-eid program.
 
 ![Pasport shows a button to download the program.](/screenshots/pasport/eid-download.jpg 'Pasport shows a button to download the program')
 
-![The same on a phone.](/screenshots/pasport/eid-download-gsm.jpg 'The same on a phone')
+![The same on a phone.](/screenshots/pasport/eid-download-gsm.jpg 'On a phone: only the explanation')
 
 ## The icon next to the clock
 

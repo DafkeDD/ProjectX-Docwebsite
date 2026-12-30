@@ -5,7 +5,7 @@ description: Zwei Wege zur Anmeldung. E-Mail und Passwort mit einem Code aus dei
 
 ## Mit E-Mail und Passwort
 
-1. Wähle **E-Mail**, gib deine E-Mail-Adresse und dein Passwort ein.
+1. Der Reiter **E-Mail** ist schon offen: Gib deine E-Mail-Adresse und dein Passwort ein.
 2. Gib den 6-stelligen Code aus deiner Authenticator-App ein.
 
 Telefon nicht dabei? Klicke auf **Einen Wiederherstellungscode verwenden** und gib einen deiner Codes ein. Jeder Code
@@ -20,12 +20,13 @@ beiden). Nach 5 falschen Versuchen musst du eine Viertelstunde warten.
 
 ## Mit deiner eID
 
-1. Der Reiter **eID** ist schon offen: Stecke deine Karte in den Leser.
+1. Wähle oben den Reiter **eID** und stecke deine Karte in den Leser. Hast du beim letzten Mal die eID gewählt, ist
+   dieser Reiter schon offen.
 2. Gib deine PIN ein und klicke auf **Mit eID anmelden**.
 
-Die PIN gibst du in 4 Feldern ein, genau wie den 6-stelligen 2FA-Code: Nach jeder Ziffer springst du ins nächste
-Feld, mit der Rücktaste gehst du zurück, und eine eingefügte PIN wird auf die Felder verteilt. Die Ziffern erscheinen
-als Punkte.
+Die PIN gibst du in 4 Feldern ein, genau wie den 6-stelligen 2FA-Code: Nach jeder Ziffer springst du ins nächste Feld,
+mit der Rücktaste gehst du zurück, und eine eingefügte PIN wird auf die Felder verteilt. Die Ziffern erscheinen als
+Punkte.
 
 Eine eID mit PIN ist schon allein ein zweiter Schritt (etwas, das du hast, und etwas, das du weißt), also ist kein Code
 aus der App nötig. Deine E-Mail-Adresse muss aber bestätigt sein.
@@ -46,9 +47,9 @@ Oben rechts auf jedem Bildschirm wählst du die Sprache und hell oder dunkel.
 
 ## Der Rundgang
 
-Wenn Sie zum ersten Mal zur Übersicht kommen, startet von selbst ein kurzer Rundgang. Er geht von Seite zu Seite und hebt
-hervor, worum es geht, mit einer Erklärung daneben. Sie sehen nur Schritte zu dem, was Sie nutzen können: Ein Benutzer
-bekommt weniger als ein Administrator oder Superadmin.
+Wenn Sie zum ersten Mal zur Übersicht kommen, startet von selbst ein kurzer Rundgang. Er geht von Seite zu Seite und
+hebt hervor, worum es geht, mit einer Erklärung daneben. Sie sehen nur Schritte zu dem, was Sie nutzen können: Ein
+Benutzer bekommt weniger als ein Administrator oder Superadmin.
 
 1. Mit **Weiter** und **Zurück** gehen Sie durch die Schritte, mit **Los geht’s** schließen Sie ab.
 2. Kein Interesse? Klicken Sie auf **Überspringen**, auf das Kreuz, oder drücken Sie Escape.

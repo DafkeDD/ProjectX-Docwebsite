@@ -5,7 +5,7 @@ description: Twee manieren om je aan te melden. E-mail en wachtwoord met een cod
 
 ## Met e-mail en wachtwoord
 
-1. Kies **E-mail**, geef je e-mailadres en wachtwoord.
+1. Het tabblad **E-mail** staat al open: geef je e-mailadres en wachtwoord.
 2. Geef de code van 6 cijfers uit je authenticator-app.
 
 Telefoon niet bij? Klik op **Een herstelcode gebruiken** en geef een van je herstelcodes. Elke code werkt maar één keer;
@@ -20,11 +20,12 @@ Na 5 foute pogingen moet je een kwartier wachten.
 
 ## Met je eID
 
-1. Het tabblad **eID** staat al open: steek je kaart in de lezer.
+1. Kies bovenaan het tabblad **eID** en steek je kaart in de lezer. Koos je de vorige keer de eID, dan staat dat tabblad
+   al open.
 2. Geef je PIN en klik op **Aanmelden met eID**.
 
-De PIN geef je in 4 vakjes, net als de code van 6 cijfers bij 2FA: na elk cijfer spring je naar het volgende vakje,
-met backspace ga je terug en een geplakte PIN wordt over de vakjes verdeeld. De cijfers staan als bolletjes.
+De PIN geef je in 4 vakjes, net als de code van 6 cijfers bij 2FA: na elk cijfer spring je naar het volgende vakje, met
+backspace ga je terug en een geplakte PIN wordt over de vakjes verdeeld. De cijfers staan als bolletjes.
 
 Een eID met PIN is zelf al een tweede stap (iets wat je hebt én iets wat je weet), dus er is geen code uit de app nodig.
 Je e-mailadres moet wel bevestigd zijn.
@@ -51,8 +52,8 @@ gebruiker krijgt er minder dan een beheerder of superadmin.
 1. Met **Volgende** en **Vorige** ga je door de stappen, met **Aan de slag** rond je af.
 2. Geen zin? Klik op **Overslaan**, op het kruisje, of druk op Escape.
 
-Daarna start ze niet meer vanzelf, ook niet in een andere browser. Opnieuw bekijken: klik rechtsboven op je naam en
-kies **Rondleiding**.
+Daarna start ze niet meer vanzelf, ook niet in een andere browser. Opnieuw bekijken: klik rechtsboven op je naam en kies
+**Rondleiding**.
 
 ![De rondleiding start bij je eerste aanmelding.](/screenshots/pasport/rondleiding-welkom.jpg 'De rondleiding start bij je eerste aanmelding')
 
@@ -64,17 +65,17 @@ kies **Rondleiding**.
 
 ## Wachtwoord vergeten
 
-Klik bij aanmelden met e-mail op **Wachtwoord vergeten?** en geef je e-mailadres. Je krijgt een link die 1 uur geldig
-is en maar één keer werkt. Daarmee kies je een nieuw wachtwoord (minstens 12 tekens). Al je sessies worden afgemeld, en
-bij het aanmelden vraagt Pasport nog altijd je 2FA-code. Pasport geeft altijd hetzelfde antwoord, ook voor een adres
-zonder account: zo kan niemand uitzoeken wie een account heeft.
+Klik bij aanmelden met e-mail op **Wachtwoord vergeten?** en geef je e-mailadres. Je krijgt een link die 1 uur geldig is
+en maar één keer werkt. Daarmee kies je een nieuw wachtwoord (minstens 12 tekens). Al je sessies worden afgemeld, en bij
+het aanmelden vraagt Pasport nog altijd je 2FA-code. Pasport geeft altijd hetzelfde antwoord, ook voor een adres zonder
+account: zo kan niemand uitzoeken wie een account heeft.
 
 ## Je account
 
-Klik rechtsboven op je naam en kies **Account**. Je ziet je e-mailadres en je wachtwoord, elk met een knop
-**Wijzigen** die een eigen venster opent. Elke wijziging bevestig je met de code uit je authenticator-app (2FA):
+Klik rechtsboven op je naam en kies **Account**. Je ziet je e-mailadres en je wachtwoord, elk met een knop **Wijzigen**
+die een eigen venster opent. Elke wijziging bevestig je met de code uit je authenticator-app (2FA):
 
-- **E-mailadres wijzigen**: geef het nieuwe adres en je 2FA-code. Het nieuwe adres krijgt een link om het te
-  bevestigen (24 uur geldig); pas daarna meld je je ermee aan. Je oude adres krijgt een bericht.
+- **E-mailadres wijzigen**: geef het nieuwe adres en je 2FA-code. Het nieuwe adres krijgt een link om het te bevestigen
+  (24 uur geldig); pas daarna meld je je ermee aan. Je oude adres krijgt een bericht.
 - **Wachtwoord wijzigen**: met je huidige wachtwoord. Je andere sessies worden afgemeld, en je krijgt een bericht per
   mail. Je huidige wachtwoord vergeten? Gebruik dan de link **Huidig wachtwoord vergeten?**.
