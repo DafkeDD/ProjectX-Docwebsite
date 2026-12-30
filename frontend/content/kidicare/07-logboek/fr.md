@@ -1,6 +1,7 @@
 ---
 title: Journal d’activité
-description: Voyez qui a fait quoi, dans votre crèche en tant qu’administrateur, dans chaque crèche en tant que superadmin.
+description:
+    Voyez qui a fait quoi, dans votre crèche en tant qu’administrateur, dans chaque crèche en tant que superadmin.
 ---
 
 KidiCare note qui a fait quoi et quand : de l’ajout d’un enfant à l’enregistrement d’une arrivée, et aussi qui a ouvert
@@ -47,3 +48,19 @@ messages et les médicaments, vous voyez seulement qu’elles ont changé, pas l
 
 **Dossier ouvert** indique combien de temps il est resté ouvert. **Non fermé** signifie qu’il est encore ouvert, ou que
 la fermeture n’a pas été signalée, par exemple parce que le téléphone s’est éteint.
+
+## Exporter
+
+En tant que superadmin, cliquez sur **Exporter pour Excel**. Le fichier contient tout ce qui correspond à vos filtres, y
+compris les lignes pas encore affichées. L’exportation elle-même figure aussi dans le journal.
+
+## Conserver et effacer
+
+Les lignes de plus de 12 mois disparaissent automatiquement. Si un enfant a été supprimé et que le parent demande
+d’effacer son nom, ouvrez en tant que superadmin une ligne sur cet enfant et cliquez sur **Effacer le nom**. Le nom, les
+anciennes et nouvelles valeurs et l’adresse e-mail du parent disparaissent ; les lignes restent. Cette action est
+irréversible.
+
+![Effacer le nom d’un enfant supprimé.](/screenshots/kidicare/logboek-wissen.jpg 'Effacer le nom d’un enfant supprimé')
+
+![Effacer un nom sur un téléphone.](/screenshots/kidicare/logboek-wissen-gsm.jpg 'Effacer un nom sur un téléphone')

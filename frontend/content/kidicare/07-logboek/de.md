@@ -46,3 +46,19 @@ Medikamenten sehen Sie nur, dass sie geändert wurden, nicht den Inhalt.
 
 Bei **Akte geöffnet** steht, wie lange sie offen war. **Nicht geschlossen** bedeutet, dass sie noch offen ist oder dass
 das Schließen nicht gemeldet wurde, zum Beispiel weil das Handy ausging.
+
+## Exportieren
+
+Klicken Sie als Superadmin auf **Für Excel exportieren**. Die Datei enthält alles, was zu Ihren Filtern passt, auch
+Zeilen, die noch nicht auf dem Bildschirm stehen. Der Export selbst steht ebenfalls im Protokoll.
+
+## Aufbewahren und löschen
+
+Zeilen, die älter als 12 Monate sind, verschwinden automatisch. Wurde ein Kind entfernt und bittet der Elternteil, den
+Namen zu löschen, öffnen Sie als Superadmin eine Zeile über dieses Kind und klicken Sie auf **Namen löschen**. Der Name,
+die alten und neuen Werte und die E-Mail-Adresse des Elternteils verschwinden; die Zeilen selbst bleiben. Das lässt sich
+nicht rückgängig machen.
+
+![Den Namen eines entfernten Kindes löschen.](/screenshots/kidicare/logboek-wissen.jpg 'Den Namen eines entfernten Kindes löschen')
+
+![Einen Namen auf einem Handy löschen.](/screenshots/kidicare/logboek-wissen-gsm.jpg 'Einen Namen auf einem Handy löschen')

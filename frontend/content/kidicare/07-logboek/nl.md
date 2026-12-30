@@ -46,3 +46,18 @@ zie je enkel dát ze veranderden, niet wat erin stond.
 
 Bij **Dossier geopend** staat hoelang het open was. **Niet afgesloten** betekent dat het nog open is, of dat het sluiten
 niet gemeld werd, bijvoorbeeld omdat de gsm uitviel.
+
+## Exporteren
+
+Klik als superadmin op **Exporteren voor Excel**. In het bestand staat alles wat bij je filters past, ook de regels die
+nog niet op het scherm staan. De export zelf komt ook in het logboek.
+
+## Bewaren en wissen
+
+Regels ouder dan 12 maanden verdwijnen vanzelf. Is een kind verwijderd en vraagt de ouder om de naam te wissen, open dan
+als superadmin een regel over dat kind en klik op **Naam wissen**. De naam, de oude en nieuwe waarden en het e-mailadres
+van de ouder verdwijnen; de regels zelf blijven staan. Dit kan je niet ongedaan maken.
+
+![De naam van een verwijderd kind wissen.](/screenshots/kidicare/logboek-wissen.jpg 'De naam van een verwijderd kind wissen')
+
+![Een naam wissen op een gsm.](/screenshots/kidicare/logboek-wissen-gsm.jpg 'Een naam wissen op een gsm')

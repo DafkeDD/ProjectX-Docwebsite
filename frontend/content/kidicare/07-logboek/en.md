@@ -46,3 +46,18 @@ see that they changed, not what they contained.
 
 **File opened** shows how long the file was open. **Not closed** means it is still open, or that closing it was not
 reported, for example because the phone switched off.
+
+## Exporting
+
+As a superadmin, click **Export for Excel**. The file contains everything that matches your filters, including lines not
+yet on the screen. The export itself is also recorded in the log.
+
+## Keeping and erasing
+
+Lines older than 12 months disappear automatically. If a child was removed and the parent asks to erase the name, open a
+line about that child as a superadmin and click **Erase name**. The name, the old and new values and the parent's email
+address disappear; the lines themselves stay. This cannot be undone.
+
+![Erasing the name of a removed child.](/screenshots/kidicare/logboek-wissen.jpg 'Erasing the name of a removed child')
+
+![Erasing a name on a phone.](/screenshots/kidicare/logboek-wissen-gsm.jpg 'Erasing a name on a phone')
