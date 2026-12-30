@@ -29,6 +29,13 @@ quels sites peuvent l’utiliser et si votre carte est lue. La page elle-même e
 Depuis la version 0.1.4 de l’installation, le programme est réécrit en Rust. Il fait la même chose, mais l’installation
 pèse 2 Mo au lieu de 23 Mo et il utilise moins de mémoire.
 
+Si le programme ne tourne pas sur votre ordinateur, ou s’il est trop ancien, Pasport le dit là où vous lisez votre eID.
+En dessous, le bouton **Télécharger le programme eID** télécharge l’installation de la version Rust.
+
+![Pasport affiche un bouton pour télécharger le programme.](/screenshots/pasport/eid-download.jpg 'Pasport affiche un bouton pour télécharger le programme')
+
+![La même chose sur un téléphone.](/screenshots/pasport/eid-download-gsm.jpg 'La même chose sur un téléphone')
+
 ## L’icône à côté de l’horloge
 
 Sous Windows, le programme affiche une icône à côté de l’horloge. Si vous ne la voyez pas, cliquez sur la flèche **^**.

@@ -29,6 +29,13 @@ Bei **Platform** siehst du, welche Version läuft: `Rust` (ab 0.2.1) oder `Node`
 Seit Setup-Version 0.1.4 ist das Programm in Rust neu geschrieben. Es macht dasselbe, aber das Setup ist 2 MB statt 23
 MB groß und es braucht weniger Speicher.
 
+Läuft das Programm nicht auf deinem PC oder ist es veraltet, sagt Pasport das dort, wo du deine eID einliest. Darunter
+lädt der Knopf **eID-Programm herunterladen** das Setup der Rust-Version herunter.
+
+![Pasport zeigt einen Knopf zum Herunterladen des Programms.](/screenshots/pasport/eid-download.jpg 'Pasport zeigt einen Knopf zum Herunterladen des Programms')
+
+![Dasselbe auf einem Handy.](/screenshots/pasport/eid-download-gsm.jpg 'Dasselbe auf einem Handy')
+
 ## Das Symbol neben der Uhr
 
 Unter Windows zeigt das Programm ein Symbol neben der Uhr. Siehst du es nicht, klicke auf den Pfeil **^**. Klicke auf
