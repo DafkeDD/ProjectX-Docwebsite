@@ -17,4 +17,15 @@ weniger Sekunden von selbst, bei Ihnen und beim Elternteil. Neu laden ist nicht 
 
 Bricht die Verbindung ab, verbindet sich die App von selbst neu und holt, was Sie verpasst haben.
 
-Die App muss geöffnet sein: Eine Meldung oder E-Mail bei geschlossener App gibt es noch nicht.
+## E-Mail bei einer ungelesenen Nachricht
+
+Liest ein Elternteil eine Nachricht des Teams nicht, bekommt es nach 30 Minuten automatisch eine E-Mail. Sie müssen
+nichts einstellen.
+
+- Der Text der Nachricht steht nicht in der E-Mail, nur der Name der Einrichtung, der Vorname des Kindes und der Link
+  zur App.
+- Jeder Elternteil zählt einzeln: Liest einer die Nachricht, bekommt nur der andere eine E-Mail.
+- Mehrere ungelesene Nachrichten oder Kinder zusammen ergeben eine E-Mail.
+- Nur Eltern, die in die App dürfen und eingeladen wurden, bekommen die E-Mail. Die E-Mail ist auf Niederländisch.
+
+Eine Meldung auf dem Handy bei geschlossener App gibt es noch nicht.

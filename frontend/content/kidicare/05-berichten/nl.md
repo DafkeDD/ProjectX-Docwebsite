@@ -17,4 +17,15 @@ seconden, bij jou en bij de ouder. Herladen hoeft niet.
 
 Valt je verbinding weg, dan verbindt de app vanzelf opnieuw en haalt ze op wat je miste.
 
-De app moet wel openstaan: een melding of mail als de app dicht is, bestaat nog niet.
+## Mail bij een ongelezen bericht
+
+Leest een ouder een bericht van het team niet, dan krijgt hij na 30 minuten vanzelf een mail. Je hoeft niets in te
+stellen.
+
+- De tekst van het bericht staat niet in de mail, enkel de naam van de opvang, de voornaam van het kind en de link naar
+  de app.
+- Elke ouder telt apart: leest de ene het bericht, dan krijgt enkel de andere een mail.
+- Meerdere ongelezen berichten of kinderen samen geven één mail.
+- Enkel ouders die in de app mogen en al uitgenodigd zijn, krijgen de mail. De mail is in het Nederlands.
+
+Een melding op de gsm als de app dicht is, bestaat nog niet.
