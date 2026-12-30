@@ -1,12 +1,21 @@
 ---
 title: Log
-description: As a superadmin, see who did what in every daycare.
+description: See who did what, as an administrator in your own daycare, as a superadmin in every daycare.
 ---
 
 KidiCare records who did what and when: from adding a child to checking in, and also who opened and closed which child's
-file. Only a superadmin sees this screen.
+file. A superadmin sees all daycares, an administrator only their own daycare.
 
-## Opening it
+## As an administrator
+
+Click **Log** in the sidebar. You only see what happened in your own daycare. Caregivers, kitchen staff and parents do
+not see this page.
+
+![The log of your own daycare.](/screenshots/kidicare/logboek-beheerder.jpg 'The log of your own daycare')
+
+![The log of your own daycare on a phone.](/screenshots/kidicare/logboek-beheerder-gsm.jpg 'The log of your own daycare on a phone')
+
+## As a superadmin
 
 In the list of daycares, click **Log** below a daycare, or **Log of all daycares**. You do not enter the daycare for
 this. If you are already working in a daycare, it is also in the menu at your name.

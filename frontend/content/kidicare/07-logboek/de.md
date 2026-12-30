@@ -1,12 +1,21 @@
 ---
 title: Protokoll
-description: Sehen Sie als Superadmin, wer in jeder Kita was getan hat.
+description: Sehen Sie, wer was getan hat, als Administrator in Ihrer Kita, als Superadmin in jeder Kita.
 ---
 
 KidiCare hält fest, wer was wann getan hat: vom Hinzufügen eines Kindes bis zum Einchecken, und auch, wer welche Akte
-geöffnet und geschlossen hat. Nur ein Superadmin sieht diesen Bildschirm.
+geöffnet und geschlossen hat. Ein Superadmin sieht alle Kitas, ein Administrator nur die eigene Kita.
 
-## Öffnen
+## Als Administrator
+
+Klicken Sie in der Seitenleiste auf **Protokoll**. Sie sehen nur, was in Ihrer eigenen Kita geschah. Betreuer,
+Küchenpersonal und Eltern sehen diese Seite nicht.
+
+![Das Protokoll Ihrer eigenen Kita.](/screenshots/kidicare/logboek-beheerder.jpg 'Das Protokoll Ihrer eigenen Kita')
+
+![Das Protokoll Ihrer eigenen Kita auf einem Handy.](/screenshots/kidicare/logboek-beheerder-gsm.jpg 'Das Protokoll Ihrer eigenen Kita auf einem Handy')
+
+## Als Superadmin
 
 Klicken Sie in der Liste der Kitas auf **Protokoll** unter einer Kita oder auf **Protokoll aller Kitas**. Sie betreten
 die Kita dafür nicht. Arbeiten Sie schon in einer Kita, steht es auch im Menü bei Ihrem Namen.

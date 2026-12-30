@@ -1,12 +1,21 @@
 ---
 title: Logboek
-description: Zie als superadmin wie wat deed, in elke opvang.
+description: Zie wie wat deed, als beheerder in je eigen opvang, als superadmin in elke opvang.
 ---
 
 KidiCare houdt bij wie wat deed en wanneer: van een kind toevoegen tot inchecken, en ook wie welk dossier opende en weer
-sloot. Alleen een superadmin ziet dit scherm.
+sloot. Een superadmin ziet alle opvangen, een beheerder enkel de eigen opvang.
 
-## Openen
+## Als beheerder
+
+Klik in de zijbalk op **Logboek**. Je ziet enkel wat er in je eigen opvang gebeurde. Begeleiders, keukenmedewerkers en
+ouders zien deze pagina niet.
+
+![Het logboek van je eigen opvang.](/screenshots/kidicare/logboek-beheerder.jpg 'Het logboek van je eigen opvang')
+
+![Het logboek van je eigen opvang op een gsm.](/screenshots/kidicare/logboek-beheerder-gsm.jpg 'Het logboek van je eigen opvang op een gsm')
+
+## Als superadmin
 
 Klik in de lijst van opvangen op **Logboek** onder een opvang, of op **Logboek van alle opvangen**. Je gaat de opvang
 daarvoor niet binnen. Werk je al in een opvang, dan staat het ook in het menu bij je naam.

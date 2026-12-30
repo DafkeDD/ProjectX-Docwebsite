@@ -1,12 +1,21 @@
 ---
 title: Journal d’activité
-description: En tant que superadmin, voyez qui a fait quoi dans chaque crèche.
+description: Voyez qui a fait quoi, dans votre crèche en tant qu’administrateur, dans chaque crèche en tant que superadmin.
 ---
 
 KidiCare note qui a fait quoi et quand : de l’ajout d’un enfant à l’enregistrement d’une arrivée, et aussi qui a ouvert
-et fermé quel dossier. Seul un superadmin voit cet écran.
+et fermé quel dossier. Un superadmin voit toutes les crèches, un administrateur uniquement la sienne.
 
-## Ouvrir
+## En tant qu’administrateur
+
+Cliquez sur **Journal d’activité** dans la barre latérale. Vous voyez uniquement ce qui s’est passé dans votre crèche.
+Les accompagnateurs, le personnel de cuisine et les parents ne voient pas cette page.
+
+![Le journal de votre crèche.](/screenshots/kidicare/logboek-beheerder.jpg 'Le journal de votre crèche')
+
+![Le journal de votre crèche sur un téléphone.](/screenshots/kidicare/logboek-beheerder-gsm.jpg 'Le journal de votre crèche sur un téléphone')
+
+## En tant que superadmin
 
 Dans la liste des crèches, cliquez sur **Journal** sous une crèche, ou sur **Journal de toutes les crèches**. Vous
 n’entrez pas dans la crèche pour cela. Si vous travaillez déjà dans une crèche, il se trouve aussi dans le menu près de
