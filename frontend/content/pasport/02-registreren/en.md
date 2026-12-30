@@ -53,6 +53,11 @@ The first time you sign in, you set up two-step verification:
 
 ![Setting up 2FA: scan the QR code and enter the first code.](/screenshots/pasport/2fa-instellen-en.jpg 'Setting up 2FA: scan the QR code and enter the first code')
 
+If you set up 2FA on a phone or tablet, you cannot scan the QR code with the same device. That is why there is a **Open
+in authenticator app** button at the top: it opens the app with your account already filled in.
+
+![Setting up 2FA on a phone: the button opens your authenticator app.](/screenshots/pasport/2fa-instellen-gsm.jpg 'Setting up 2FA on a phone: the button opens your authenticator app')
+
 ![The 10 recovery codes, shown only once.](/screenshots/pasport/herstelcodes-en.jpg 'The 10 recovery codes, shown only once')
 
 ## An account without eID: only with an invitation
