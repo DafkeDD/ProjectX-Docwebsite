@@ -20,3 +20,15 @@ La fenêtre apparaît une fois par navigateur. Le personnel qui n’est pas gest
 ![La cloche continue à vous le rappeler.](/screenshots/kidicare/bedrijfsgegevens-belletje.jpg 'La cloche continue à vous le rappeler')
 
 ![À compléter dans les Paramètres, onglet Structure.](/screenshots/kidicare/bedrijfsgegevens-instellingen.jpg 'À compléter dans les Paramètres, onglet Structure')
+
+## Quelle structure est affichée en haut ?
+
+La structure dans laquelle vous travaillez est affichée en haut de la barre latérale. Sur un téléphone, ouvrez le menu
+pour la voir. Si aucun nom n’est encore rempli dans les Paramètres, vous voyez le nom de Pasport. En tant que
+superadmin, vous savez ainsi aussi dans quelle structure vous êtes.
+
+Vous voulez un autre nom ? Remplissez le champ **Nom de la structure** dans les Paramètres, onglet **Structure**.
+
+![Le nom de la structure est en haut de la barre latérale.](/screenshots/kidicare/bedrijfsgegevens-naam.jpg 'Le nom de la structure est en haut de la barre latérale')
+
+![Sur un téléphone, le nom est en haut du menu.](/screenshots/kidicare/bedrijfsgegevens-naam-gsm.jpg 'Sur un téléphone, le nom est en haut du menu')

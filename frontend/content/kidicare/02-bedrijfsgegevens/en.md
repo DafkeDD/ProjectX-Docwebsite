@@ -19,3 +19,15 @@ The window appears once per browser. Staff who are not managers do not get it.
 ![The bell keeps reminding you.](/screenshots/kidicare/bedrijfsgegevens-belletje.jpg 'The bell keeps reminding you')
 
 ![Fill them in under Settings, Childcare tab.](/screenshots/kidicare/bedrijfsgegevens-instellingen.jpg 'Fill them in under Settings, Childcare tab')
+
+## Which childcare is shown at the top?
+
+The childcare you are working in is shown at the top of the sidebar. On a phone, open the menu to see it. If no name has
+been filled in under Settings yet, you see the name from Pasport. As a superadmin, this also tells you which childcare
+you are in.
+
+Want a different name? Fill in the **Name of the childcare** field in Settings, on the **Childcare** tab.
+
+![The name of the childcare is at the top of the sidebar.](/screenshots/kidicare/bedrijfsgegevens-naam.jpg 'The name of the childcare is at the top of the sidebar')
+
+![On a phone, the name is at the top of the menu.](/screenshots/kidicare/bedrijfsgegevens-naam-gsm.jpg 'On a phone, the name is at the top of the menu')

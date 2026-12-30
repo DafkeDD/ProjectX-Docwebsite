@@ -20,3 +20,16 @@ Das Fenster erscheint einmal pro Browser. Mitarbeitende, die keine Verwalter sin
 ![Die Glocke erinnert dich weiter daran.](/screenshots/kidicare/bedrijfsgegevens-belletje.jpg 'Die Glocke erinnert dich weiter daran')
 
 ![Ausfüllen in den Einstellungen, Reiter Einrichtung.](/screenshots/kidicare/bedrijfsgegevens-instellingen.jpg 'Ausfüllen in den Einstellungen, Reiter Einrichtung')
+
+## Welche Einrichtung steht oben?
+
+Oben in der Seitenleiste steht die Einrichtung, in der du arbeitest. Auf dem Handy öffnest du dafür das Menü. Ist in den
+Einstellungen noch kein Name eingetragen, siehst du den Namen aus Pasport. So weißt du auch als Superadmin, in welcher
+Einrichtung du bist.
+
+Möchtest du einen anderen Namen? Fülle in den Einstellungen, Reiter **Einrichtung**, das Feld **Name der Einrichtung**
+aus.
+
+![Der Name der Einrichtung steht oben in der Seitenleiste.](/screenshots/kidicare/bedrijfsgegevens-naam.jpg 'Der Name der Einrichtung steht oben in der Seitenleiste')
+
+![Auf dem Handy steht der Name oben im Menü.](/screenshots/kidicare/bedrijfsgegevens-naam-gsm.jpg 'Auf dem Handy steht der Name oben im Menü')
