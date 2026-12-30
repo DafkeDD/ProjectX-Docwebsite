@@ -5,7 +5,7 @@ description: Deux façons de se connecter. E-mail et mot de passe avec un code d
 
 ## Avec e-mail et mot de passe
 
-1. Choisissez **E-mail**, entrez votre adresse e-mail et votre mot de passe.
+1. L'onglet **E-mail** est déjà ouvert : entrez votre adresse e-mail et votre mot de passe.
 2. Entrez le code à 6 chiffres de votre app d'authentification.
 
 Pas votre téléphone sous la main ? Cliquez sur **Utiliser un code de récupération** et entrez un de vos codes. Chaque
@@ -20,7 +20,8 @@ deux). Après 5 tentatives erronées, vous devez attendre un quart d'heure.
 
 ## Avec votre eID
 
-1. L'onglet **eID** est déjà ouvert : insérez votre carte dans le lecteur.
+1. Choisissez l'onglet **eID** en haut et insérez votre carte dans le lecteur. Si vous avez choisi l'eID la dernière
+   fois, cet onglet est déjà ouvert.
 2. Entrez votre PIN et cliquez sur **Se connecter avec l'eID**.
 
 Vous entrez le PIN dans 4 cases, comme le code à 6 chiffres de la 2FA : après chaque chiffre, vous passez à la case
@@ -53,8 +54,8 @@ utiliser : un utilisateur en a moins qu'un administrateur ou un superadmin.
 1. Avec **Suivant** et **Retour**, vous parcourez les étapes ; avec **Commencer**, vous terminez.
 2. Pas envie ? Cliquez sur **Passer**, sur la croix, ou appuyez sur Échap.
 
-Ensuite, elle ne démarre plus d'elle-même, même dans un autre navigateur. Pour la revoir, cliquez sur votre nom en haut à
-droite et choisissez **Visite guidée**.
+Ensuite, elle ne démarre plus d'elle-même, même dans un autre navigateur. Pour la revoir, cliquez sur votre nom en haut
+à droite et choisissez **Visite guidée**.
 
 ![La visite démarre à votre première connexion.](/screenshots/pasport/rondleiding-welkom-fr.jpg 'La visite démarre à votre première connexion')
 
@@ -73,12 +74,12 @@ donne toujours la même réponse, même pour une adresse sans compte : ainsi per
 
 ## Votre compte
 
-Cliquez sur votre nom en haut à droite et choisissez **Compte**. Vous voyez votre adresse e-mail et votre mot de
-passe, chacun avec un bouton **Modifier** qui ouvre sa propre fenêtre. Vous confirmez chaque modification avec le code
-de votre application d'authentification (2FA) :
+Cliquez sur votre nom en haut à droite et choisissez **Compte**. Vous voyez votre adresse e-mail et votre mot de passe,
+chacun avec un bouton **Modifier** qui ouvre sa propre fenêtre. Vous confirmez chaque modification avec le code de votre
+application d'authentification (2FA) :
 
-- **Changer l'adresse e-mail** : indiquez la nouvelle adresse et votre code 2FA. La nouvelle adresse reçoit un lien
-  pour la confirmer (valable 24 heures) ; ce n'est qu'ensuite que vous vous connectez avec elle. Votre ancienne adresse
+- **Changer l'adresse e-mail** : indiquez la nouvelle adresse et votre code 2FA. La nouvelle adresse reçoit un lien pour
+  la confirmer (valable 24 heures) ; ce n'est qu'ensuite que vous vous connectez avec elle. Votre ancienne adresse
   reçoit un message.
 - **Changer le mot de passe** : avec votre mot de passe actuel. Vos autres sessions sont déconnectées, et vous recevez
   un message par e-mail. Mot de passe actuel oublié ? Utilisez le lien **Mot de passe actuel oublié ?**.

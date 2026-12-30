@@ -30,11 +30,13 @@ Seit Setup-Version 0.1.4 ist das Programm in Rust neu geschrieben. Es macht dass
 MB groß und es braucht weniger Speicher.
 
 Läuft das Programm nicht auf deinem PC oder ist es veraltet, sagt Pasport das dort, wo du deine eID einliest. Darunter
-lädt der Knopf **eID-Programm herunterladen** das Setup der Rust-Version herunter.
+lädt der Knopf **eID-Programm herunterladen** das Setup der Rust-Version herunter. Auf einem Handy oder Tablet gibt es
+keinen Knopf, sondern den Hinweis, dass du deine eID nur an einem Computer lesen kannst, mit Kartenleser und dem
+Programm dafke-eid.
 
 ![Pasport zeigt einen Knopf zum Herunterladen des Programms.](/screenshots/pasport/eid-download.jpg 'Pasport zeigt einen Knopf zum Herunterladen des Programms')
 
-![Dasselbe auf einem Handy.](/screenshots/pasport/eid-download-gsm.jpg 'Dasselbe auf einem Handy')
+![Dasselbe auf einem Handy.](/screenshots/pasport/eid-download-gsm.jpg 'Auf dem Handy: nur der Hinweis')
 
 ## Das Symbol neben der Uhr
 
