@@ -65,6 +65,12 @@ rechts auf Ihren Namen und wählen Sie **Rundgang**.
 
 ![Der Rundgang auf dem Handy.](/screenshots/pasport/rondleiding-gsm.jpg 'Der Rundgang auf dem Handy')
 
+Passt die Erklärung nicht daneben, etwa bei einer sehr langen Karte, steht sie unten darüber.
+
+![Der Schritt zu Ihren Daten.](/screenshots/pasport/rondleiding-gegevens.jpg 'Der Schritt zu Ihren Daten')
+
+![Der Schritt zu Ihren Daten auf einem Handy.](/screenshots/pasport/rondleiding-gegevens-gsm.jpg 'Der Schritt zu Ihren Daten auf einem Handy')
+
 ## Passwort vergessen
 
 Klicken Sie bei der Anmeldung mit E-Mail auf **Passwort vergessen?** und geben Sie Ihre E-Mail-Adresse ein. Sie erhalten

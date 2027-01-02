@@ -65,6 +65,12 @@ Ensuite, elle ne démarre plus d'elle-même, même dans un autre navigateur. Pou
 
 ![La visite guidée sur un téléphone.](/screenshots/pasport/rondleiding-gsm.jpg 'La visite guidée sur un téléphone')
 
+Si l’explication ne tient pas à côté, comme pour une très longue carte, elle s’affiche par-dessus, en bas.
+
+![L’étape sur vos données.](/screenshots/pasport/rondleiding-gegevens.jpg 'L’étape sur vos données')
+
+![L’étape sur vos données sur un téléphone.](/screenshots/pasport/rondleiding-gegevens-gsm.jpg 'L’étape sur vos données sur un téléphone')
+
 ## Mot de passe oublié
 
 Lors de la connexion par e-mail, cliquez sur **Mot de passe oublié ?** et indiquez votre adresse e-mail. Vous recevez un
