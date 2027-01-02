@@ -3,8 +3,20 @@ title: Logboek
 description: Zie als superadmin wie wat deed in Pasport, per tenant, en exporteer het voor Excel.
 ---
 
-Pasport houdt bij wie wat deed en wanneer: aanmelden, leden uitnodigen, rollen wijzigen, licenties, en tenants of
-accounts blokkeren en vrijgeven. Alleen een superadmin ziet dit scherm.
+Pasport houdt bij wie wat deed en wanneer. Alleen een superadmin ziet dit scherm.
+
+## Wat erin staat
+
+- Aanmelden, en leden uitnodigen of hun rol wijzigen.
+- Licenties, en tenants of accounts blokkeren en vrijgeven.
+- Apps koppelen, wijzigen, publiceren, uit de winkel halen en verwijderen, en testers toevoegen of weghalen.
+- Koppelcodes en kortingscodes maken, verwijderen en aan- of uitzetten. De koppelcode zelf staat er nooit bij.
+- Facturatiegegevens: je ziet welke velden wijzigden, niet wat erin staat.
+- Het eigen account: een nieuw wachtwoord, een ander e-mailadres of een gekoppelde eID, zonder wachtwoord of
+  kaartgegevens.
+
+Koppelt een app zichzelf met een koppelcode, dan staat bij wie **Onbekend**. Je ziet wel welke koppelcode het was.
+Wijzigingen aan gasten staan nog niet in het logboek.
 
 ## Bekijken
 

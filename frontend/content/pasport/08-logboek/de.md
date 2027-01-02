@@ -3,8 +3,21 @@ title: Protokoll
 description: Sehen Sie als Superadmin, wer was in Pasport getan hat, je Mandant, und exportieren Sie es für Excel.
 ---
 
-Pasport hält fest, wer was wann getan hat: Anmeldungen, Einladungen von Mitgliedern, Rollenänderungen, Lizenzen sowie
-das Sperren und Entsperren von Mandanten oder Konten. Nur ein Superadmin sieht diesen Bildschirm.
+Pasport hält fest, wer was wann getan hat. Nur ein Superadmin sieht diesen Bildschirm.
+
+## Was darin steht
+
+- Anmeldungen, Einladungen von Mitgliedern und Rollenänderungen.
+- Lizenzen sowie das Sperren und Entsperren von Mandanten oder Konten.
+- Apps verknüpfen, ändern, veröffentlichen, aus dem Shop nehmen und löschen sowie Tester hinzufügen oder entfernen.
+- Verknüpfungscodes und Rabattcodes erstellen, löschen und aktivieren oder deaktivieren. Der Verknüpfungscode selbst
+  steht nie dabei.
+- Rechnungsdaten: Sie sehen, welche Felder geändert wurden, nicht deren Inhalt.
+- Das eigene Konto: ein neues Passwort, eine andere E-Mail-Adresse oder eine verknüpfte eID, ohne Passwort oder
+  Kartendaten.
+
+Verknüpft sich eine App selbst mit einem Verknüpfungscode, steht dort **Unbekannt**. Sie sehen aber, welcher Code es
+war. Änderungen an Gästen stehen noch nicht im Protokoll.
 
 ## Ansehen
 

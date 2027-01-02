@@ -3,8 +3,20 @@ title: Journal
 description: En tant que superadmin, voyez qui a fait quoi dans Pasport, par tenant, et exportez-le pour Excel.
 ---
 
-Pasport note qui a fait quoi et quand : connexions, invitations de membres, changements de rôle, licences, et blocage ou
-déblocage de tenants ou de comptes. Seul un superadmin voit cet écran.
+Pasport note qui a fait quoi et quand. Seul un superadmin voit cet écran.
+
+## Ce qui y figure
+
+- Les connexions, les invitations de membres et les changements de rôle.
+- Les licences, et le blocage ou déblocage de tenants ou de comptes.
+- Les apps liées, modifiées, publiées, retirées de la boutique ou supprimées, et les testeurs ajoutés ou retirés.
+- Les codes de liaison et de réduction créés, supprimés, activés ou désactivés. Le code de liaison lui-même n’y figure
+  jamais.
+- Les données de facturation : vous voyez quels champs ont changé, pas leur contenu.
+- Le propre compte : nouveau mot de passe, autre adresse e-mail ou eID liée, sans mot de passe ni données de la carte.
+
+Quand une app se lie elle-même avec un code de liaison, le journal indique **Inconnu**. Vous voyez bien de quel code il
+s’agit. Les modifications concernant les invités ne figurent pas encore dans le journal.
 
 ## Consulter
 
