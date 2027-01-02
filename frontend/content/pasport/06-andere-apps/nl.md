@@ -230,6 +230,14 @@ In het menu staat **Facturatie**, voor een beheerder van een tenant (en een supe
   voor facturen. Een btw-nummer wordt nagekeken bij VIES (de Europese lijst van btw-nummers). Pasport kijkt ook of de
   praktijk op Peppol staat. Kopen kan pas als deze gegevens er zijn; alleen een beheerder die licenties mag kopen, kan
   ze wijzigen.
+
+    Is VIES even niet bereikbaar, dan worden de gegevens toch bewaard. Bij het btw-nummer staat dan **nog niet
+    nagekeken**; sla later opnieuw op om het na te kijken. Een btw-nummer dat VIES niet kent, wordt geweigerd.
+
+    ![VIES is niet bereikbaar: opgeslagen, maar het btw-nummer is nog niet nagekeken.](/screenshots/pasport/btw-niet-nagekeken.jpg 'Btw-nummer nog niet nagekeken')
+
+    ![Hetzelfde op een gsm.](/screenshots/pasport/btw-niet-nagekeken-gsm.jpg 'Hetzelfde op een gsm')
+
 - **Mijn licenties.** Elke app met het aantal, per maand of per jaar, en de einddatum (of de demo). **Verlengen of
   wijzigen** opent het koopvenster.
 - **Facturen.** Elke factuur met haar nummer (`2026-0001`, per jaar zonder gaten), het bedrag (en excl. btw), hoe ze

@@ -226,6 +226,14 @@ The menu has **Billing**, for a tenant admin (and a superadmin). Per tenant:
   a practice that only provides exempt care isn't VAT registered), the address and the email address for invoices. A VAT
   number is checked with VIES (the European list of VAT numbers). Pasport also looks up whether the practice is on
   Peppol. You can only buy once these details are filled in; only an admin who may buy licences can change them.
+
+    If VIES can't be reached, the details are saved anyway. The VAT number is then marked **not checked yet**; save
+    again later to check it. A VAT number that VIES doesn't know is refused.
+
+    ![VIES can't be reached: saved, but the VAT number hasn't been checked yet.](/screenshots/pasport/btw-niet-nagekeken.jpg 'VAT number not checked yet')
+
+    ![The same on a phone.](/screenshots/pasport/btw-niet-nagekeken-gsm.jpg 'The same on a phone')
+
 - **My licences.** Every app with the number of licences, monthly or yearly, and the end date (or the demo). **Renew or
   change** opens the buy dialog.
 - **Invoices.** Every invoice with its number (`2026-0001`, per year without gaps), the amount (and excl. VAT), how it

@@ -242,6 +242,15 @@ Im Menü steht **Abrechnung**, für einen Administrator eines Mandanten (und ein
   die E-Mail-Adresse für Rechnungen. Eine USt-IdNr. wird bei VIES geprüft (dem europäischen Verzeichnis der USt-IdNrn.).
   Pasport prüft auch, ob die Praxis auf Peppol ist. Kaufen ist erst möglich, wenn diese Daten ausgefüllt sind; nur ein
   Administrator, der Lizenzen kaufen darf, kann sie ändern.
+
+    Ist VIES gerade nicht erreichbar, werden die Daten trotzdem gespeichert. Die USt-IdNr. ist dann als **noch nicht
+    geprüft** markiert; speichern Sie später erneut, um sie zu prüfen. Eine USt-IdNr., die VIES nicht kennt, wird
+    abgelehnt.
+
+    ![VIES ist nicht erreichbar: gespeichert, aber die USt-IdNr. ist noch nicht geprüft.](/screenshots/pasport/btw-niet-nagekeken.jpg 'USt-IdNr. noch nicht geprüft')
+
+    ![Dasselbe auf einem Handy.](/screenshots/pasport/btw-niet-nagekeken-gsm.jpg 'Dasselbe auf einem Handy')
+
 - **Meine Lizenzen.** Jede App mit der Anzahl, monatlich oder jährlich, und dem Enddatum (oder der Demo). **Verlängern
   oder ändern** öffnet das Kauffenster.
 - **Rechnungen.** Jede Rechnung mit ihrer Nummer (`2026-0001`, pro Jahr lückenlos), dem Betrag (auch exkl. MwSt.), wie

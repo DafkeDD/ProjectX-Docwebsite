@@ -240,6 +240,15 @@ Le menu contient **Facturation**, pour un administrateur de tenant (et un supera
   l'adresse e-mail pour les factures. Un numéro de TVA est vérifié auprès de VIES (la liste européenne des numéros de
   TVA). Pasport vérifie aussi si le cabinet est sur Peppol. L'achat n'est possible qu'une fois ces données remplies ;
   seul un administrateur autorisé à acheter des licences peut les modifier.
+
+    Si VIES est injoignable, les données sont quand même enregistrées. Le numéro de TVA est alors indiqué comme **pas
+    encore vérifié** ; enregistrez à nouveau plus tard pour le vérifier. Un numéro de TVA que VIES ne connaît pas est
+    refusé.
+
+    ![VIES est injoignable : enregistré, mais le numéro de TVA n'est pas encore vérifié.](/screenshots/pasport/btw-niet-nagekeken.jpg 'Numéro de TVA pas encore vérifié')
+
+    ![La même chose sur un téléphone.](/screenshots/pasport/btw-niet-nagekeken-gsm.jpg 'La même chose sur un téléphone')
+
 - **Mes licences.** Chaque app avec le nombre de licences, mensuel ou annuel, et la date de fin (ou la démo).
   **Prolonger ou modifier** ouvre la fenêtre d'achat.
 - **Factures.** Chaque facture avec son numéro (`2026-0001`, par année sans trous), le montant (et HTVA), comment elle a
