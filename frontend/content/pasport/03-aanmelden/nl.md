@@ -63,6 +63,12 @@ Daarna start ze niet meer vanzelf, ook niet in een andere browser. Opnieuw bekij
 
 ![De rondleiding op een gsm.](/screenshots/pasport/rondleiding-gsm.jpg 'De rondleiding op een gsm')
 
+Past de uitleg nergens naast, zoals bij een heel lange kaart, dan staat ze er onderaan overheen.
+
+![De stap over je gegevens.](/screenshots/pasport/rondleiding-gegevens.jpg 'De stap over je gegevens')
+
+![De stap over je gegevens op een gsm.](/screenshots/pasport/rondleiding-gegevens-gsm.jpg 'De stap over je gegevens op een gsm')
+
 ## Wachtwoord vergeten
 
 Klik bij aanmelden met e-mail op **Wachtwoord vergeten?** en geef je e-mailadres. Je krijgt een link die 1 uur geldig is

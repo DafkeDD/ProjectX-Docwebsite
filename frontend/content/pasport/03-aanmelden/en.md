@@ -64,6 +64,12 @@ and choose **Tour**.
 
 ![The tour on a phone.](/screenshots/pasport/rondleiding-gsm.jpg 'The tour on a phone')
 
+If the explanation does not fit beside it, as with a very long card, it appears over it at the bottom.
+
+![The step about your details.](/screenshots/pasport/rondleiding-gegevens.jpg 'The step about your details')
+
+![The step about your details on a phone.](/screenshots/pasport/rondleiding-gegevens-gsm.jpg 'The step about your details on a phone')
+
 ## Forgot your password
 
 When signing in with email, click **Forgot your password?** and enter your email address. You get a link that is valid
