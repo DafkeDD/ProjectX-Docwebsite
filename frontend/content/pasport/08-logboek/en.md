@@ -3,8 +3,19 @@ title: Log
 description: As a superadmin, see who did what in Pasport, per tenant, and export it for Excel.
 ---
 
-Pasport records who did what and when: signing in, inviting members, changing roles, licences, and blocking or
-unblocking tenants or accounts. Only a superadmin sees this screen.
+Pasport records who did what and when. Only a superadmin sees this screen.
+
+## What it contains
+
+- Signing in, and inviting members or changing their role.
+- Licences, and blocking or unblocking tenants or accounts.
+- Linking, changing, publishing, unpublishing and deleting apps, and adding or removing testers.
+- Creating, deleting and turning on or off link codes and discount codes. The link code itself is never shown.
+- Billing details: you see which fields changed, not what they contain.
+- People's own accounts: a new password, another email address or a linked eID, without the password or card data.
+
+When an app links itself with a link code, the log says **Unknown** for who did it. You do see which code it was.
+Changes to guests are not in the log yet.
 
 ## Viewing
 
