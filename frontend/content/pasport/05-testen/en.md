@@ -71,6 +71,20 @@ The e2e tests talk to the API directly (Vitest and supertest) and also test the 
 once, a POST from another website is refused (`origin-not-allowed`) and no API response is ever cached. The test routes
 (`/api/dev/...`) only exist with `PASPORT_DEV_ROUTES=true` and never in production.
 
+## The official OpenID tests
+
+The [conformance suite](https://gitlab.com/openid/conformance-suite) of the OpenID Foundation plays an app that signs in
+through Pasport, and checks whether Pasport follows the standard (Basic OP profile, 35 tests). You need Docker for it:
+
+```bash
+node conformance/run.mjs                 # everything: build, start, test and clean up
+node conformance/run.mjs --only prompt   # only the tests with "prompt" in their name
+```
+
+Do not run them together with the Playwright tests: they use the same ports. On GitHub they run automatically on every
+change to how other apps sign in. All required tests pass; what is optional and not supported by Pasport is listed with
+the reason in `conformance/run.mjs`. Read more in `conformance/README.md`.
+
 ## Required: everything has a test
 
 Every button and every endpoint has a test, and that is checked:

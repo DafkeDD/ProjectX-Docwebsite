@@ -71,6 +71,21 @@ funktioniert nur einmal, ein POST von einer anderen Website wird abgelehnt (`ori
 API wird zwischengespeichert. Die Testrouten (`/api/dev/...`) gibt es nur mit `PASPORT_DEV_ROUTES=true`, nie in
 Produktion.
 
+## Die offiziellen OpenID-Tests
+
+Die [Conformance Suite](https://gitlab.com/openid/conformance-suite) der OpenID Foundation spielt eine App, die sich
+über Pasport anmeldet, und prüft, ob Pasport den Standard einhält (Profil Basic OP, 35 Tests). Sie brauchen dafür
+Docker:
+
+```bash
+node conformance/run.mjs                 # alles: bauen, starten, testen und aufräumen
+node conformance/run.mjs --only prompt   # nur die Tests mit "prompt" im Namen
+```
+
+Führen Sie sie nicht zusammen mit den Playwright-Tests aus: Sie verwenden dieselben Ports. Auf GitHub laufen sie
+automatisch bei jeder Änderung an der Anmeldung anderer Apps. Alle Pflichttests bestehen; was freiwillig ist und Pasport
+nicht kann, steht mit dem Grund in `conformance/run.mjs`. Mehr dazu in `conformance/README.md`.
+
 ## Pflicht: alles hat einen Test
 
 Jeder Knopf und jeder Endpoint hat einen Test, und das wird geprüft:

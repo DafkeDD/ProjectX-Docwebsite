@@ -295,16 +295,17 @@ Dezelfde `add` nog eens geeft een nieuw geheim. Een app zonder server (alleen ee
 
 ## Instellingen voor de app
 
-| Instelling      | Waarde                                                |
-| --------------- | ----------------------------------------------------- |
-| Issuer          | het adres van Pasport, lokaal `http://localhost:4000` |
-| Discovery       | `<issuer>/.well-known/openid-configuration`           |
-| `client_id`     | de `--id` van hierboven                               |
-| `client_secret` | het geheim van `add` (niet bij een publieke app)      |
-| `redirect_uri`  | precies een van de `--redirect`-adressen              |
-| Scope           | `openid profile email organizations`                  |
-| PKCE            | verplicht, met `S256`                                 |
-| Registreren     | dezelfde aanvraag met `prompt=create`                 |
+| Instelling       | Waarde                                                                          |
+| ---------------- | ------------------------------------------------------------------------------- |
+| Issuer           | het adres van Pasport, lokaal `http://localhost:4000`                           |
+| Discovery        | `<issuer>/.well-known/openid-configuration`                                     |
+| `client_id`      | de `--id` van hierboven                                                         |
+| `client_secret`  | het geheim van `add` (niet bij een publieke app)                                |
+| `redirect_uri`   | precies een van de `--redirect`-adressen                                        |
+| Scope            | `openid profile email organizations`                                            |
+| PKCE             | verplicht, met `S256`                                                           |
+| Registreren      | dezelfde aanvraag met `prompt=create`                                           |
+| Recent aangemeld | `max_age=300`: langer dan 300 seconden geleden aangemeld, dan opnieuw aanmelden |
 
 Elke OIDC-bibliotheek (bv. `openid-client` of Auth.js) leest de rest uit de discovery.
 
@@ -326,7 +327,8 @@ Ze staan in het ID-token en in `/oidc/userinfo`. Je rijksregisternummer geeft Pa
   `/oidc/jwks`; Pasport maakt zijn sleutel zelf bij de eerste aanmelding (versleuteld in de database).
 - **Refresh token**: voor nieuwe tokens zonder opnieuw aan te melden. Bij elk gebruik een nieuw (het oude vervalt), en
   het leeft zo lang als je sessie bij Pasport.
-- Een code leeft 60 seconden en werkt maar één keer, alleen met de juiste `code_verifier` (PKCE).
+- Een code leeft 60 seconden en werkt maar één keer, alleen met de juiste `code_verifier` (PKCE). Gebruikt iemand hem
+  nog eens, dan vervallen ook de tokens van de eerste keer.
 
 ## Afmelden
 
