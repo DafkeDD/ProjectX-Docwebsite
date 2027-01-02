@@ -312,16 +312,17 @@ ou http sur localhost.
 
 ## Réglages de l'app
 
-| Réglage         | Valeur                                                 |
-| --------------- | ------------------------------------------------------ |
-| Issuer          | l'adresse de Pasport, en local `http://localhost:4000` |
-| Discovery       | `<issuer>/.well-known/openid-configuration`            |
-| `client_id`     | le `--id` ci-dessus                                    |
-| `client_secret` | le secret de `add` (pas pour une app publique)         |
-| `redirect_uri`  | exactement une des adresses `--redirect`               |
-| Scope           | `openid profile email organizations`                   |
-| PKCE            | obligatoire, avec `S256`                               |
-| Inscription     | la même demande avec `prompt=create`                   |
+| Réglage           | Valeur                                                                       |
+| ----------------- | ---------------------------------------------------------------------------- |
+| Issuer            | l'adresse de Pasport, en local `http://localhost:4000`                       |
+| Discovery         | `<issuer>/.well-known/openid-configuration`                                  |
+| `client_id`       | le `--id` ci-dessus                                                          |
+| `client_secret`   | le secret de `add` (pas pour une app publique)                               |
+| `redirect_uri`    | exactement une des adresses `--redirect`                                     |
+| Scope             | `openid profile email organizations`                                         |
+| PKCE              | obligatoire, avec `S256`                                                     |
+| Inscription       | la même demande avec `prompt=create`                                         |
+| Connexion récente | `max_age=300` : connecté depuis plus de 300 secondes, il faut se reconnecter |
 
 Toute bibliothèque OIDC (par ex. `openid-client` ou Auth.js) lit le reste dans la discovery.
 
@@ -343,7 +344,8 @@ Elles figurent dans l'ID token et dans `/oidc/userinfo`. Pasport ne transmet jam
   `/oidc/jwks` ; Pasport crée lui-même sa clé lors de la première connexion (chiffrée dans la base de données).
 - **Refresh token** : pour obtenir de nouveaux jetons sans se reconnecter. Un nouveau à chaque utilisation (l'ancien
   expire), et il vit aussi longtemps que votre session chez Pasport.
-- Un code vit 60 secondes et ne fonctionne qu'une fois, uniquement avec le bon `code_verifier` (PKCE).
+- Un code vit 60 secondes et ne fonctionne qu'une fois, uniquement avec le bon `code_verifier` (PKCE). Si quelqu'un le
+  réutilise, les tokens de la première fois expirent aussi.
 
 ## Déconnexion
 

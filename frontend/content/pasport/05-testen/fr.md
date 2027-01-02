@@ -72,6 +72,21 @@ fonctionne qu'une fois, un POST venant d'un autre site est refusé (`origin-not-
 n'est mise en cache. Les routes de test (`/api/dev/...`) n'existent qu'avec `PASPORT_DEV_ROUTES=true`, jamais en
 production.
 
+## Les tests OpenID officiels
+
+La [suite de conformité](https://gitlab.com/openid/conformance-suite) de l'OpenID Foundation joue le rôle d'une app qui
+se connecte via Pasport et vérifie que Pasport respecte la norme (profil Basic OP, 35 tests). Il vous faut Docker :
+
+```bash
+node conformance/run.mjs                 # tout : compiler, démarrer, tester et nettoyer
+node conformance/run.mjs --only prompt   # seulement les tests avec « prompt » dans leur nom
+```
+
+Ne les lancez pas en même temps que les tests Playwright : ils utilisent les mêmes ports. Sur GitHub, ils tournent
+automatiquement à chaque modification de la connexion des autres apps. Tous les tests obligatoires réussissent ; ce qui
+est facultatif et que Pasport ne fait pas est indiqué avec la raison dans `conformance/run.mjs`. Plus d'explications
+dans `conformance/README.md`.
+
 ## Obligatoire : tout a un test
 
 Chaque bouton et chaque endpoint a un test, et c'est vérifié :

@@ -313,16 +313,17 @@ nur https oder http auf localhost.
 
 ## Einstellungen für die App
 
-| Einstellung     | Wert                                                       |
-| --------------- | ---------------------------------------------------------- |
-| Issuer          | die Adresse von Pasport, lokal `http://localhost:4000`     |
-| Discovery       | `<issuer>/.well-known/openid-configuration`                |
-| `client_id`     | die `--id` von oben                                        |
-| `client_secret` | das Geheimnis von `add` (nicht bei einer öffentlichen App) |
-| `redirect_uri`  | genau eine der `--redirect`-Adressen                       |
-| Scope           | `openid profile email organizations`                       |
-| PKCE            | Pflicht, mit `S256`                                        |
-| Registrieren    | dieselbe Anfrage mit `prompt=create`                       |
+| Einstellung         | Wert                                                                      |
+| ------------------- | ------------------------------------------------------------------------- |
+| Issuer              | die Adresse von Pasport, lokal `http://localhost:4000`                    |
+| Discovery           | `<issuer>/.well-known/openid-configuration`                               |
+| `client_id`         | die `--id` von oben                                                       |
+| `client_secret`     | das Geheimnis von `add` (nicht bei einer öffentlichen App)                |
+| `redirect_uri`      | genau eine der `--redirect`-Adressen                                      |
+| Scope               | `openid profile email organizations`                                      |
+| PKCE                | Pflicht, mit `S256`                                                       |
+| Registrieren        | dieselbe Anfrage mit `prompt=create`                                      |
+| Kürzlich angemeldet | `max_age=300`: vor mehr als 300 Sekunden angemeldet, dann erneut anmelden |
 
 Jede OIDC-Bibliothek (z. B. `openid-client` oder Auth.js) liest den Rest aus der Discovery.
 
@@ -344,7 +345,8 @@ Sie stehen im ID-Token und in `/oidc/userinfo`. Ihre Nationalregisternummer gibt
   `/oidc/jwks`; Pasport erstellt seinen Schlüssel bei der ersten Anmeldung selbst (verschlüsselt in der Datenbank).
 - **Refresh-Token**: für neue Tokens ohne erneute Anmeldung. Bei jeder Nutzung ein neues (das alte verfällt), und es
   lebt so lange wie Ihre Sitzung bei Pasport.
-- Ein Code lebt 60 Sekunden und funktioniert nur einmal, und nur mit dem richtigen `code_verifier` (PKCE).
+- Ein Code lebt 60 Sekunden und funktioniert nur einmal, und nur mit dem richtigen `code_verifier` (PKCE). Verwendet ihn
+  jemand noch einmal, verfallen auch die Tokens vom ersten Mal.
 
 ## Abmelden
 

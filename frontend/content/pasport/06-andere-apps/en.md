@@ -290,16 +290,17 @@ secret. `--redirect` and `--logout` can be given more than once; https only, or 
 
 ## Settings for the app
 
-| Setting         | Value                                              |
-| --------------- | -------------------------------------------------- |
-| Issuer          | Pasport's address, locally `http://localhost:4000` |
-| Discovery       | `<issuer>/.well-known/openid-configuration`        |
-| `client_id`     | the `--id` from above                              |
-| `client_secret` | the secret from `add` (not for a public app)       |
-| `redirect_uri`  | exactly one of the `--redirect` addresses          |
-| Scope           | `openid profile email organizations`               |
-| PKCE            | required, with `S256`                              |
-| Register        | the same request with `prompt=create`              |
+| Setting            | Value                                                                  |
+| ------------------ | ---------------------------------------------------------------------- |
+| Issuer             | Pasport's address, locally `http://localhost:4000`                     |
+| Discovery          | `<issuer>/.well-known/openid-configuration`                            |
+| `client_id`        | the `--id` from above                                                  |
+| `client_secret`    | the secret from `add` (not for a public app)                           |
+| `redirect_uri`     | exactly one of the `--redirect` addresses                              |
+| Scope              | `openid profile email organizations`                                   |
+| PKCE               | required, with `S256`                                                  |
+| Register           | the same request with `prompt=create`                                  |
+| Signed in recently | `max_age=300`: signed in more than 300 seconds ago, then sign in again |
 
 Any OIDC library (such as `openid-client` or Auth.js) reads the rest from the discovery.
 
@@ -321,7 +322,8 @@ They are in the ID token and in `/oidc/userinfo`. Pasport never passes on your n
   Pasport creates its key itself at the first sign-in (encrypted in the database).
 - **Refresh token**: for new tokens without signing in again. A new one at every use (the old one expires), and it lives
   as long as your Pasport session.
-- A code lives 60 seconds and works only once, and only with the right `code_verifier` (PKCE).
+- A code lives 60 seconds and works only once, and only with the right `code_verifier` (PKCE). If someone uses it again,
+  the tokens from the first time expire too.
 
 ## Signing out
 
