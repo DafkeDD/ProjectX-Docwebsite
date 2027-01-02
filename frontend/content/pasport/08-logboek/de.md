@@ -12,12 +12,13 @@ Pasport hält fest, wer was wann getan hat. Nur ein Superadmin sieht diesen Bild
 - Apps verknüpfen, ändern, veröffentlichen, aus dem Shop nehmen und löschen sowie Tester hinzufügen oder entfernen.
 - Verknüpfungscodes und Rabattcodes erstellen, löschen und aktivieren oder deaktivieren. Der Verknüpfungscode selbst
   steht nie dabei.
+- Gäste einer App: einladen, den Zugang entziehen und ein Gast, der sein Konto erstellt.
 - Rechnungsdaten: Sie sehen, welche Felder geändert wurden, nicht deren Inhalt.
 - Das eigene Konto: ein neues Passwort, eine andere E-Mail-Adresse oder eine verknüpfte eID, ohne Passwort oder
   Kartendaten.
 
 Verknüpft sich eine App selbst mit einem Verknüpfungscode, steht dort **Unbekannt**. Sie sehen aber, welcher Code es
-war. Änderungen an Gästen stehen noch nicht im Protokoll.
+war.
 
 ## Ansehen
 
@@ -30,6 +31,16 @@ Bei einem Mandanten sehen Sie auch die Anmeldungen seiner aktuellen Mitglieder.
 ![Das Protokoll in Pasport.](/screenshots/pasport/logboek-de.jpg 'Das Protokoll in Pasport')
 
 ![Das Protokoll auf einem Handy.](/screenshots/pasport/logboek-gsm.jpg 'Das Protokoll auf einem Handy')
+
+## Gäste
+
+Lädt eine App wie KidiCare einen Gast ein oder entzieht sie ihm den Zugang, steht dort der Name der App, zum Beispiel
+**App KidiCare**. Welcher Mitarbeiter in der App geklickt hat, weiß Pasport nicht. Erstellt der Gast sein Konto, steht
+er selbst dort. Wählen Sie die Art **Gäste**, um nur diese Einträge zu sehen.
+
+![Gäste im Protokoll.](/screenshots/pasport/logboek-gasten-de.jpg 'Gäste im Protokoll')
+
+![Gäste im Protokoll auf einem Handy.](/screenshots/pasport/logboek-gasten-gsm.jpg 'Gäste im Protokoll auf einem Handy')
 
 ## Fehlgeschlagene Anmeldungen
 
