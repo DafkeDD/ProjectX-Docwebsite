@@ -11,12 +11,12 @@ Pasport houdt bij wie wat deed en wanneer. Alleen een superadmin ziet dit scherm
 - Licenties, en tenants of accounts blokkeren en vrijgeven.
 - Apps koppelen, wijzigen, publiceren, uit de winkel halen en verwijderen, en testers toevoegen of weghalen.
 - Koppelcodes en kortingscodes maken, verwijderen en aan- of uitzetten. De koppelcode zelf staat er nooit bij.
+- Gasten van een app: uitnodigen, de toegang intrekken, en een gast die zijn account maakt.
 - Facturatiegegevens: je ziet welke velden wijzigden, niet wat erin staat.
 - Het eigen account: een nieuw wachtwoord, een ander e-mailadres of een gekoppelde eID, zonder wachtwoord of
   kaartgegevens.
 
 Koppelt een app zichzelf met een koppelcode, dan staat bij wie **Onbekend**. Je ziet wel welke koppelcode het was.
-Wijzigingen aan gasten staan nog niet in het logboek.
 
 ## Bekijken
 
@@ -28,6 +28,16 @@ Bij een tenant zie je ook de aanmeldingen van wie er nu lid van is.
 ![Het logboek in Pasport.](/screenshots/pasport/logboek.jpg 'Het logboek in Pasport')
 
 ![Het logboek op een gsm.](/screenshots/pasport/logboek-gsm.jpg 'Het logboek op een gsm')
+
+## Gasten
+
+Nodigt een app zoals KidiCare een gast uit, of trekt ze zijn toegang in, dan staat bij wie de naam van de app,
+bijvoorbeeld **App KidiCare**. Welke medewerker in de app klikte, weet Pasport niet. Maakt de gast zijn account, dan
+staat hij er zelf bij. Kies de soort **Gasten** om enkel die regels te zien.
+
+![Gasten in het logboek.](/screenshots/pasport/logboek-gasten.jpg 'Gasten in het logboek')
+
+![Gasten in het logboek op een gsm.](/screenshots/pasport/logboek-gasten-gsm.jpg 'Gasten in het logboek op een gsm')
 
 ## Mislukte aanmeldingen
 
