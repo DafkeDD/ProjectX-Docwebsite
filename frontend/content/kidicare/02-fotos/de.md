@@ -25,6 +25,15 @@ Dateien, etwa ein PDF, dürfen höchstens 1,5 MB groß sein. Das Profilfoto änd
 
 ![Dokumente auf dem Handy.](/screenshots/kidicare/fotos-docs-gsm.jpg 'Dokumente auf dem Handy')
 
+## Dein eigenes Profilfoto
+
+1. Klicke oben auf deinen Namen und wähle **Mein Profil**.
+2. Klicke auf **Foto hinzufügen** oder **Foto ändern** und wähle ein Foto. Ein HEIC vom iPhone geht auch am Computer.
+
+![Mein Profil mit deinem Foto.](/screenshots/kidicare/fotos-profiel.jpg 'Mein Profil mit deinem Foto')
+
+![Mein Profil auf dem Handy.](/screenshots/kidicare/fotos-profiel-gsm.jpg 'Mein Profil auf dem Handy')
+
 ## Dein Foto kommt nicht an?
 
 Hat dein Handy die Seite neu geladen, während du ein Foto ausgewählt oder aufgenommen hast? Dann öffnet sich das Album

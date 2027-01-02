@@ -25,6 +25,15 @@ zoals een pdf, mogen hoogstens 1,5 MB zijn. De profielfoto wijzig je met het cam
 
 ![Documenten op een gsm.](/screenshots/kidicare/fotos-docs-gsm.jpg 'Documenten op een gsm')
 
+## Je eigen profielfoto
+
+1. Klik bovenaan op je naam en kies **Mijn profiel**.
+2. Klik op **Foto toevoegen** of **Foto wijzigen** en kies een foto. Een HEIC van een iPhone mag ook op een computer.
+
+![Mijn profiel met een eigen foto.](/screenshots/kidicare/fotos-profiel.jpg 'Mijn profiel met een eigen foto')
+
+![Mijn profiel op een gsm.](/screenshots/kidicare/fotos-profiel-gsm.jpg 'Mijn profiel op een gsm')
+
 ## Je foto komt niet aan?
 
 Laadde je gsm de pagina opnieuw terwijl je een foto koos of nam? Dan opent het album weer met een melding. Kies de foto

@@ -26,6 +26,16 @@ haut.
 
 ![Les documents sur un téléphone.](/screenshots/kidicare/fotos-docs-gsm.jpg 'Les documents sur un téléphone')
 
+## Votre propre photo de profil
+
+1. Cliquez sur votre nom en haut et choisissez **Mon profil**.
+2. Cliquez sur **Ajouter une photo** ou **Changer la photo** et choisissez une photo. Un HEIC d’iPhone fonctionne aussi
+   sur un ordinateur.
+
+![Mon profil avec votre photo.](/screenshots/kidicare/fotos-profiel.jpg 'Mon profil avec votre photo')
+
+![Mon profil sur un téléphone.](/screenshots/kidicare/fotos-profiel-gsm.jpg 'Mon profil sur un téléphone')
+
 ## Votre photo n’arrive pas ?
 
 Votre téléphone a rechargé la page pendant que vous choisissiez ou preniez une photo ? L’album s’ouvre à nouveau avec un
